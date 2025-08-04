@@ -79,7 +79,7 @@ OptionsMenu_TextSpeed:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 14, 2
+	hlcoord 11, 2
 	call PlaceString
 	and a
 	ret
@@ -90,11 +90,11 @@ TextSpeedStringsPointerTable:
 	dw SlowText
 
 FastText:
-	db "FAST@"
+	db "はやい@"
 MidText:
-	db "MID @"
+	db "ふつう@"
 SlowText:
-	db "SLOW@"
+	db "おそい@"
 
 GetTextSpeed:
 	ld a, [wOptions]
@@ -137,7 +137,11 @@ OptionsMenu_BattleAnimations:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 14, 4
+	hlcoord 11, 3
+	ld a, "　"
+	ld [hli], a
+	ld [hl], a
+	hlcoord 11, 4
 	call PlaceString
 	and a
 	ret
@@ -147,9 +151,9 @@ AnimationOptionStringsPointerTable:
 	dw AnimationOffText
 
 AnimationOnText:
-	db "ON @"
+	db "じっくり　みる@"
 AnimationOffText:
-	db "OFF@"
+	db "とばして　みる@"
 
 OptionsMenu_BattleStyle:
 	ldh a, [hJoy5]
@@ -173,7 +177,7 @@ OptionsMenu_BattleStyle:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 14, 6
+	hlcoord 11, 6
 	call PlaceString
 	and a
 	ret
@@ -183,9 +187,9 @@ BattleStyleOptionStringsPointerTable:
 	dw BattleStyleSetText
 
 BattleStyleShiftText:
-	db "SHIFT@"
+	db "いれかえタイプ@"
 BattleStyleSetText:
-	db "SET  @"
+	db "かちぬきタイプ@"
 
 OptionsMenu_SpeakerSettings:
 	ld a, [wOptions]
@@ -225,7 +229,7 @@ OptionsMenu_SpeakerSettings:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 8, 8
+	hlcoord 11, 8
 	call PlaceString
 	and a
 	ret
@@ -237,13 +241,13 @@ SpeakerOptionStringsPointerTable:
 	dw Earphone3SoundText
 
 MonoSoundText:
-	db "MONO     @"
+	db "モノラル　@"
 Earphone1SoundText:
-	db "EARPHONE1@"
+	db "イヤホン１@"
 Earphone2SoundText:
-	db "EARPHONE2@"
+	db "イヤホン２@"
 Earphone3SoundText:
-	db "EARPHONE3@"
+	db "イヤホン３@"
 
 OptionsMenu_GBPrinterBrightness:
 	call Func_41e7b
@@ -281,7 +285,7 @@ OptionsMenu_GBPrinterBrightness:
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 8, 10
+	hlcoord 11, 10
 	call PlaceString
 	and a
 	ret
@@ -294,15 +298,15 @@ GBPrinterOptionStringsPointerTable:
 	dw DarkestPrintText
 
 LightestPrintText:
-	db "LIGHTEST@"
+	db "うすい　　　@"
 LighterPrintText:
-	db "LIGHTER @"
+	db "やや　うすい@"
 NormalPrintText:
-	db "NORMAL  @"
+	db "ふつう　　　@"
 DarkerPrintText:
-	db "DARKER  @"
+	db "やや　こい　@"
 DarkestPrintText:
-	db "DARKEST @"
+	db "こい　　　　@"
 
 Func_41e7b:
 	ld a, [wPrinterSettings]
@@ -389,15 +393,15 @@ OptionsControl:
 	ret
 
 OptionsMenu_UpdateCursorPosition:
-	hlcoord 1, 1
+	hlcoord 10, 1
 	ld de, SCREEN_WIDTH
 	ld c, 16
 .loop
-	ld [hl], " "
+	ld [hl], "　"
 	add hl, de
 	dec c
 	jr nz, .loop
-	hlcoord 1, 2
+	hlcoord 10, 2
 	ld bc, SCREEN_WIDTH * 2
 	ld a, [wOptionsCursorLocation]
 	call AddNTimes
@@ -408,10 +412,10 @@ InitOptionsMenu:
 	hlcoord 0, 0
 	lb bc, SCREEN_HEIGHT - 2, SCREEN_WIDTH - 2
 	call TextBoxBorder
-	hlcoord 2, 2
+	hlcoord 1, 2
 	ld de, AllOptionsText
 	call PlaceString
-	hlcoord 2, 16
+	hlcoord 11, 16
 	ld de, OptionMenuCancelText
 	call PlaceString
 	xor a
@@ -433,11 +437,11 @@ InitOptionsMenu:
 	ret
 
 AllOptionsText:
-	db "TEXT SPEED :"
-	next "ANIMATION  :"
-	next "BATTLESTYLE:"
-	next "SOUND:"
-	next "PRINT:@"
+	db "はなしの　はやさ"
+	next "せんとう　アニメ"
+	next "しあいの　ルール"
+	next "サウンド"
+	next "プリントの　こさ@"
 
 OptionMenuCancelText:
-	db "CANCEL@"
+	db "おわり@"

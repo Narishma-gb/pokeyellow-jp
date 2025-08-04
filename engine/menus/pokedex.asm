@@ -85,7 +85,7 @@ HandlePokedexSideMenu:
 	ld hl, wTopMenuItemY
 	ld a, 8
 	ld [hli], a ; top menu item Y
-	ld a, 15
+	ld a, 12
 	ld [hli], a ; top menu item X
 	xor a
 	ld [hli], a ; current menu item ID
@@ -102,7 +102,7 @@ HandlePokedexSideMenu:
 	call HandleMenuInput
 	bit BIT_B_BUTTON, a
 	ld b, 2
-	jr nz, .buttonBPressed
+	jr nz, .exitSideMenu
 	ld a, [wCurrentMenuItem]
 	and a
 	jr z, .choseData
@@ -118,7 +118,7 @@ ELSE
 	jr z, .chosePrint
 ENDC
 	vc_patch_end
-.choseQuit
+; choseQuit
 	ld b, 1
 .exitSideMenu
 	pop af
@@ -136,19 +136,10 @@ ENDC
 	push bc
 	hlcoord 0, 3
 	ld de, 20
-	lb bc, " ", 13
+	lb bc, "　", 13
 	call DrawTileLine ; cover up the menu cursor in the pokemon list
 	pop bc
 	ret
-
-.buttonBPressed
-	push bc
-	hlcoord 15, 8
-	ld de, 20
-	lb bc, " ", 9
-	call DrawTileLine ; cover up the menu cursor in the side menu
-	pop bc
-	jr .exitSideMenu
 
 .choseData
 	call ShowPokedexDataInternal
@@ -191,14 +182,14 @@ HandlePokedexListMenu:
 	call Pokedex_PlacePokemonList
 	call GBPalNormal
 	call HandleMenuInput
-	bit BIT_B_BUTTON, a ; was the B button pressed?
+	bit BIT_B_BUTTON, a
 	jp nz, .buttonBPressed
-	bit BIT_A_BUTTON, a ; was the A button pressed?
+	bit BIT_A_BUTTON, a
 	jp nz, .buttonAPressed
-.checkIfUpPressed
-	bit BIT_D_UP, a ; was Up pressed?
+; checkIfUpPressed
+	bit BIT_D_UP, a
 	jr z, .checkIfDownPressed
-.upPressed ; scroll up one row
+;.upPressed, scroll up one row
 	ld a, [wListScrollOffset]
 	and a
 	jp z, .loop
@@ -207,9 +198,9 @@ HandlePokedexListMenu:
 	jp .loop
 
 .checkIfDownPressed
-	bit BIT_D_DOWN, a ; was Down pressed?
+	bit BIT_D_DOWN, a
 	jr z, .checkIfRightPressed
-.downPressed ; scroll down one row
+; downPressed, scroll down one row
 	ld a, [wDexMaxSeenMon]
 	cp 7
 	jp c, .loop ; can't if the list is shorter than 7
@@ -223,9 +214,9 @@ HandlePokedexListMenu:
 	jp .loop
 
 .checkIfRightPressed
-	bit BIT_D_RIGHT, a ; was Right pressed?
+	bit BIT_D_RIGHT, a
 	jr z, .checkIfLeftPressed
-.rightPressed ; scroll down 7 rows
+; rightPressed, scroll down 7 rows
 	ld a, [wDexMaxSeenMon]
 	cp 7
 	jp c, .loop ; can't if the list is shorter than 7
@@ -242,9 +233,9 @@ HandlePokedexListMenu:
 	jp .loop
 
 .checkIfLeftPressed ; scroll up 7 rows
-	bit BIT_D_LEFT, a ; was Left pressed?
+	bit BIT_D_LEFT, a
 	jr z, .buttonAPressed
-.leftPressed
+; leftPressed
 	ld a, [wListScrollOffset]
 	sub 7
 	ld [wListScrollOffset], a
@@ -264,19 +255,14 @@ HandlePokedexListMenu:
 Pokedex_DrawInterface:
 	xor a
 	ldh [hAutoBGTransferEnabled], a
-; draw the horizontal line separating the seen and owned amounts from the menu
-	hlcoord 15, 6
-	ld a, "─"
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
-	ld [hli], a
-	hlcoord 14, 0
+	hlcoord 11, 6
+	lb bc, 10, 7
+	call TextBoxBorder
+	hlcoord 10, 0
 	ld [hl], $71 ; vertical line tile
-	hlcoord 14, 1
+	hlcoord 10, 1
 	call DrawPokedexVerticalLine
-	hlcoord 14, 9
+	hlcoord 10, 9
 	call DrawPokedexVerticalLine
 	ld hl, wPokedexSeen
 	ld b, wPokedexSeenEnd - wPokedexSeen
@@ -292,16 +278,16 @@ Pokedex_DrawInterface:
 	hlcoord 16, 5
 	lb bc, 1, 3
 	call PrintNumber ; print number of owned pokemon
-	hlcoord 16, 1
+	hlcoord 12, 1
 	ld de, PokedexSeenText
 	call PlaceString
-	hlcoord 16, 4
+	hlcoord 12, 4
 	ld de, PokedexOwnText
 	call PlaceString
 	hlcoord 1, 1
 	ld de, PokedexContentsText
 	call PlaceString
-	hlcoord 16, 8
+	hlcoord 13, 8
 	ld de, PokedexMenuItemsText
 	call PlaceString
 ; find the highest pokedex number among the pokemon the player has seen
@@ -325,7 +311,7 @@ Pokedex_DrawInterface:
 
 DrawPokedexVerticalLine:
 	ld c, 9 ; height of line
-	ld de, SCREEN_WIDTH ; width of screen
+	ld de, SCREEN_WIDTH
 	ld a, $71 ; vertical line tile
 .loop
 	ld [hl], a
@@ -336,26 +322,26 @@ DrawPokedexVerticalLine:
 	ret
 
 PokedexSeenText:
-	db "SEEN@"
+	db "みつけたかず@"
 
 PokedexOwnText:
-	db "OWN@"
+	db "つかまえたかず@"
 
 PokedexContentsText:
-	db "CONTENTS@"
+	db "もくじ@"
 
 PokedexMenuItemsText:
-	db   "DATA"
-	next "CRY"
-	next "AREA"
-	next "PRNT"
-	next "QUIT@"
+	db   "データをみる"
+	next "なきごえ"
+	next "ぶんぷをみる"
+	next "プリント"
+	next "やめる@"
 
 Pokedex_PlacePokemonList:
 	xor a
 	ldh [hAutoBGTransferEnabled], a
-	hlcoord 4, 2
-	lb bc, 14, 10
+	hlcoord 5, 2
+	lb bc, 14, 5
 	call ClearScreenArea
 	hlcoord 1, 3
 	ld a, [wListScrollOffset]
@@ -376,19 +362,14 @@ Pokedex_PlacePokemonList:
 	push af
 	push de
 	push hl
-	ld de, -SCREEN_WIDTH
-	add hl, de
 	ld de, wPokedexNum
 	lb bc, LEADING_ZEROES | 1, 3
 	call PrintNumber
-	ld de, SCREEN_WIDTH
-	add hl, de
-	dec hl
 	push hl
 	ld hl, wPokedexOwned
 	call IsPokemonBitSet
 	pop hl
-	ld a, " "
+	ld a, "　"
 	jr z, .writeTile
 	ld a, $72 ; pokeball tile
 .writeTile
@@ -400,7 +381,7 @@ Pokedex_PlacePokemonList:
 	ld de, .dashedLine ; print a dashed line in place of the name if the player hasn't seen the pokemon
 	jr .skipGettingName
 .dashedLine ; for unseen pokemon in the list
-	db "----------@"
+	db "ーーーーー@"
 .getPokemonName
 	call PokedexToIndex
 	call GetMonName
@@ -416,7 +397,7 @@ Pokedex_PlacePokemonList:
 	ld [wPokedexNum], a
 	dec d
 	jr nz, .printPokemonLoop
-	ld a, 01
+	ld a, 1
 	ldh [hAutoBGTransferEnabled], a
 	call Delay3
 	ret
@@ -461,7 +442,13 @@ ShowPokedexDataInternal:
 	pop af
 	ld [wPokedexNum], a
 	call DrawDexEntryOnScreen
-	call c, Pokedex_PrintFlavorTextAtRow11
+	call Delay3
+	call GBPalNormal
+	call GetMonHeader ; load pokemon picture location
+	hlcoord 1, 1
+	call LoadFlippedFrontSpriteByMonIndex ; draw pokemon picture
+	ld a, [wCurPartySpecies]
+	call PlayCry
 .waitForButtonPress
 	call JoypadLowSensitivity
 	ldh a, [hJoy5]
@@ -481,10 +468,9 @@ ShowPokedexDataInternal:
 	ret
 
 HeightWeightText:
-	db   "HT  ?′??″"
-	next "WT   ???lb@"
+	db   "たかさ　　？？？m"
+	next "おもさ　　？？？kg@"
 
-; XXX does anything point to this?
 PokeText:
 	db "#@"
 
@@ -553,6 +539,8 @@ DrawDexEntryOnScreen:
 	ld h, b
 	ld l, c
 	push de
+	ld de, PokeText
+	call PlaceString ; print "ポケモン"
 	ld a, [wPokedexNum]
 	push af
 	call IndexToPokedex
@@ -560,7 +548,7 @@ DrawDexEntryOnScreen:
 	hlcoord 2, 8
 	ld a, "№"
 	ld [hli], a
-	ld a, "<DOT>"
+	ld a, "．"
 	ld [hli], a
 	ld de, wPokedexNum
 	lb bc, LEADING_ZEROES | 1, 3
@@ -574,43 +562,27 @@ DrawDexEntryOnScreen:
 	ld [wCurSpecies], a
 	pop de
 
-	push af
-	push bc
-	push de
-	push hl
-
-	call Delay3
-	call GBPalNormal
-	call GetMonHeader ; load pokemon picture location
-	hlcoord 1, 1
-	call LoadFlippedFrontSpriteByMonIndex ; draw pokemon picture
-	ld a, [wCurPartySpecies]
-	call PlayCry
-
-	pop hl
-	pop de
-	pop bc
-	pop af
-
 	ld a, c
 	and a
 	ret z ; if the pokemon has not been owned, don't print the height, weight, or description
+	inc de ; de = address of height
+	ld a, [de] ; reads height (height is stored in tenths of meters internally)
+	push af
+	hlcoord 13, 6
+	lb bc, 1, 3
+	call PrintNumber ; print height
+	hlcoord 14, 6
+	pop af
+	cp 10
+	jr nc, .skipZero
+	ld [hl], "０" ; if the height is less than 1 m, put a 0 before the decimal point
+.skipZero
+	inc hl
+	ld a, [hli]
+	ld [hld], a ; make space for the decimal point by moving the last digit forward one tile
+	ld [hl], "．"
 
-	inc de ; de = address of feet (height)
-	ld a, [de] ; reads feet, but a is overwritten without being used
-	hlcoord 12, 6
-	lb bc, 1, 2
-	call PrintNumber ; print feet (height)
-	ld a, "′"
-	ld [hl], a
-	inc de
-	inc de ; de = address of inches (height)
-	hlcoord 15, 6
-	lb bc, LEADING_ZEROES | 1, 2
-	call PrintNumber ; print inches (height)
-	ld a, "″"
-	ld [hl], a
-; now print the weight (note that weight is stored in tenths of pounds internally)
+; now print the weight (weight is stored in tenths of kg internally, 2-byte long)
 	inc de
 	inc de
 	inc de ; de = address of upper byte of weight
@@ -627,8 +599,8 @@ DrawDexEntryOnScreen:
 	ld a, [de] ; a = lower byte of weight
 	ld [hl], a ; store lower byte of weight in [hDexWeight + 1]
 	ld de, hDexWeight
-	hlcoord 11, 8
-	lb bc, 2, 5 ; 2 bytes, 5 digits
+	hlcoord 12, 8
+	lb bc, 2, 4
 	call PrintNumber ; print weight
 	hlcoord 14, 8
 	ldh a, [hDexWeight + 1]
@@ -636,59 +608,20 @@ DrawDexEntryOnScreen:
 	ldh a, [hDexWeight]
 	sbc 0
 	jr nc, .next
-	ld [hl], "0" ; if the weight is less than 10, put a 0 before the decimal point
+	ld [hl], "０" ; if the weight is less than 1 kg, put a 0 before the decimal point
 .next
 	inc hl
 	ld a, [hli]
 	ld [hld], a ; make space for the decimal point by moving the last digit forward one tile
-	ld [hl], "<DOT>" ; decimal point tile
+	ld [hl], "．" ; decimal point tile
 	pop af
 	ldh [hDexWeight + 1], a ; restore original value of [hDexWeight + 1]
 	pop af
 	ldh [hDexWeight], a ; restore original value of [hDexWeight]
-	pop hl
-	inc hl ; hl = address of pokedex description text
-	scf
-	ret
-
-Pokedex_PrintFlavorTextAtRow11:
-	bccoord 1, 11
-Pokedex_PrintFlavorTextAtBC:
-	ld a, %10
-	ldh [hClearLetterPrintingDelayFlags], a
-	call TextCommandProcessor ; print pokedex description text
-	xor a
-	ldh [hClearLetterPrintingDelayFlags], a
-	ret
-
-Pokedex_PrepareDexEntryForPrinting:
-	hlcoord 0, 0
-	ld de, SCREEN_WIDTH
-	lb bc, $66, $d
-	call DrawTileLine
-	hlcoord 19, 0
-	ld b, $67
-	call DrawTileLine
-	hlcoord 0, 13
-	ld de, $1
-	lb bc, $6f, SCREEN_WIDTH
-	call DrawTileLine
-	ld a, $6c
-	ldcoord_a 0, 13
-	ld a, $6e
-	ldcoord_a 19, 13
-	ld a, [wPrinterPokedexEntryTextPointer]
-	ld l, a
-	ld a, [wPrinterPokedexEntryTextPointer + 1]
-	ld h, a
-	bccoord 1, 1
-	ldh a, [hUILayoutFlags]
-	set BIT_PAGE_CHAR_IS_NEXT, a
-	ldh [hUILayoutFlags], a
-	call Pokedex_PrintFlavorTextAtBC
-	ldh a, [hUILayoutFlags]
-	res BIT_PAGE_CHAR_IS_NEXT, a
-	ldh [hUILayoutFlags], a
+	pop de
+	inc de ; de = address of pokedex description text
+	hlcoord 1, 11
+	call PlaceString ; print pokedex description text
 	ret
 
 ; draws a line of tiles

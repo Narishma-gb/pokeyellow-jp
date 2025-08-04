@@ -85,7 +85,6 @@ PlayShootingStar:
 	farcall LoadCopyrightAndTextBoxTiles
 	ldpal a, SHADE_BLACK, SHADE_DARK, SHADE_LIGHT, SHADE_WHITE
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ld c, 180
 	call DelayFrames
 	call ClearScreen
@@ -122,7 +121,7 @@ PlayShootingStar:
 	call DelayFrames
 	farcall AnimateShootingStar
 	push af
-	; A `call LoadPresentsGraphic` here was removed in localization
+	call IntroLoadPresentsTiles
 	pop af
 	jr c, .next ; skip the delay if the user interrupted the animation
 	ld c, 40
@@ -148,12 +147,14 @@ IntroDrawBlackBars:
 	ld c,  BG_MAP_WIDTH * 4
 	jp IntroPlaceBlackTiles
 
-LoadPresentsGraphic: ; unreferenced
-	; This routine loaded the "PRESENTS" text graphic (tiles
-	; $67, $68, $69, $6A, $6B, and $6C from gamefreak_presents.2bpp)
-	; at coordinates (11, 7) in the Japanese versions.
-	; It was dummied out in the English localization.
-	ret
+IntroLoadPresentsTiles:
+	hlcoord 7, 11
+	ld de, PresentsTextString
+	jp PlaceString
+
+PresentsTextString:
+	db $67, $68, $69, $6A, $6B, $6C ; PRESENTS
+	db "@"
 
 GameFreakIntro:
 	INCBIN "gfx/splash/gamefreak_presents.2bpp"
