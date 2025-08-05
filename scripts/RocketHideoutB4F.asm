@@ -1,6 +1,6 @@
 RocketHideoutB4F_Script:
 	call EnableAutoTextBoxDrawing
-	ld hl, RocketHideout4TrainerHeaders
+	ld hl, RocketHideoutB4F_TrainerHeaders
 	ld de, RocketHideoutB4F_ScriptPointers
 	ld a, [wRocketHideoutB4FCurScript]
 	call ExecuteCurMapScriptInTable
@@ -70,10 +70,6 @@ RocketHideoutB4FBeatGiovanniScript:
 	ret
 
 RocketHideoutB4FDefaultScript:
-IF DEF(_DEBUG)
-	call DebugPressedOrHeldB
-	ret nz
-ENDC
 	CheckEvent EVENT_BEAT_ROCKET_HIDEOUT_4_JESSIE_JAMES
 	call z, RocketHideoutB4FScript_455a5
 	CheckEvent EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_2
@@ -304,17 +300,15 @@ RocketHideoutB4F_TextPointers:
 	dw_const RocketHideoutB4FText12,                      TEXT_ROCKETHIDEOUTB4F_TEXT12
 	dw_const RocketHideoutB4FText13,                      TEXT_ROCKETHIDEOUTB4F_TEXT13
 
-RocketHideout4TrainerHeaders:
-	def_trainers 4
-RocketHideout4TrainerHeader0:
-	trainer EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_2, 1, RocketHideoutB4FRocketBattleText, RocketHideoutB4FRocketEndBattleText, RocketHideoutB4FRocketAfterBattleText
+	def_trainers RocketHideoutB4F, 4
+	trainer EVENT_BEAT_ROCKET_HIDEOUT_4_TRAINER_2, 1, Rocket
 	db -1 ; end
 
 RocketHideoutB4FJessieJamesText:
 	text_end
 
 RocketHideoutB4FText11:
-	text_far _RocketHideoutJessieJamesText1
+	text "ちょっと　まったー！！@"
 	text_asm
 	ld c, 10
 	call DelayFrames
@@ -330,15 +324,19 @@ RocketHideoutB4FText11:
 	jp TextScriptEnd
 
 RocketHideoutB4FText12:
-	text_far _RocketHideoutJessieJamesText2
-	text_end
+	text "よくも　オツキミヤマでは"
+	line "じゃまを　してくれたな！"
+
+	para "このまえの　かりを　かえすぜ！"
+	done
 
 RocketHideoutB4FJessieJamesEndBattleText:
-	text_far _RocketHideoutJessieJamesText3
-	text_end
+	text "ほんとに"
+	line "にくたらしい　ぢゃりボーイね"
+	prompt
 
 RocketHideoutB4FText13:
-	text_far _RocketHideoutJessieJamesText4
+	text "やなかんじぃー！@"
 	text_asm
 	ld c, 64
 	call DelayFrames
@@ -373,29 +371,54 @@ RocketHideoutB4FGiovanniText:
 	jp TextScriptEnd
 
 .ImpressedYouGotHereText:
-	text_far _RocketHideoutB4FGiovanniImpressedYouGotHereText
-	text_end
+	text "ほほうッ！"
+	line "こんな　ところ　まで　よくきた"
+
+	para "せかい　じゅうの　#を"
+	line "わるだくみに　つかい　まくって"
+	cont "かねもうけ　する　<ROCKET>！"
+
+	para "わたしが"
+	line "その　リーダー　サカキだ！"
+
+	para "わたしに　はむかう　なら"
+	line "いたい　めに　あって　もらう！"
+	done
 
 .WhatCannotBeText:
-	text_far _RocketHideoutB4FGiovanniWhatCannotBeText
-	text_end
+	text "ぐ　ぐーッ！"
+	line "そんな　ばかなーッ！"
+	prompt
 
 RocketHideoutB4FGiovanniHopeWeMeetAgainText:
-	text_far _RocketHideoutB4FGiovanniHopeWeMeetAgainText
-	text_end
+	text "<⋯>　きみは　とても　だいじに"
+	line "#を　そだてて　いるな"
+
+	para "そんな　こどもに"
+	line "わたしの　かんがえは"
+	cont "とても　りかい　できないだろう"
+
+	para "　<⋯>！"
+	line "ここは　いちど　みを　ひこう！"
+
+	para "きみとは　また　どこかで"
+	line "たたかいたい　ものだ<⋯>！"
+	done
 
 RocketHideoutB4FRocketText:
 	text_asm
-	ld hl, RocketHideout4TrainerHeader0
+	ld hl, RocketHideoutB4F_TrainerHeader0
 	call TalkToTrainer
 	jp TextScriptEnd
 
 RocketHideoutB4FRocketBattleText:
-	text_far _RocketHideoutB4FRocketBattleText
-	text_end
+	text "はははーッ！"
+	line "エレベータが　つかえないって？"
+	cont "カギは　だれが　もってるのかなー？"
+	done
 
 RocketHideoutB4FRocketEndBattleText:
-	text_far _RocketHideoutB4FRocketEndBattleText
+	text "そんな<⋯>！@"
 	text_promptbutton
 	text_asm
 	SetEvent EVENT_ROCKET_DROPPED_LIFT_KEY
@@ -411,5 +434,7 @@ RocketHideoutB4FRocketAfterBattleText:
 	jp TextScriptEnd
 
 .Text:
-	text_far _RocketHideoutB4FRocketAfterBattleText
-	text_end
+	text "しまった<⋯>！"
+	line "せっかく　かくして　おいた"
+	cont "エレベータの　カギが<⋯>！"
+	done

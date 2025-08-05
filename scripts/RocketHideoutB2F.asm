@@ -1,6 +1,6 @@
 RocketHideoutB2F_Script:
 	call EnableAutoTextBoxDrawing
-	ld hl, RocketHideout2TrainerHeaders
+	ld hl, RocketHideoutB2F_TrainerHeaders
 	ld de, RocketHideoutB2F_ScriptPointers
 	ld a, [wRocketHideoutB2FCurScript]
 	call ExecuteCurMapScriptInTable
@@ -278,26 +278,28 @@ RocketHideoutB2F_TextPointers:
 	dw_const PickUpItemText,             TEXT_ROCKETHIDEOUTB2F_TM_HORN_DRILL
 	dw_const PickUpItemText,             TEXT_ROCKETHIDEOUTB2F_SUPER_POTION
 
-RocketHideout2TrainerHeaders:
-	def_trainers
-RocketHideout2TrainerHeader0:
-	trainer EVENT_BEAT_ROCKET_HIDEOUT_2_TRAINER_0, 4, RocketHideoutB2FRocketBattleText, RocketHideoutB2FRocketEndBattleText, RocketHideoutB2FRocketAfterBattleText
+	def_trainers RocketHideoutB2F
+	trainer EVENT_BEAT_ROCKET_HIDEOUT_2_TRAINER_0, 4, Rocket
 	db -1 ; end
 
 RocketHideoutB2FRocketText:
 	text_asm
-	ld hl, RocketHideout2TrainerHeader0
+	ld hl, RocketHideoutB2F_TrainerHeader0
 	call TalkToTrainer
 	jp TextScriptEnd
 
 RocketHideoutB2FRocketBattleText:
-	text_far _RocketHideoutB2FRocketBattleText
-	text_end
+	text "シルフスコープを　つかうと"
+	line "みえない　ゆうれいも　みえるって"
+	cont "ボスが　いってたぞ"
+	done
 
 RocketHideoutB2FRocketEndBattleText:
-	text_far _RocketHideoutB2FRocketEndBattleText
-	text_end
+	text "まいった！"
+	prompt
 
 RocketHideoutB2FRocketAfterBattleText:
-	text_far _RocketHideoutB2FRocketAfterBattleText
-	text_end
+	text "<ROCKET>の　ほんぶは"
+	line "ちか　４かい　まで　ある"
+	cont "ボスまで　たどり　つけるかな？"
+	done
