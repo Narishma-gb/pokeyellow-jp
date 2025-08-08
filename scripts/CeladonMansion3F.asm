@@ -32,12 +32,16 @@ CeladonMansion3FProgrammerText:
 	jp TextScriptEnd
 
 CeladonMansion3Text_486f0:
-	text_far _CeladonMansion3FProgrammerText
-	text_end
+	text "おれ？　プログラマー　だよ！"
+	done
 
 CeladonMansion3Text_486f5:
-	text_far _CeladonMansion3FProgrammerText2
-	text_end
+	text "おれ？　プログラマー　だよ！"
+
+	para "おどろいたなー！"
+	line "ずかんを　かんせいさせる　ひとが"
+	cont "いるとは　おもわなかったよ！"
+	done
 
 CeladonMansion3FGraphicArtistText:
 	text_asm
@@ -82,24 +86,30 @@ CeladonMansion3FGraphicArtistText:
 	jp TextScriptEnd
 
 .Text1:
-	text_far _CeladonMansion3FGraphicArtistText
-	text_end
+	text "おれ　グラフィッカー！"
+	line "おまえを　かいたの　おれさ！"
+	done
 
 .Text2:
-	text_far _CeladonMansion3FGraphicArtistText2
-	text_end
+	text "おれ　グラフィッカー！"
+
+	para "おっ　ずかん　かんせい　したんだ！"
+	line "きねんに　ひょうしょうじょう　を"
+	cont "プリント　して　あげようか？"
+	done
 
 .Text3:
-	text_far _CeladonMansion3FGraphicArtistText3
-	text_end
+	text "プリント　したく　なったら"
+	line "こえを　かけてね"
+	done
 
 .Text4:
-	text_far _CeladonMansion3FGraphicArtistText4
-	text_end
+	text "おわったよ"
+	done
 
 .Text5:
-	text_far _CeladonMansion3FGraphicArtistText5
-	text_end
+	text "プリントは　ちゅうし　するよ"
+	done
 
 CeladonMansion3FWriterText:
 	text_asm
@@ -113,12 +123,20 @@ CeladonMansion3FWriterText:
 	jp TextScriptEnd
 
 .Text1:
-	text_far _CeladonMansion3FWriterText
-	text_end
+	text "ぼく　シナリオ　かいた！"
+	line "あの<⋯>　エリカ　かわいい　でしょ"
+
+	para "カスミも　いいよね！"
+
+	para "ナツメも　いいよね！"
+	done
 
 .Text2:
-	text_far _CeladonMansion3FWriterText2
-	text_end
+	text "ぼく　シナリオ　かいた！"
+
+	para "ぜんぶの　#みつけてくれて"
+	line "とても　うれしいよ！"
+	done
 
 CeladonMansion3FGameDesignerText:
 	text_asm
@@ -139,11 +157,23 @@ CeladonMansion3FGameDesignerText:
 	jp TextScriptEnd
 
 .Text:
-	text_far _CeladonMansion3FGameDesignerText
-	text_end
+	text "そーですかー！"
+
+	para "ぼくは　ゲーム　デザイナー"
+
+	para "#ずかん　ぜんぶ　あつめるの"
+	line "たいへん　だけど　がんばって！"
+	cont "もし　ぜんぶ　あつめたら"
+
+	para "おしえてね！"
+	done
 
 .CompletedDexText:
-	text_far _CeladonMansion3FGameDesignerCompletedDexText
+	text "わあ　すごい！"
+	line "#ずかん　ぜんぶの　ページ"
+	cont "とうとう　あつめたんだね！"
+	cont "おめでとう！"
+	cont "<⋯><⋯>@"
 	text_promptbutton
 	text_asm
 	callfar DisplayDiploma
@@ -152,8 +182,10 @@ CeladonMansion3FGameDesignerText:
 	jp TextScriptEnd
 
 .UnlockedDiplomaPrinting
-	text_far _CeladonMansion3FGameDesignerCompletedDexText2
-	text_end
+	text "かいはつの　みんなにも"
+	line "ひょうしょうじょう　を"
+	cont "みせて　あげてよ！"
+	done
 
 CeladonMansion3FGameProgramPCText:
 	text_asm

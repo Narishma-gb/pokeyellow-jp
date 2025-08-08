@@ -1,6 +1,6 @@
 MtMoonB2F_Script:
 	call EnableAutoTextBoxDrawing
-	ld hl, MtMoon3TrainerHeaders
+	ld hl, MtMoonB2F_TrainerHeaders
 	ld de, MtMoonB2F_ScriptPointers
 	ld a, [wMtMoonB2FCurScript]
 	call ExecuteCurMapScriptInTable
@@ -74,10 +74,6 @@ MtMoonB2F_ScriptPointers:
 	dw_const MtMoonB2FScript15,                        SCRIPT_MTMOONB2F_SCRIPT15
 
 MtMoonB2FDefaultScript:
-IF DEF(_DEBUG)
-	call DebugPressedOrHeldB
-	ret nz
-ENDC
 	CheckEitherEventSet EVENT_GOT_DOME_FOSSIL, EVENT_GOT_HELIX_FOSSIL
 	call z, MtMoonB2FScript_49d28
 	CheckEvent EVENT_BEAT_MT_MOON_3_JESSIE_JAMES
@@ -415,36 +411,32 @@ MtMoonB2FScript_HideObject:
 
 MtMoonB2F_TextPointers:
 	def_text_pointers
-	dw_const MtMoonB2FSuperNerdText,                TEXT_MTMOONB2F_SUPER_NERD
-	dw_const MtMoonB2FJessieJamesText,              TEXT_MTMOONB2F_JESSIE
-	dw_const MtMoonB2FRocket1Text,                  TEXT_MTMOONB2F_ROCKET1
-	dw_const MtMoonB2FRocket2Text,                  TEXT_MTMOONB2F_ROCKET2
-	dw_const MtMoonB2FRocket3Text,                  TEXT_MTMOONB2F_ROCKET3
-	dw_const MtMoonB2FJessieJamesText,              TEXT_MTMOONB2F_JAMES
-	dw_const MtMoonB2FDomeFossilText,               TEXT_MTMOONB2F_DOME_FOSSIL
-	dw_const MtMoonB2FHelixFossilText,              TEXT_MTMOONB2F_HELIX_FOSSIL
-	dw_const PickUpItemText,                        TEXT_MTMOONB2F_HP_UP
-	dw_const PickUpItemText,                        TEXT_MTMOONB2F_TM_MEGA_PUNCH
-	dw_const MtMoonB2FSuperNerdThenThisIsMineText,  TEXT_MTMOONB2F_SUPER_NERD_THEN_THIS_IS_MINE
-	dw_const MtMoonB2FText12,                       TEXT_MTMOONB2F_TEXT12
-	dw_const MtMoonB2FText13,                       TEXT_MTMOONB2F_TEXT13
-	dw_const MtMoonB2FText14,                       TEXT_MTMOONB2F_TEXT14
+	dw_const MtMoonB2FSuperNerdText,               TEXT_MTMOONB2F_SUPER_NERD
+	dw_const MtMoonB2FJessieJamesText,             TEXT_MTMOONB2F_JESSIE
+	dw_const MtMoonB2FRocket1Text,                 TEXT_MTMOONB2F_ROCKET1
+	dw_const MtMoonB2FRocket2Text,                 TEXT_MTMOONB2F_ROCKET2
+	dw_const MtMoonB2FRocket3Text,                 TEXT_MTMOONB2F_ROCKET3
+	dw_const MtMoonB2FJessieJamesText,             TEXT_MTMOONB2F_JAMES
+	dw_const MtMoonB2FDomeFossilText,              TEXT_MTMOONB2F_DOME_FOSSIL
+	dw_const MtMoonB2FHelixFossilText,             TEXT_MTMOONB2F_HELIX_FOSSIL
+	dw_const PickUpItemText,                       TEXT_MTMOONB2F_HP_UP
+	dw_const PickUpItemText,                       TEXT_MTMOONB2F_TM_MEGA_PUNCH
+	dw_const MtMoonB2FSuperNerdThenThisIsMineText, TEXT_MTMOONB2F_SUPER_NERD_THEN_THIS_IS_MINE
+	dw_const MtMoonB2FText12,                      TEXT_MTMOONB2F_TEXT12
+	dw_const MtMoonB2FText13,                      TEXT_MTMOONB2F_TEXT13
+	dw_const MtMoonB2FText14,                      TEXT_MTMOONB2F_TEXT14
 
-MtMoon3TrainerHeaders:
-	def_trainers 3
-MtMoon3TrainerHeader0:
-	trainer EVENT_BEAT_MT_MOON_3_TRAINER_0, 4, MtMoonB2FRocket2BattleText, MtMoonB2FRocket2EndBattleText, MtMoonB2FRocket2AfterBattleText
-MtMoon3TrainerHeader1:
-	trainer EVENT_BEAT_MT_MOON_3_TRAINER_1, 4, MtMoonB2FRocket3BattleText, MtMoonB2FRocket3EndBattleText, MtMoonB2FRocket3AfterBattleText
-MtMoon3TrainerHeader2:
-	trainer EVENT_BEAT_MT_MOON_3_TRAINER_2, 4, MtMoonB2FRocket4BattleText, MtMoonB2FRocket4EndBattleText, MtMoonB2FRocket4AfterBattleText
+	def_trainers MtMoonB2F, 3
+	trainer EVENT_BEAT_MT_MOON_3_TRAINER_0, 4, Rocket1
+	trainer EVENT_BEAT_MT_MOON_3_TRAINER_1, 4, Rocket2
+	trainer EVENT_BEAT_MT_MOON_3_TRAINER_2, 4, Rocket3
 	db -1 ; end
 
 MtMoonB2FJessieJamesText:
 	text_end
 
 MtMoonB2FText12:
-	text_far _MtMoonJessieJamesText1
+	text "おまち！！@"
 	text_asm
 	ld c, 10
 	call DelayFrames
@@ -460,15 +452,17 @@ MtMoonB2FText12:
 	jp TextScriptEnd
 
 MtMoonB2FText13:
-	text_far _MtMoonJessieJamesText2
-	text_end
+	text "かせきは　あたしたち"
+	line "<ROCKET>の　ものよ！"
+	done
 
 MtMoonB2FJessieJamesEndBattleText:
-	text_far _MtMoonJessieJamesText3
-	text_end
+	text "まさか"
+	line "こんな　こどもに　まけるなんて"
+	prompt
 
 MtMoonB2FText14:
-	text_far _MtMoonJessieJamesText4
+	text "やなかんじぃー！@"
 	text_asm
 	ld c, 64
 	call DelayFrames
@@ -507,17 +501,17 @@ MtMoonB2FSuperNerdText:
 
 MtMoonB2FRocket1Text:
 	text_asm
-	ld hl, MtMoon3TrainerHeader0
+	ld hl, MtMoonB2F_TrainerHeader0
 	jr MtMoonB2FTalkToTrainer
 
 MtMoonB2FRocket2Text:
 	text_asm
-	ld hl, MtMoon3TrainerHeader1
+	ld hl, MtMoonB2F_TrainerHeader1
 	jr MtMoonB2FTalkToTrainer
 
 MtMoonB2FRocket3Text:
 	text_asm
-	ld hl, MtMoon3TrainerHeader2
+	ld hl, MtMoonB2F_TrainerHeader2
 MtMoonB2FTalkToTrainer:
 	call TalkToTrainer
 	jp TextScriptEnd
@@ -546,8 +540,8 @@ MtMoonB2FDomeFossilText:
 	jp TextScriptEnd
 
 .YouWantText:
-	text_far _MtMoonB2FDomeFossilYouWantText
-	text_end
+	text "こうらの　カセキに　する？"
+	done
 
 MtMoonB2FHelixFossilText:
 	text_asm
@@ -573,15 +567,18 @@ MtMoonB2FHelixFossilText:
 	jp TextScriptEnd
 
 .YouWantText:
-	text_far _MtMoonB2FHelixFossilYouWantText
-	text_end
+	text "かいの　カセキに　する？"
+	done
 
 MtMoonB2FReceivedFossilText:
 	ld hl, .Text
 	jp PrintText
 
 .Text:
-	text_far _MtMoonB2FReceivedFossilText
+	text "<PLAYER>は"
+	line "@"
+	text_ram wStringBuffer
+	text "を　てにいれた！@"
 	sound_get_key_item
 	text_waitbutton
 	text_end
@@ -592,63 +589,87 @@ MtMoonB2FYouHaveNoRoomText:
 	jp TextScriptEnd
 
 .Text:
-	text_far _MtMoonB2FYouHaveNoRoomText
+	text "なーんだ　もう　もてないじゃん@"
 	text_waitbutton
 	text_end
 
 MtMoonB2FSuperNerdTheyreBothMineText:
-	text_far _MtMoonB2FSuperNerdTheyreBothMineText
-	text_end
+	text "こら　まてよ！"
+
+	para "この　カセキは"
+	line "ぼくが　みつけたんだ"
+	cont "ふたつ　とも　ぼくのだ！"
+	done
 
 MtMoonB2FSuperNerdOkIllShareText:
-	text_far _MtMoonB2FSuperNerdOkIllShareText
-	text_end
+	text "わかった！"
+	line "おまえにも　わけて　やるよ"
+	prompt
 
 MtMoonB2fSuperNerdEachTakeOneText:
-	text_far _MtMoonB2fSuperNerdEachTakeOneText
-	text_end
+	text "ぼくと　おまえで"
+	line "カセキを　１こ　ずつ　だ！"
+	cont "ひとり　じめは　ダメだぞ！"
+	done
 
 MtMoonB2FSuperNerdTheresAPokemonLabText:
-	text_far _MtMoonB2FSuperNerdTheresAPokemonLabText
-	text_end
+	text "ここから　すごく　とおいけど"
+	line "グレン　タウンに"
+	cont "#　けんきゅうじょが　ある"
+
+	para "カセキを　よみがえらせる"
+	line "けんきゅうも　してる　らしいぜ"
+	done
 
 MtMoonB2FSuperNerdThenThisIsMineText:
-	text_far _MtMoonB2FSuperNerdThenThisIsMineText
+	text "それじゃ"
+	line "これは　ぼくの　ものだ！@"
 	sound_get_key_item
 	text_end
 
+MtMoonB2FRocket1BattleText:
+	text "#　マフィア"
+	line "<ROCKET>は"
+	cont "こわくて　つよい　のだ！"
+	done
+
+MtMoonB2FRocket1EndBattleText:
+	text "しくじったか！"
+	prompt
+
+MtMoonB2FRocket1AfterBattleText:
+	text "くそ！"
+	line "なかまが　だまっちゃ　いねえぞ"
+	done
+
 MtMoonB2FRocket2BattleText:
-	text_far _MtMoonB2FRocket2BattleText
-	text_end
+	text "おれたちは"
+	line "だいじな　しごとを　してるんだ！"
+	cont "こどもは　おうちへ　かえりな"
+	done
 
 MtMoonB2FRocket2EndBattleText:
-	text_far _MtMoonB2FRocket2EndBattleText
-	text_end
+	text "なかなか　やるな"
+	prompt
 
 MtMoonB2FRocket2AfterBattleText:
-	text_far _MtMoonB2FRocket2AfterBattleText
-	text_end
+	text "カセキを　みつけたら"
+	line "ばしょだけ　おしえて"
+	cont "さっさと　かえるんだな！"
+	done
 
 MtMoonB2FRocket3BattleText:
-	text_far _MtMoonB2FRocket3BattleText
-	text_end
+	text "おうっ！"
+	line "おとなの　せかいに"
+	cont "くびを　つっこむと　あぶないぜ！"
+	done
 
 MtMoonB2FRocket3EndBattleText:
-	text_far _MtMoonB2FRocket3EndBattleText
-	text_end
+	text "あたま　くるぜ"
+	prompt
 
 MtMoonB2FRocket3AfterBattleText:
-	text_far _MtMoonB2FRocket3AfterBattleText
-	text_end
-
-MtMoonB2FRocket4BattleText:
-	text_far _MtMoonB2FRocket4BattleText
-	text_end
-
-MtMoonB2FRocket4EndBattleText:
-	text_far _MtMoonB2FRocket4EndBattleText
-	text_end
-
-MtMoonB2FRocket4AfterBattleText:
-	text_far _MtMoonB2FRocket4AfterBattleText
-	text_end
+	text "にんげんが　うまれる　まえから"
+	line "この　あたりには"
+	cont "#が　すんでた　らしいぜ"
+	done

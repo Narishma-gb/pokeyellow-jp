@@ -48,17 +48,24 @@ MagikarpSalesman::
 	ret
 
 .IGotADealText
-	text_far _MtMoonPokecenterMagikarpSalesmanIGotADealText
-	text_end
+	text "おじさん『ぼっちゃん"
+	line "あ·な·た·だけに<⋯>！"
+	cont "いい　おはなしが　ありまして"
+
+	para "ひみつの　#　コイキングが"
+	line "なんと　たったの　５００円！"
+	cont "どうだい　かうかね？"
+	done
 
 .NoText
-	text_far _MtMoonPokecenterMagikarpSalesmanNoText
-	text_end
+	text "そお？　ざんねんだねえ<⋯>"
+	done
 
 .NoMoneyText
-	text_far _MtMoonPokecenterMagikarpSalesmanNoMoneyText
-	text_end
+	text "おかね　たりない　みたいだねえ"
+	done
 
 .NoRefundsText
-	text_far _MtMoonPokecenterMagikarpSalesmanNoRefundsText
-	text_end
+	text "おじさん『そうそう　#の"
+	line "へんぴんは　おことわり　だからな"
+	done

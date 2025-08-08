@@ -11,7 +11,7 @@ CeladonMansion1F_TextPointers:
 	dw_const CeladonMansion1FManagersSuiteSignText, TEXT_CELADONMANSION1F_MANAGERS_SUITE_SIGN
 
 CeladonMansion1FMeowthText:
-	text_far _CeladonMansion1FMeowthText
+	text "ニャース『にゃーご！@"
 	text_asm
 	ld a, MEOWTH
 	call PlayCry
@@ -31,19 +31,20 @@ CeladonMansion1FGrannyText:
 	jp TextScriptEnd
 
 CeladonMansion1FClefairyText:
-	text_far _CeladonMansion1FClefairyText
+	text "ピッピ『ぴ　ぴっぴ！@"
 	text_asm
 	ld a, CLEFAIRY
 	call PlayCry
 	jp TextScriptEnd
 
 CeladonMansion1FNidoranFText:
-	text_far _CeladonMansion1FNidoranFText
+	text "ニドラン『きゃ　きゃう！@"
 	text_asm
 	ld a, NIDORAN_F
 	call PlayCry
 	jp TextScriptEnd
 
 CeladonMansion1FManagersSuiteSignText:
-	text_far _CeladonMansion1FManagersSuiteSignText
-	text_end
+	text "タマムシ　マンション"
+	line "<⋯>　かんりにん　しつ"
+	done

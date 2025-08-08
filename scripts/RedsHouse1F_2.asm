@@ -7,8 +7,15 @@ RedsHouse1FPrintMomText::
 	ret
 
 .WakeUpText:
-	text_far _RedsHouse1FMomWakeUpText
-	text_end
+	text "おかあさん『<⋯>　そうね"
+	line "おとこのこは　いつか"
+	cont "たびに　でるもの　なのよ"
+	cont "うん<⋯>　テレビの　はなしよ！"
+
+	para "そういえば"
+	line "となりの　オーキドはかせが"
+	cont "あなたを　さがしてたわよ"
+	done
 
 RedsHouse1FMomHealScript:
 	ld hl, RedsHouse1FMomYouShouldRestText
@@ -32,11 +39,20 @@ RedsHouse1FMomHealScript:
 	ret
 
 RedsHouse1FMomYouShouldRestText:
-	text_far _RedsHouse1FMomYouShouldRestText
-	text_end
+	text "おかあさん『<PLAYER><⋯>！"
+	line "あんまり　むり　させてると"
+	cont "#に　きらわれるわよ"
+
+	para "やすんで　いったら　どうかしら<⋯>？"
+	prompt
+
 RedsHouse1FMomLookingGreatText:
-	text_far _RedsHouse1FMomLookingGreatText
-	text_end
+	text "おかあさん『あらあら！"
+	line "あなたも　#も"
+	cont "げんき　いっぱいね！"
+	cont "それじゃ　きを　つけて！"
+	cont "いってらっしゃい！"
+	done
 
 RedsHouse1FPrintTVText::
 	ld hl, .WrongSideText
@@ -49,9 +65,13 @@ RedsHouse1FPrintTVText::
 	ret
 
 .StandByMeMovieText:
-	text_far _RedsHouse1FTVStandByMeMovieText
-	text_end
+	text "テレビで　えいがを　やってる！"
+	line "おとこのこが　４にん"
+	cont "せんろのうえを　あるいてる<⋯>"
+
+	para "<⋯>　ぼくも　もう　いかなきゃ！"
+	done
 
 .WrongSideText:
-	text_far _RedsHouse1FTVWrongSideText
-	text_end
+	text "みえない<⋯>"
+	done

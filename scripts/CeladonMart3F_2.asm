@@ -19,18 +19,30 @@ CeladonMart3FPrintClerkText::
 	ret
 
 .TM18PreReceiveText:
-	text_far _CeladonMart3FClerkTM18PreReceiveText
-	text_end
+	text "いらっしゃい！"
+	line "いやあー！"
+	cont "#　やっと　おわったよ！"
+
+	para "きみは　まだ　なの？"
+	line "それじゃあ"
+	cont "いい　もの　あげよう"
+	prompt
 
 .ReceivedTM18Text:
-	text_far _CeladonMart3FClerkReceivedTM18Text
+	text "<PLAYER>は　てんいん　から"
+	line "@"
+	text_ram wStringBuffer
+	text "を　もらった！@"
 	sound_get_item_1
 	text_end
 
 .TM18ExplanationText:
-	text_far _CeladonMart3FClerkTM18ExplanationText
-	text_end
+	text "てんいんの　プレゼント　だけに"
+	line "<TM>１８の　わざは"
+	cont "<⋯>　カウンター！　だよ！"
+	cont "それじゃ　がんばってね！"
+	done
 
 .TM18NoRoomText:
-	text_far _CeladonMart3FClerkTM18NoRoomText
-	text_end
+	text "にもつが　いっぱいだ！"
+	done

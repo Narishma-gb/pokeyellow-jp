@@ -27,45 +27,65 @@ CeladonMart3FClerkText:
 	jp TextScriptEnd
 
 CeladonMart3FGameBoyKid1Text:
-	text_far _CeladonMart3FGameBoyKid1Text
-	text_end
+	text "とった　ひとの　なまえと"
+	line "アイディが　#　ごとに"
+	cont "きろく　されてるよ"
+	done
 
 CeladonMart3FGameBoyKid2Text:
-	text_far _CeladonMart3FGameBoyKid2Text
-	text_end
+	text "やったー！"
+
+	para "となりのこが　ゴーストと　ガルーラ"
+	line "こうかん　してくれるって！"
+	done
 
 CeladonMart3FGameBoyKid3Text:
-	text_far _CeladonMart3FGameBoyKid3Text
-	text_end
+	text "はやく　きて！"
+	line "ゴースト　ちゃーん！"
+
+	para "ぼくは"
+	line "ゴースト　マニア　なのね！"
+
+	para "<⋯>　あー？"
+
+	para "てんそう　されて　きた　ゴーストが"
+	line "べつの　#に！？"
+	done
 
 CeladonMart3FLittleBoyText:
-	text_far _CeladonMart3FLittleBoyText
-	text_end
+	text "ひとから　もらった　#は"
+	line "アイディが　ちがうから　わかるよ"
+	done
 
 CeladonMart3FSNESText:
-	text_far _CeladonMart3FSNESText
-	text_end
+	text "スーパー　ファミコン　だ！"
+	done
 
 CeladonMart3FRPGText:
-	text_far _CeladonMart3FRPGText
-	text_end
+	text "ロールプレイング　ゲームだ！"
+	line "<⋯>　あそんでく　ひまが　ない"
+	done
 
 CeladonMart3FSportsGameText:
-	text_far _CeladonMart3FSportsGameText
-	text_end
+	text "これは　スポーツ　ゲームだ！"
+	line "<⋯>　おとうさんが　すきそう！"
+	done
 
 CeladonMart3FPuzzleGameText:
-	text_far _CeladonMart3FPuzzleGameText
-	text_end
+	text "パズル　ゲームだ<⋯>！"
+	line "<⋯>　はじめたら　やめられない"
+	done
 
 CeladonMart3FFightingGameText:
-	text_far _CeladonMart3FFightingGameText
-	text_end
+	text "たいせん　アクションゲームだ！"
+	line "<⋯>　ちょっと　むずかしそう！"
+	done
 
 CeladonMart3FCurrentFloorSignText:
-	text_far _CeladonMart3FCurrentFloorSignText
-	text_end
+	text "３かい<⋯>テレビ　ゲーム　ショップ"
+	done
 
 CeladonMart3FPokemonPosterText:
-	text_far _CeladonMart3FPokemonPosterText
-	text_end
+	text "あかと　みどり！"
+	line "どっちも　ポケット　モンスター！"
+	done

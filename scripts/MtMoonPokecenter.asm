@@ -16,12 +16,20 @@ MtMoonPokecenterNurseText:
 	script_pokecenter_nurse
 
 MtMoonPokecenterYoungsterText:
-	text_far _MtMoonPokecenterYoungsterText
-	text_end
+	text "ボールを　ベルトに　セット"
+	line "１　２　３　４　５　６<⋯>　と！"
+
+	para "うん<⋯>　つれて　いける"
+	line "#は　６ひき　までだ"
+	done
 
 MtMoonPokecenterGentlemanText:
-	text_far _MtMoonPokecenterGentlemanText
-	text_end
+	text "ハナダ　シティの　みんか"
+	line "おそわれる<⋯>　か！"
+
+	para "しんぶんに　<ROCKET>の"
+	line "じけんが　のらない　ひは　ないな"
+	done
 
 MtMoonPokecenterMagikarpSalesmanText:
 	text_asm
@@ -29,8 +37,8 @@ MtMoonPokecenterMagikarpSalesmanText:
 	jp TextScriptEnd
 
 MtMoonPokecenterClipboardText:
-	text_far _MtMoonPokecenterClipboardText
-	text_end
+	text_start
+	done
 
 MtMoonPokecenterLinkReceptionistText:
 	script_cable_club_receptionist

@@ -14,12 +14,17 @@ CeladonMansion1FPrintGrannyText::
 	ret
 
 CeladonMansion1Text_f1e96:
-	text_far _CeladonMansion1Text2
+	text "#に　かこまれてると"
+	line "ひとり　ぐらしも　さびしく　ないわ"
+
+	para "うちの　ニャース　なんか"
+	line "たまに　おかね　ひろって　くるの@"
 	text_waitbutton
 	text_end
 
 CeladonMansionText_f1e9c:
-	text_far _CeladonMansion1Text6
+	text "<⋯>あら　あなたも　かわいい"
+	line "ピカチュウを　つれてるわね@"
 	text_promptbutton
 	text_end
 
@@ -54,25 +59,33 @@ PikachuHappinessThresholds_f1eb9:
 	dw -256, CeladonMansion1Text_f1eee
 
 CeladonMansion1Text_f1ed5:
-	text_far _CeladonMansion1Text7
-	text_end
+	text "だけど　ちっとも　あなたに"
+	line "なついてないようね"
+	done
 
 CeladonMansion1Text_f1eda:
-	text_far _CeladonMansion1Text8
-	text_end
+	text "だけど　もうすこし　かわいがって"
+	line "あげたら　どうかしら"
+	done
 
 CeladonMansion1Text_f1edf:
-	text_far _CeladonMansion1Text9
-	text_end
+	text "こんな　かわいい　#と"
+	line "いっしょで　あなたも　しあわせね"
+	done
 
 CeladonMansion1Text_f1ee4:
-	text_far _CeladonMansion1Text10
-	text_end
+	text "その　ピカチュウ"
+	line "あなたに　よく　なついているようね"
+	done
 
 CeladonMansion1Text_f1ee9:
-	text_far _CeladonMansion1Text11
-	text_end
+	text "しかも　とっても　あなたに"
+	line "なついて　しあわせそうだわ"
+	done
 
 CeladonMansion1Text_f1eee:
-	text_far _CeladonMansion1Text12
-	text_end
+	text "しかも　あなたたちって"
+	line "さいこうの　コンビって　かんじよ"
+
+	para "みていて　とっても　うらやましいわ！"
+	done

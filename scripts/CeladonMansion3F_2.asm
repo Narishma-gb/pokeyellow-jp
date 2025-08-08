@@ -4,8 +4,9 @@ CeladonMansion3FPrintGameProgramPCText::
 	ret
 
 .text
-	text_far _CeladonMansion3FGameProgramPCText
-	text_end
+	text "ゲームの　プログラムだ！"
+	line "これ　かえたら　バグる　かも"
+	done
 
 CeladonMansion3FPrintPlayingGamePCText::
 	ld hl, .text
@@ -13,8 +14,9 @@ CeladonMansion3FPrintPlayingGamePCText::
 	ret
 
 .text
-	text_far _CeladonMansion3FPlayingGamePCText
-	text_end
+	text "<PC>で　しごと　ちゅう<⋯>"
+	line "と　おもったら　ゲーム　だった！"
+	done
 
 CeladonMansion3FPrintGameScriptPCText::
 	ld hl, .text
@@ -22,8 +24,10 @@ CeladonMansion3FPrintGameScriptPCText::
 	ret
 
 .text
-	text_far _CeladonMansion3FGameScriptPCText
-	text_end
+	text "<⋯>　ポケモンの　シナリオだ！"
+	line "これは　エンディングだ！"
+	cont "いまは　みないで　おこう<⋯>！"
+	done
 
 CeladonMansion3FPrintDevRoomSignText::
 	ld hl, .text
@@ -31,5 +35,5 @@ CeladonMansion3FPrintDevRoomSignText::
 	ret
 
 .text
-	text_far _CeladonMansion3FDevRoomSignText
-	text_end
+	text "ゲームフリーク　かいはつ　しつ"
+	done
