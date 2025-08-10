@@ -137,12 +137,18 @@ Route22Rival1StartBattleScript:
 	ret
 
 Route22Rival1DefeatedText:
-	text_far _Route22Rival1DefeatedText
-	text_end
+	text "あーッ！"
+	line "こいつ　なめた　マネを！"
+	prompt
 
 Route22Rival1VictoryText:
-	text_far _Route22Rival1VictoryText
-	text_end
+	text "<RIVAL>『なんだ？"
+	line "#　２ひきも"
+	cont "もってるの　なぜか　だって？"
+
+	para "おまえも"
+	line "つかまえれば　いい　じゃん！"
+	prompt
 
 Route22Rival1AfterBattleScript:
 	ld a, [wIsInBattle]
@@ -292,12 +298,21 @@ Route22Rival2StartBattleScript:
 	ret
 
 Route22Rival2DefeatedText:
-	text_far _Route22Rival2DefeatedText
-	text_end
+	text "あ　こら！"
+
+	para "おれが　ちょっと"
+	line "ゆだん　した　すきに<⋯>　くそう！"
+	prompt
 
 Route22Rival2VictoryText:
-	text_far _Route22Rival2VictoryText
-	text_end
+	text "<RIVAL>『ひゃははッ　<PLAYER>ー！"
+	line "それで　がんばってるのかよ！"
+	cont "おれの　さいのうに　くらべりゃ"
+	cont "<PLAYER>は　まだまだ　だな！"
+
+	para "もっと　れんしゅう　こいよ！"
+	line "あははーッ！"
+	prompt
 
 Route22Rival2AfterBattleScript:
 	ld a, [wIsInBattle]
