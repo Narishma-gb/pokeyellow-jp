@@ -1,7 +1,7 @@
 SilphCo10F_Script:
 	call SilphCo10FGateCallbackScript
 	call EnableAutoTextBoxDrawing
-	ld hl, SilphCo10TrainerHeaders
+	ld hl, SilphCo10F_TrainerHeaders
 	ld de, SilphCo10F_ScriptPointers
 	ld a, [wSilphCo10FCurScript]
 	call ExecuteCurMapScriptInTable
@@ -49,23 +49,20 @@ SilphCo10F_TextPointers:
 	dw_const PickUpItemText,             TEXT_SILPHCO10F_RARE_CANDY
 	dw_const PickUpItemText,             TEXT_SILPHCO10F_CARBOS
 
-SilphCo10TrainerHeaders:
-	def_trainers
-SilphCo10TrainerHeader0:
-	trainer EVENT_BEAT_SILPH_CO_10F_TRAINER_0, 3, SilphCo10FRocketBattleText, SilphCo10FRocketEndBattleText, SilphCo10FRocketAfterBattleText
-SilphCo10TrainerHeader1:
-	trainer EVENT_BEAT_SILPH_CO_10F_TRAINER_1, 4, SilphCo10FScientistBattleText, SilphCo10FScientistEndBattleText, SilphCo10FScientistAfterBattleText
+	def_trainers SilphCo10F
+	trainer EVENT_BEAT_SILPH_CO_10F_TRAINER_0, 3, Rocket
+	trainer EVENT_BEAT_SILPH_CO_10F_TRAINER_1, 4, Scientist
 	db -1 ; end
 
 SilphCo10FRocketText:
 	text_asm
-	ld hl, SilphCo10TrainerHeader0
+	ld hl, SilphCo10F_TrainerHeader0
 	call TalkToTrainer
 	jp TextScriptEnd
 
 SilphCo10FScientistText:
 	text_asm
-	ld hl, SilphCo10TrainerHeader1
+	ld hl, SilphCo10F_TrainerHeader1
 	call TalkToTrainer
 	jp TextScriptEnd
 
@@ -80,33 +77,40 @@ SilphCo10FSilphWorkerFText:
 	jp TextScriptEnd
 
 .ImScaredText:
-	text_far _SilphCo10FSilphWorkerFImScaredText
-	text_end
+	text "うえーん！"
+	cont "こわいよー！"
+	done
 
 .QuietAboutMyCryingText:
-	text_far _SilphCo10FSilphWorkerFQuietAboutMyCryingText
-	text_end
+	text "あたしが　ないてた　こと<⋯>"
+	cont "ないしょに　してね"
+	done
 
 SilphCo10FRocketBattleText:
-	text_far _SilphCo10FRocketBattleText
-	text_end
+	text "１０かいに　ようこそ！"
+	line "よく　ここまで　たどり　ついたな！"
+	done
 
 SilphCo10FRocketEndBattleText:
-	text_far _SilphCo10FRocketEndBattleText
-	text_end
+	text "なんてこった"
+	prompt
 
 SilphCo10FRocketAfterBattleText:
-	text_far _SilphCo10FRocketAfterBattleText
-	text_end
+	text "ここまで　きたのは　ほめるが"
+	line "しゃちょう　しつは"
+	cont "さらに　うえの　かい　だぜ"
+	done
 
 SilphCo10FScientistBattleText:
-	text_far _SilphCo10FScientistBattleText
-	text_end
+	text "もう<⋯>"
+	line "あそびは　おわりに　しよう！"
+	done
 
 SilphCo10FScientistEndBattleText:
-	text_far _SilphCo10FScientistEndBattleText
-	text_end
+	text "あうーん"
+	prompt
 
 SilphCo10FScientistAfterBattleText:
-	text_far _SilphCo10FScientistAfterBattleText
-	text_end
+	text "おれに　かって　まんぞくか"
+	line "じゃ　おうちに　かえんな"
+	done
