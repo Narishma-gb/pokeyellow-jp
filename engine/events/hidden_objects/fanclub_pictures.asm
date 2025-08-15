@@ -7,8 +7,8 @@ FanClubPicture1:
 	ret
 
 FanClubPicture1Text::
-	text_far _FanClubPicture1Text
-	text_end
+	text "わしの　かわいい　ギャロップ"
+	done
 
 FanClubPicture2:
 	ld a, FEAROW
@@ -19,5 +19,5 @@ FanClubPicture2:
 	ret
 
 FanClubPicture2Text::
-	text_far _FanClubPicture2Text
-	text_end
+	text "わしの　いとしい　オニドリル"
+	done

@@ -18,8 +18,13 @@ PewterPokecenterNurseText:
 	script_pokecenter_nurse
 
 PewterPokecenterGentlemanText:
-	text_far _PewterPokecenterGentlemanText
-	text_end
+	text "なに！？"
+
+	para "<ROCKET>が　オツキミやまで<⋯>"
+	line "<⋯>ん？　でんわ　してるんだ！"
+
+	para "じゃま　しないで　くれ！"
+	done
 
 PewterPokecenterJigglypuffText:
 	text_asm

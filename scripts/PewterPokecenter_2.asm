@@ -4,8 +4,12 @@ PewterPokecenterPrintCooltrainerFText::
 	ret
 
 .text
-	text_far _PewterPokecenterText3
-	text_end
+	text "#　センターって　いいわね"
+
+	para "ねむり　どく　やけど　マヒなど"
+	line "#の　たいちょう　も"
+	cont "なおして　くれるのよ"
+	done
 
 PewterJigglypuff::
 	ld a, TRUE
@@ -68,8 +72,8 @@ PewterJigglypuff::
 	ret
 
 .Text:
-	text_far _PewterPokecenterJigglypuffText
-	text_end
+	text "プリン『ぷうー　ぷぷうー"
+	done
 
 .FacingDirections:
 	db $40 | SPRITE_FACING_DOWN

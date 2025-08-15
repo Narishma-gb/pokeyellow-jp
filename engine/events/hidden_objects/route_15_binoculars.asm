@@ -7,11 +7,12 @@ Route15GateLeftBinoculars:
 	ld a, ARTICUNO
 	ld [wCurPartySpecies], a
 	call PlayCry
-	call DisplayMonFrontSpriteInBox
-	xor a
-	ldh [hAutoBGTransferEnabled], a
-	ret
+	jp DisplayMonFrontSpriteInBox
 
 Route15UpstairsBinocularsText::
-	text_far _Route15UpstairsBinocularsText
-	text_end
+	text "ぼうえんきょうを　のぞいた<⋯>"
+
+	para "おおきな　とりが"
+	line "キラキラ　ひかりながら"
+	cont "うみの　ほうへ　とんでいく<⋯>"
+	done

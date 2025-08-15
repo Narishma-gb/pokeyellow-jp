@@ -8,9 +8,15 @@ ViridianForestSouthGate_TextPointers:
 	dw_const ViridianForestSouthGateLittleGirlText, TEXT_VIRIDIANFORESTSOUTHGATE_LITTLE_GIRL
 
 ViridianForestSouthGateGirlText:
-	text_far _ViridianForestSouthGateGirlText
-	text_end
+	text "トキワの　もりへ　いくの？"
+	line "もりは　てんねんの　めいろよ"
+	cont "まよわないよう　きを　つけて"
+	done
 
 ViridianForestSouthGateLittleGirlText:
-	text_far _ViridianForestSouthGateLittleGirlText
-	text_end
+	text "いろんな　#を　あつめるなら"
+	line "いろんな　ところを　あるかないとね"
+
+	para "トキワのもり　いがいだと"
+	line "また　べつの#が　みつかるわ"
+	done
