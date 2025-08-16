@@ -1,7 +1,7 @@
 SilphCo11F_Script:
 	call SilphCo11FGateCallbackScript
 	call EnableAutoTextBoxDrawing
-	ld hl, SilphCo11TrainerHeaders
+	ld hl, SilphCo11F_TrainerHeaders
 	ld de, SilphCo11F_ScriptPointers
 	ld a, [wSilphCo11FCurScript]
 	call ExecuteCurMapScriptInTable
@@ -99,10 +99,6 @@ SilphCo11F_ScriptPointers:
 	dw_const SilphCo11FScript14,                    SCRIPT_SILPHCO11F_SCRIPT14
 
 SilphCo11FDefaultScript:
-IF DEF(_DEBUG)
-	call DebugPressedOrHeldB
-	ret nz
-ENDC
 	CheckEvent EVENT_BEAT_SILPH_CO_11F_JESSIE_JAMES
 	call z, SilphCo11FScript_6229c
 	CheckEvent EVENT_782
@@ -482,14 +478,12 @@ SilphCo11F_TextPointers:
 	dw_const SilphCo11FText9,                         TEXT_SILPHCO11F_TEXT9
 	dw_const SilphCo11FText10,                        TEXT_SILPHCO11F_TEXT10
 
-SilphCo11TrainerHeaders:
-	def_trainers 5
-SilphCo11TrainerHeader0:
-	trainer EVENT_BEAT_SILPH_CO_11F_TRAINER_0, 3, SilphCo11FRocketBattleText, SilphCo11FRocketEndBattleText, SilphCo11FRocketAfterBattleText
+	def_trainers SilphCo11F, 5
+	trainer EVENT_BEAT_SILPH_CO_11F_TRAINER_0, 3, Rocket
 	db -1 ; end
 
 SilphCo11FJessieJamesText:
-	text_far _SilphCoJessieJamesText1
+	text "ちょっと　まったー！！@"
 	text_asm
 	ld c, 10
 	call DelayFrames
@@ -505,15 +499,20 @@ SilphCo11FJessieJamesText:
 	jp TextScriptEnd
 
 SilphCo11FText9:
-	text_far _SilphCoJessieJamesText2
-	text_end
+	text "ボスは　だいじな　はなしちゅうだ！"
+	line "じゃまは　させないからな！"
+	done
 
 SilphCo11FText_624c2:
-	text_far _SilphCoJessieJamesText3
-	text_end
+	text "やっぱり"
+	line "いつもどおり<⋯>なのね"
+	prompt
 
 SilphCo11FText10:
-	text_far _SilphCoJessieJamesText4
+	text "それでは　いつもの"
+	line "まいりましょうか<⋯>"
+
+	para "やなかんじぃー！@"
 	text_asm
 	ld c, 64
 	call DelayFrames
@@ -543,52 +542,111 @@ SilphCo11FSilphPresidentText:
 	jp TextScriptEnd
 
 .Text:
-	text_far _SilphCo11FSilphPresidentText
-	text_end
+	text "しゃちょう『おお　しょうねんよ！"
+	line "たすけて　くれて　ありがとう！"
+
+	para "わたしは"
+	line "ピンチを　すくって　くれた"
+
+	para "きみのことを　このさき"
+	line "けして　わすれない　だろう！"
+
+	para "おお！　そうだ"
+	line "おれいを　さしあげなくては！"
+
+	para "わたしは"
+	line "ふとっぱらで　ある　からして"
+
+	para "ほれ"
+	line "こーんな　ものでは　いかがかな？"
+	prompt
 
 .ReceivedMasterBallText:
-	text_far _SilphCo11FSilphPresidentReceivedMasterBallText
+	text "<PLAYER>は　しゃちょうから"
+	line "@"
+	text_ram wStringBuffer
+	text "を　もらった！@"
 	sound_get_key_item
 	text_end
 
 .MasterBallDescriptionText:
-	text_far _SilphCo11FSilphPresidentMasterBallDescriptionText
-	text_end
+	text "しゃちょう『それは<⋯>"
+	line "どこで　かうことも　できない"
+
+	para "ひみつの"
+	line "しさくひん　マスターボール！"
+
+	para "なげれば　かならず"
+	line "#を　つかまえられる！"
+
+	para "こっそりと<⋯>"
+	line "<⋯>　<⋯>　"
+	cont "つかって　みて　くれたまえ"
+	done
 
 .NoRoomText:
-	text_far _SilphCo11FSilphPresidentNoRoomText
-	text_end
+	text "もちものが　いっぱいだぞ"
+	done
 
 SilphCo11FBeautyText:
-	text_far _SilphCo11FBeautyText
-	text_end
+	text "ひしょ『このたびは　たすけて"
+	line "いただいて　ありがとう　ございます"
+
+	para "しゃちょう　ともども"
+	line "かんしゃの　きもちで　いっぱいです"
+	done
 
 SilphCo11FGiovanniText:
-	text_far _SilphCo11FGiovanniText
-	text_end
+	text "おお　<PLAYER>か？"
+	line "また　あったな！"
+
+	para "おれは　いま　シルフの　しゃちょうと"
+	line "しごとの　はなしを　してるんだ"
+
+	para "おとなの　せかいに"
+	line "くちを　はさまないで　もらいたい"
+
+	para "どうしても　というなら"
+	line "いたいめに　あって　もらうぞ！"
+	done
 
 SilphCo10FGiovanniILostAgainText:
-	text_far _SilphCo10FGiovanniILostAgainText
-	text_end
+	text "はぐ！"
+	line "この　おれが　まける　なんて！"
+	prompt
 
 SilphCo11FGiovanniYouRuinedOurPlansText:
-	text_far _SilphCo11FGiovanniYouRuinedOurPlansText
-	text_end
+	text "くそー　<⋯>しょうが　ない！"
+	line "シルフは　ひとまず　あきらめよう！"
+
+	para "しかし　"
+	line "わが　<ROCKET>は　ふめつだ！"
+
+	para "<PLAYER>！　すべての　#は"
+	line "<ROCKET>の　ために"
+	cont "そんざい　するのだ！"
+	cont "そのことを　わすれるなよ！"
+
+	para "では<⋯>！"
+	line "おれは　たいさん　しよう！"
+	done
 
 SilphCo11FRocketText:
 	text_asm
-	ld hl, SilphCo11TrainerHeader0
+	ld hl, SilphCo11F_TrainerHeader0
 	call TalkToTrainer
 	jp TextScriptEnd
 
 SilphCo11FRocketBattleText:
-	text_far _SilphCo11FRocket2BattleText
-	text_end
+	text "なんだ　おまえは"
+	line "ボスに　なんの　ようだ！"
+	done
 
 SilphCo11FRocketEndBattleText:
-	text_far _SilphCo11FRocket2EndBattleText
-	text_end
+	text "だあー！　やられた"
+	prompt
 
 SilphCo11FRocketAfterBattleText:
-	text_far _SilphCo11FRocket2AfterBattleText
-	text_end
+	text "いって　おくが　ボスは　つよいぞ"
+	line "くれぐれも　きを　つけな"
+	done

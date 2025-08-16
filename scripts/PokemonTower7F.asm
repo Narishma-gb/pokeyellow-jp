@@ -28,10 +28,6 @@ PokemonTower7F_ScriptPointers:
 	dw_const PokemonTower7FWarpToMrFujiHouseScript, SCRIPT_POKEMONTOWER7F_WARP_TO_MR_FUJI_HOUSE
 
 PokemonTower7FScript0:
-IF DEF(_DEBUG)
-	call DebugPressedOrHeldB
-	ret nz
-ENDC
 	CheckEvent EVENT_BEAT_POKEMONTOWER_7_JESSIE_JAMES
 	call z, PokemonTower7FScript_60d2a
 	ret
@@ -267,7 +263,7 @@ PokemonTower7FJessieJamesText:
 	text_end
 
 PokemonTower7FText4:
-	text_far _PokemonTowerJessieJamesText1
+	text "おまち！！@"
 	text_asm
 	ld c, 10
 	call DelayFrames
@@ -283,15 +279,19 @@ PokemonTower7FText4:
 	jp TextScriptEnd
 
 PokemonTower7FText5:
-	text_far _PokemonTowerJessieJamesText2
-	text_end
+	text "この　じいさん　うるさくて"
+	line "こうして　はなしあってたの"
+
+	para "あたしたちを　たおさなきゃ"
+	line "じいさんは　たすけられないわよ！"
+	done
 
 PokemonTower7FJessieJamesEndBattleText:
-	text_far _PokemonTowerJessieJamesText3
-	text_end
+	text "おぼえてろよー"
+	prompt
 
 PokemonTower7FText6:
-	text_far _PokemonTowerJessieJamesText4
+	text "やなかんじぃー！@"
 	text_asm
 	ld c, 64
 	call DelayFrames
@@ -317,5 +317,25 @@ PokemonTower7FMrFujiText:
 	jp TextScriptEnd
 
 .RescueText:
-	text_far _PokemonTower7FMrFujiRescueText
-	text_end
+	text "フジ『え<⋯>　わたしを"
+	line "たすけに　きたんですか？"
+
+	para "<⋯>　どうも　ありがとう"
+	line "でも<⋯>　わたしは<⋯>"
+
+	para "カラカラの　おかあさん　ガラガラの"
+	line "たましいを　なぐさめる　ために"
+	cont "すすんで　ここまで　きたのです"
+
+	para "<⋯>ああ　どうやら　ガラガラも"
+	line "てんごくへ　むかった　ようですね"
+
+	para "せっかく　ここまで　きてくれた"
+	line "きみにも　おれいを　しなきゃね！"
+
+	para "では　これから"
+	line "いっしょに　うちへ　いきましょう"
+
+	para "#ハウスは"
+	line "この　タワーの　ふもとです！"
+	done

@@ -4,8 +4,12 @@ SSAnne2FRoomsPrintGentleman5Text::
 	ret
 
 .text
-	text_far _SSAnne2FRoomsGentleman5Text
-	text_end
+	text "セキチク　シティ　サファリ　ゾーン"
+	line "いった　こと　あるかね？"
+
+	para "あそこは　めずらしい　#が"
+	line "たくさん　いた！"
+	done
 
 SSAnne2FRoomsPrintLittleBoyText::
 	ld hl, .text
@@ -13,8 +17,10 @@ SSAnne2FRoomsPrintLittleBoyText::
 	ret
 
 .text
-	text_far _SSAnne2FRoomsLittleBoyText
-	text_end
+	text "パパも　ぼくも"
+	line "サファリ　ゾーン　だいすき！"
+	cont "また　あそびに　いきたいな！"
+	done
 
 SSAnne2FRoomsPrintBrunetteGirlText::
 	ld hl, .text
@@ -22,8 +28,10 @@ SSAnne2FRoomsPrintBrunetteGirlText::
 	ret
 
 .text
-	text_far _SSAnne2FRoomsBrunetteGirlText
-	text_end
+	text "せんちょうさん　みたんだけど"
+	line "ぐあい　わるいって"
+	cont "まっさおな　かお　してたよ！"
+	done
 
 SSAnne2FRoomsPrintBeautyText::
 	ld hl, .text
@@ -31,5 +39,6 @@ SSAnne2FRoomsPrintBeautyText::
 	ret
 
 .text
-	text_far _SSAnne2FRoomsBeautyText
-	text_end
+	text "けっこう　おおい　らしいわ！"
+	line "ふなよい　する　ひと！"
+	done

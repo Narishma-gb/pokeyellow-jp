@@ -1,6 +1,6 @@
 ViridianForest_Script:
 	call EnableAutoTextBoxDrawing
-	ld hl, ViridianForestTrainerHeaders
+	ld hl, ViridianForest_TrainerHeaders
 	ld de, ViridianForest_ScriptPointers
 	ld a, [wViridianForestCurScript]
 	call ExecuteCurMapScriptInTable
@@ -32,114 +32,137 @@ ViridianForest_TextPointers:
 	dw_const ViridianForestTrainerTips4Text,    TEXT_VIRIDIANFOREST_TRAINER_TIPS4
 	dw_const ViridianForestLeavingSignText,     TEXT_VIRIDIANFOREST_LEAVING_SIGN
 
-ViridianForestTrainerHeaders:
-	def_trainers 2
-ViridianForestTrainerHeader0:
-	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_0, 4, ViridianForestYoungster2BattleText, ViridianForestYoungster2EndBattleText, ViridianForestYoungster2AfterBattleText
-ViridianForestTrainerHeader1:
-	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_1, 4, ViridianForestYoungster3BattleText, ViridianForestYoungster3EndBattleText, ViridianForestYoungster3AfterBattleText
-ViridianForestTrainerHeader2:
-	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_2, 1, ViridianForestYoungster4BattleText, ViridianForestYoungster4EndBattleText, ViridianForestYoungster4AfterBattleText
-ViridianForestTrainerHeader3:
-	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_3, 0, ViridianForestCooltrainerFBattleText, ViridianForestCooltrainerFEndBattleText, ViridianForestCooltrainerFAfterBattleText
-ViridianForestTrainerHeader4:
-	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_4, 4, ViridianForestYoungster5BattleText, ViridianForestYoungster5EndBattleText, ViridianForestYoungster5AfterBattleText
+	def_trainers ViridianForest, 2
+	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_0, 4, Youngster2
+	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_1, 4, Youngster3
+	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_2, 1, Youngster4
+	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_3, 0, CooltrainerF
+	trainer EVENT_BEAT_VIRIDIAN_FOREST_TRAINER_4, 4, Youngster5
 	db -1 ; end
 
 ViridianForestYoungster1Text:
-	text_far _ViridianForestYoungster1Text
-	text_end
+	text "ともだちと　むし　#"
+	line "とりに　きてるんだ！"
+
+	para "#　しょうぶ　したくて"
+	line "みんな　ウズウズ　してるよ！"
+	done
 
 ViridianForestYoungster2Text:
 	text_asm
-	ld hl, ViridianForestTrainerHeader0
+	ld hl, ViridianForest_TrainerHeader0
 	jr ViridianForestTalkToTrainer
 
 ViridianForestYoungster3Text:
 	text_asm
-	ld hl, ViridianForestTrainerHeader1
+	ld hl, ViridianForest_TrainerHeader1
 	jr ViridianForestTalkToTrainer
 
 ViridianForestYoungster4Text:
 	text_asm
-	ld hl, ViridianForestTrainerHeader2
+	ld hl, ViridianForest_TrainerHeader2
 	jr ViridianForestTalkToTrainer
 
 ViridianForestCooltrainerFText:
 	text_asm
-	ld hl, ViridianForestTrainerHeader3
+	ld hl, ViridianForest_TrainerHeader3
 	jr ViridianForestTalkToTrainer
 
 ViridianForestYoungster5Text:
 	text_asm
-	ld hl, ViridianForestTrainerHeader4
+	ld hl, ViridianForest_TrainerHeader4
 ViridianForestTalkToTrainer:
 	call TalkToTrainer
 	jp TextScriptEnd
 
 ViridianForestYoungster2BattleText:
-	text_far _ViridianForestYoungster2BattleText
-	text_end
+	text "よーしッ！"
+	line "きみは　#　もってるな？"
+	cont "しょうぶ　しようぜ！"
+	done
 
 ViridianForestYoungster2EndBattleText:
-	text_far _ViridianForestYoungster2EndBattleText
-	text_end
+	text "まけたあ！"
+	line "キャタピー　なんか　じゃ　ダメか"
+	prompt
 
 ViridianForestYoungster2AfterBattleText:
-	text_far _ViridianForestYoungster2AfterBattleText
-	text_end
+	text "しッ<⋯>！"
+	line "むしが　にげる　から　またな！"
+	done
 
 ViridianForestYoungster3BattleText:
-	text_far _ViridianForestYoungster3BattleText
-	text_end
+	text "おーいッ！"
+	line "#　<TRAINER>なら"
+	cont "しょうぶは　ことわれ　ないぜ！"
+	done
 
 ViridianForestYoungster3EndBattleText:
-	text_far _ViridianForestYoungster3EndBattleText
-	text_end
+	text "あれ？"
+	line "もう　#が　ないや"
+	prompt
 
 ViridianForestYoungster3AfterBattleText:
-	text_far _ViridianForestYoungster3AfterBattleText
-	text_end
+	text "くやしいな！"
+	line "つよいのを　つかまえて　こよう！"
+	done
 
 ViridianForestYoungster4BattleText:
-	text_far _ViridianForestYoungster4BattleText
-	text_end
+	text "ちょっと　まったあ！"
+	line "そんな　いそいで　どこに　いく？"
+	done
 
 ViridianForestYoungster4EndBattleText:
-	text_far _ViridianForestYoungster4EndBattleText
-	text_end
+	text "まいった！"
+	line "きみは　つよいな！"
+	prompt
 
 ViridianForestYoungster4AfterBattleText:
-	text_far _ViridianForestYoungster4AfterBattleText
-	text_end
+	text "みえない　ところ　でも　ホントは"
+	line "なにか　おちてたり　する！"
+
+	para "さっき　おとしもの　したんだ"
+	line "きみも　さがして　みて　くれる？"
+	done
 
 ViridianForestCooltrainerFBattleText:
-	text_far _ViridianForestCooltrainerFBattleText
-	text_end
+	text "ねえ　ねえ"
+	line "あなた　ピカチュウ　もってる？"
+	done
 
 ViridianForestCooltrainerFEndBattleText:
-	text_far _ViridianForestCooltrainerFEndBattleText
-	text_end
+	text "うそでしょー！？"
+	prompt
 
 ViridianForestCooltrainerFAfterBattleText:
-	text_far _ViridianForestCooltrainerFAfterBattleText
-	text_end
+	text "こんなに　さがしても　ピカチュウ"
+	line "ぜんぜん　みつからないの"
+	cont "きっと　ここには　いないのよ！"
+	done
 
 ViridianForestYoungster5BattleText:
-	text_far _ViridianForestYoungster5BattleText
-	text_end
+	text "さいきょうの　<TRAINER>を　めざす"
+	line "ぼくに　かてるかな？"
+	done
 
 ViridianForestYoungster5EndBattleText:
-	text_far _ViridianForestYoungster5EndBattleText
-	text_end
+	text "<⋯>　せっかく"
+	line "キャタピーから　そだてたのに"
+	prompt
 
 ViridianForestYoungster5AfterBattleText:
-	text_far _ViridianForestYoungster5AfterBattleText
-	text_end
+	text "かたくて　こうげき　できる"
+	line "トランセルって　さいこうだよ！"
+	done
 
 ViridianForestYoungster6Text:
-	text_far _ViridianForestYoungster6Text
-	text_end
+	text "#　とろうとして"
+	line "モンスターボール　なげてたら"
+	cont "すぐ　なくなっちゃった"
+
+	para "きみも　おおめに"
+	line "かって　おくと　いいよ"
+	done
 
 ViridianForestTrainerTips1Text:
 	text_asm
