@@ -27,8 +27,9 @@ LoadSAV:
 	ret
 
 FileDataDestroyedText:
-	text_far _FileDataDestroyedText
-	text_end
+	text "ファイルの　データが"
+	line "こわれています！"
+	prompt
 
 LoadSAV0:
 	call EnableSRAM
@@ -178,20 +179,24 @@ SaveSAVConfirm:
 	ret
 
 WouldYouLikeToSaveText:
-	text_far _WouldYouLikeToSaveText
-	text_end
+	text "ここまでの　かつやくを"
+	line "#レポートに　かきこみますか？"
+	done
 
 SavingText:
-	text_far _SavingText
-	text_end
+	text "#レポートに　かきこんでいます"
+	done
 
 GameSavedText:
-	text_far _GameSavedText
-	text_end
+	text "<PLAYER>は"
+	line "レポートに　しっかり　かきのこした！"
+	done
 
 OlderFileWillBeErasedText:
-	text_far _OlderFileWillBeErasedText
-	text_end
+	text "まえに　かかれた　レポートが"
+	line "きえて　しまいますが"
+	cont "うえから　かいても　いいですか？"
+	done
 
 SaveSAVtoSRAM0:
 	call EnableSRAM
@@ -251,7 +256,7 @@ SaveSAVtoSRAM2:
 	ld bc, wPokedexSeenEnd - wPokedexOwned
 	call CopyData
 	ld hl, wPikachuHappiness
-	ld de, sMainData + $179
+	ld de, sMainData + $174
 	ld a, [hli]
 	ld [de], a
 	inc de
@@ -286,23 +291,6 @@ SAVCheckSum:
 	cpl
 	ret
 
-CalcIndividualBoxCheckSums:
-	ld hl, sBox1 ; sBox7
-	ld de, sBank2IndividualBoxChecksums ; sBank3IndividualBoxChecksums
-	ld b, NUM_BOXES / 2
-.loop
-	push bc
-	push de
-	ld bc, wBoxDataEnd - wBoxDataStart
-	call SAVCheckSum
-	pop de
-	ld [de], a
-	inc de
-	pop bc
-	dec b
-	jr nz, .loop
-	ret
-
 GetBoxSRAMLocation:
 ; in: a = box num
 ; out: b = box SRAM bank, hl = pointer to start of box
@@ -313,7 +301,7 @@ GetBoxSRAMLocation:
 	ld b, 2
 	jr c, .next
 	inc b
-	sub NUM_BOXES / 2
+	and $3
 .next
 	ld e, a
 	ld d, 0
@@ -325,12 +313,10 @@ GetBoxSRAMLocation:
 	ret
 
 BoxSRAMPointerTable:
-	dw sBox1 ; sBox7
-	dw sBox2 ; sBox8
-	dw sBox3 ; sBox9
-	dw sBox4 ; sBox10
-	dw sBox5 ; sBox11
-	dw sBox6 ; sBox12
+	dw sBox1 ; sBox5
+	dw sBox2 ; sBox6
+	dw sBox3 ; sBox7
+	dw sBox4 ; sBox8
 
 ChangeBox::
 	ld hl, WhenYouChangeBoxText
@@ -344,14 +330,10 @@ ChangeBox::
 	call z, EmptyAllSRAMBoxes ; if so, empty all boxes in SRAM
 	call DisplayChangeBoxMenu
 	call UpdateSprites
-	ld hl, hUILayoutFlags
-	set BIT_DOUBLE_SPACED_MENU, [hl]
 	call HandleMenuInput
-	ld hl, hUILayoutFlags
-	res BIT_DOUBLE_SPACED_MENU, [hl]
 	bit BIT_B_BUTTON, a
 	ret nz
-	ld a, $b6
+	ld a, SFX_SAVE
 	call PlaySoundWaitForCurrent
 	call WaitForSoundToFinish
 	call GetBoxSRAMLocation
@@ -379,8 +361,11 @@ ChangeBox::
 	ret
 
 WhenYouChangeBoxText:
-	text_far _WhenYouChangeBoxText
-	text_end
+	text "#　ボックスを　かえると"
+	line "どうじに　レポートが　かかれます"
+
+	para "<⋯>　それでも　いいですか？"
+	done
 
 CopyBoxToOrFromSRAM:
 ; copy an entire box from hl to de with b as the SRAM bank
@@ -398,11 +383,12 @@ CopyBoxToOrFromSRAM:
 	dec a
 	ld [hl], a
 
-	ld hl, sBox1 ; sBox7
-	ld bc, sBank2AllBoxesChecksum - sBox1
+	ld hl, sBox1 ; sBox5
+	ld bc, sBank2AllBoxesChecksum + 1 - sBox1
 	call SAVCheckSum
+	; BUG: the checked data area contains the Checksum byte at sBank2AllBoxesChecksum.
+	; This will alter the checked data when the Checksum byte is written.
 	ld [sBank2AllBoxesChecksum], a ; sBank3AllBoxesChecksum
-	call CalcIndividualBoxCheckSums
 	call DisableSRAM
 	ret
 
@@ -411,9 +397,9 @@ DisplayChangeBoxMenu:
 	ldh [hAutoBGTransferEnabled], a
 	ld a, A_BUTTON | B_BUTTON
 	ld [wMenuWatchedKeys], a
-	ld a, 11
+	ld a, NUM_BOXES - 1
 	ld [wMaxMenuItem], a
-	ld a, 1
+	ld a, 2
 	ld [wTopMenuItemY], a
 	ld a, 12
 	ld [wTopMenuItemX], a
@@ -429,36 +415,23 @@ DisplayChangeBoxMenu:
 	ld hl, ChooseABoxText
 	call PrintText
 	hlcoord 11, 0
-	lb bc, 12, 7
+	lb bc, 16, 7
 	call TextBoxBorder
-	ld hl, hUILayoutFlags
-	set BIT_SINGLE_SPACED_LINES, [hl]
+	hlcoord 13, 2
 	ld de, BoxNames
-	hlcoord 13, 1
 	call PlaceString
-	ld hl, hUILayoutFlags
-	res BIT_SINGLE_SPACED_LINES, [hl]
 	ld a, [wCurrentBoxNum]
 	and $7f
-	cp 9
-	jr c, .singleDigitBoxNum
-	sub 9
-	hlcoord 8, 2
-	ld [hl], "1"
-	add "0"
-	jr .next
-.singleDigitBoxNum
-	add "1"
-.next
+	add "１"
 	ldcoord_a 9, 2
 	hlcoord 1, 2
 	ld de, BoxNoText
 	call PlaceString
 	call GetMonCountsForAllBoxes
-	hlcoord 18, 1
+	hlcoord 18, 2
 	ld de, wBoxMonCounts
-	ld bc, SCREEN_WIDTH
-	ld a, $c
+	ld bc, SCREEN_WIDTH * 2
+	ld a, NUM_BOXES
 .loop
 	push af
 	ld a, [de]
@@ -476,25 +449,22 @@ DisplayChangeBoxMenu:
 	ret
 
 ChooseABoxText:
-	text_far _ChooseABoxText
+	text "#　ボックスを　"
+	line "えらんでください@"
 	text_end
 
 BoxNames:
-	db   "BOX 1"
-	next "BOX 2"
-	next "BOX 3"
-	next "BOX 4"
-	next "BOX 5"
-	next "BOX 6"
-	next "BOX 7"
-	next "BOX 8"
-	next "BOX 9"
-	next "BOX10"
-	next "BOX11"
-	next "BOX12@"
+	db   "ボックス１"
+	next "ボックス２"
+	next "ボックス３"
+	next "ボックス４"
+	next "ボックス５"
+	next "ボックス６"
+	next "ボックス７"
+	next "ボックス８@"
 
 BoxNoText:
-	db "BOX No.@"
+	db "いまのボックス@"
 
 EmptyAllSRAMBoxes:
 ; marks all boxes in SRAM as empty (initialisation for the first time the
@@ -511,23 +481,20 @@ EmptyAllSRAMBoxes:
 
 EmptySRAMBoxesInBank:
 ; marks every box in the current SRAM bank as empty
-	ld hl, sBox1 ; sBox7
+	ld hl, sBox1 ; sBox5
 	call EmptySRAMBox
-	ld hl, sBox2 ; sBox8
+	ld hl, sBox2 ; sBox6
 	call EmptySRAMBox
-	ld hl, sBox3 ; sBox9
+	ld hl, sBox3 ; sBox7
 	call EmptySRAMBox
-	ld hl, sBox4 ; sBox10
+	ld hl, sBox4 ; sBox8
 	call EmptySRAMBox
-	ld hl, sBox5 ; sBox11
-	call EmptySRAMBox
-	ld hl, sBox6 ; sBox12
-	call EmptySRAMBox
-	ld hl, sBox1 ; sBox7
-	ld bc, sBank2AllBoxesChecksum - sBox1
+	ld hl, sBox1 ; sBox5
+	ld bc, sBank2AllBoxesChecksum + 1 - sBox1
+	; BUG: the checked data area contains the Checksum byte at sBank2AllBoxesChecksum.
+	; This will alter the checked data when the Checksum byte is written.
 	call SAVCheckSum
 	ld [sBank2AllBoxesChecksum], a ; sBank3AllBoxesChecksum
-	call CalcIndividualBoxCheckSums
 	ret
 
 EmptySRAMBox:
@@ -562,17 +529,13 @@ GetMonCountsForAllBoxes:
 	ret
 
 GetMonCountsForBoxesInBank:
-	ld a, [sBox1] ; sBox7
+	ld a, [sBox1] ; sBox5
 	ld [hli], a
-	ld a, [sBox2] ; sBox8
+	ld a, [sBox2] ; sBox6
 	ld [hli], a
-	ld a, [sBox3] ; sBox9
+	ld a, [sBox3] ; sBox7
 	ld [hli], a
-	ld a, [sBox4] ; sBox10
-	ld [hli], a
-	ld a, [sBox5] ; sBox11
-	ld [hli], a
-	ld a, [sBox6] ; sBox12
+	ld a, [sBox4] ; sBox8
 	ld [hli], a
 	ret
 

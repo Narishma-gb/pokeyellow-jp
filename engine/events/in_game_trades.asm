@@ -12,7 +12,7 @@ DoInGameTradeDialogue:
 	call SaveScreenTilesToBuffer2
 	ld hl, TradeMons
 	ld a, [wWhichTrade]
-	ld bc, $e
+	ld bc, 3 + NAME_LENGTH - 1
 	call AddNTimes
 	ld a, [hli]
 	ld [wInGameTradeGiveMonSpecies], a
@@ -21,8 +21,10 @@ DoInGameTradeDialogue:
 	ld a, [hli]
 	push af
 	ld de, wInGameTradeMonNick
-	ld bc, NAME_LENGTH
+	ld bc, NAME_LENGTH - 2
 	call CopyData
+	ld a, "@"
+	ld [de], a
 	pop af
 	ld l, a
 	ld h, 0
@@ -259,7 +261,7 @@ InGameTrade_CheckForTradeEvo:
 	jp PlayDefaultMusic
 
 InGameTrade_TrainerString:
-	db "<TRAINER>@@@@@@@@@@"
+	db "<TRAINER>@"
 
 InGameTradeTextPointers:
 ; entries correspond to TRADE_DIALOGSET_* constants
@@ -297,71 +299,129 @@ TradeTextPointers3:
 	assert_table_length NUM_TRADE_TEXTS
 
 ConnectCableText:
-	text_far _ConnectCableText
-	text_end
+	text "じゃあ"
+	line "ケーブルを　つないで<⋯>と"
+	prompt
 
 TradedForText:
-	text_far _TradedForText
+	text "<PLAYER>は　@"
+	text_ram wInGameTradeGiveMonName
+	text "と"
+	line "@"
+	text_ram wInGameTradeReceiveMonName
+	text "を　こうかんした！@"
 	sound_get_key_item
 	text_pause
 	text_end
 
 WannaTrade1Text:
-	text_far _WannaTrade1Text
-	text_end
+	text "おれ　@"
+	text_ram wInGameTradeGiveMonName
+	text "　さがしてるんだ！"
+
+	para "きみ　もってたら　@"
+	text_ram wInGameTradeReceiveMonName
+	text "と"
+	line "こうかんしようぜ？"
+	done
 
 NoTrade1Text:
-	text_far _NoTrade1Text
-	text_end
+	text "そんなー"
+	line "<⋯>まっ　いっか"
+	done
 
 WrongMon1Text:
-	text_far _WrongMon1Text
-	text_end
+	text "<⋯>なんだ"
+	line "@"
+	text_ram wInGameTradeGiveMonName
+	text "じゃ　ないじゃん"
+
+	para "もし　つかまえたら"
+	line "まっさきに　ここへ　こいよ！"
+	done
 
 Thanks1Text:
-	text_far _Thanks1Text
-	text_end
+	text "サンキュー"
+	done
 
 AfterTrade1Text:
-	text_far _AfterTrade1Text
-	text_end
+	text "おれの　やった"
+	line "@"
+	text_ram wInGameTradeReceiveMonName
+	text "　イイだろ？"
+	done
 
 WannaTrade2Text:
-	text_far _WannaTrade2Text
-	text_end
+	text "これこれ"
+	line "きみ　@"
+	text_ram wInGameTradeGiveMonName
+	text "　もっとる？"
+
+	para "わしの　@"
+	text_ram wInGameTradeReceiveMonName
+	text "と"
+	line "こうかん　しないか？"
+	done
 
 NoTrade2Text:
-	text_far _NoTrade2Text
-	text_end
+	text "まー　ムリに　とは　いわんが<⋯>"
+	done
 
 WrongMon2Text:
-	text_far _WrongMon2Text
-	text_end
+	text "<⋯>む？"
+	line "@"
+	text_ram wInGameTradeGiveMonName
+	text "では　ないじゃないか"
+
+	para "てに　いれた　ときは"
+	line "よろしく　たのむよ"
+	done
 
 Thanks2Text:
-	text_far _Thanks2Text
-	text_end
+	text "ありがとよ"
+	done
 
 AfterTrade2Text:
-	text_far _AfterTrade2Text
-	text_end
+	text "こうかんした　@"
+	text_ram wInGameTradeGiveMonName
+	text "が"
+	line "しんか　しおった"
+	done
 
 WannaTrade3Text:
-	text_far _WannaTrade3Text
-	text_end
+	text "ねー　きみ"
+	line "@"
+	text_ram wInGameTradeGiveMonName
+	text "　もってる？"
+
+	para "わたしの　@"
+	text_ram wInGameTradeReceiveMonName
+	text "と"
+	line "とりかえて　くれない？"
+	done
 
 NoTrade3Text:
-	text_far _NoTrade3Text
-	text_end
+	text "イヤなら　しょーがないな"
+	done
 
 WrongMon3Text:
-	text_far _WrongMon3Text
-	text_end
+	text "<⋯>　これ"
+	line "@"
+	text_ram wInGameTradeGiveMonName
+	text "じゃ　ないわー"
+
+	para "てに　いれたら"
+	line "ぜったい　とりかえてよねっ！"
+	done
 
 Thanks3Text:
-	text_far _Thanks3Text
-	text_end
+	text "ありがとね"
+	done
 
 AfterTrade3Text:
-	text_far _AfterTrade3Text
-	text_end
+	text_ram wInGameTradeReceiveMonName
+	text "　げんき？"
+	line "わたしの　@"
+	text_ram wInGameTradeGiveMonName
+	text "は　げんきよ"
+	done
