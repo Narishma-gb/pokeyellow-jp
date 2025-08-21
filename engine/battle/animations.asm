@@ -15,8 +15,6 @@ DrawFrameBlock:
 	ld a, [wFBTileCounter]
 	inc a
 	ld [wFBTileCounter], a
-	ld a, $2
-	ld [wdef4], a
 	ld a, [wSubAnimTransform]
 	dec a
 	jr z, .flipHorizontalAndVertical   ; SUBANIMTYPE_HVFLIP
@@ -24,7 +22,7 @@ DrawFrameBlock:
 	jp z, .flipHorizontalTranslateDown ; SUBANIMTYPE_HFLIP
 	dec a
 	jr z, .flipBaseCoords              ; SUBANIMTYPE_COORDFLIP
-.noTransformation
+; noTransformation
 	ld a, [wBaseCoordY]
 	add [hl]
 	ld [de], a ; store Y
@@ -48,12 +46,6 @@ DrawFrameBlock:
 .finishCopying ; finish copying values to OAM (when subanimation not transformed)
 	add [hl] ; X offset
 	ld [de], a ; store X
-	cp 88
-	jr c, .asm_78056
-	ld a, [wdef4]
-	inc a
-	ld [wdef4], a
-.asm_78056
 	inc hl
 	inc de
 	ld a, [hli]
@@ -61,9 +53,6 @@ DrawFrameBlock:
 	ld [de], a ; store tile ID
 	inc de
 	ld a, [hli]
-	ld b, a
-	ld a, [wdef4]
-	or b
 	ld [de], a ; store flags
 	inc de
 	jp .nextTile
@@ -82,12 +71,6 @@ DrawFrameBlock:
 	ld a, 168
 	sub b ; flip X coordinate
 	ld [de], a ; store X
-	cp 88
-	jr c, .asm_78087
-	ld a, [wdef4]
-	inc a
-	ld [wdef4], a
-.asm_78087
 	inc hl
 	inc de
 	ld a, [hli]
@@ -107,8 +90,7 @@ DrawFrameBlock:
 	jr z, .storeFlags1
 	ld b, 0
 .storeFlags1
-	ld a, [wdef4]
-	or b
+	ld a, b
 	ld [de], a
 	inc de
 	jp .nextTile
@@ -125,12 +107,6 @@ DrawFrameBlock:
 	ld a, 168
 	sub b ; flip X coordinate
 	ld [de], a ; store X
-	cp 88
-	jr c, .asm_780c8
-	ld a, [wdef4]
-	inc a
-	ld [wdef4], a
-.asm_780c8
 	inc hl
 	inc de
 	ld a, [hli]
@@ -140,15 +116,12 @@ DrawFrameBlock:
 	ld a, [hli]
 	bit OAM_X_FLIP, a
 	jr nz, .disableHorizontalFlip
-.enableHorizontalFlip
+;.enableHorizontalFlip
 	set OAM_X_FLIP, a
 	jr .storeFlags2
 .disableHorizontalFlip
 	res OAM_X_FLIP, a
 .storeFlags2
-	ld b, a
-	ld a, [wdef4]
-	or b
 	ld [de], a
 	inc de
 .nextTile
@@ -157,7 +130,7 @@ DrawFrameBlock:
 	ld a, [wNumFBTiles]
 	cp c
 	jp nz, .loop ; go back up if there are more tiles to draw
-.afterDrawingTiles
+; afterDrawingTiles
 	ld a, [wFBMode]
 	cp FRAMEBLOCKMODE_02
 	jr z, .advanceFrameBlockDestAddr ; skip delay and don't clean OAM buffer
@@ -203,14 +176,14 @@ PlayAnimation:
 	ld h, [hl]
 	ld l, a
 .animationLoop
-	vc_hook Stop_reducing_move_anim_flashing_Bubblebeam
+;	vc_hook Stop_reducing_move_anim_flashing_Thunderbolt
 	ld a, [hli]
-	vc_hook Stop_reducing_move_anim_flashing_Mega_Punch
 	cp -1
+;	vc_hook Stop_reducing_move_anim_flashing_Explosion
 	jr z, .AnimationOver
 	cp FIRST_SE_ID ; is this subanimation or a special effect?
 	jr c, .playSubanimation
-.doSpecialEffect
+; doSpecialEffect
 	ld c, a
 	ld de, SpecialEffectPointers
 .searchSpecialEffectTableLoop
@@ -273,23 +246,22 @@ PlayAnimation:
 	ldh a, [rOBP0]
 	push af
 	ld a, [wAnimPalette]
+;	vc_hook Reduce_move_anim_flashing_Self_Destruct
 	ldh [rOBP0], a
-	call UpdateCGBPal_OBP0
 	call LoadMoveAnimationTiles
 	call LoadSubanimation
 	call PlaySubanimation
+;	vc_hook Stop_reducing_move_anim_flashing_Mega_Punch
 	pop af
-	vc_hook Stop_reducing_move_anim_flashing_Thunderbolt
+;	vc_hook Stop_reducing_move_anim_flashing_Guillotine_Mega_Kick
 	ldh [rOBP0], a
-	vc_hook Stop_reducing_move_anim_flashing_Explosion
-	call UpdateCGBPal_OBP0
 .nextAnimationCommand
-	vc_hook Stop_reducing_move_anim_flashing_Guillotine
+;	vc_hook Stop_reducing_move_anim_flashing_Hyper_Beam
 	pop hl
-	vc_hook Stop_reducing_move_anim_flashing_Mega_Kick
+;	vc_hook Stop_reducing_move_anim_flashing_Reflect
 	jr .animationLoop
 .AnimationOver
-	vc_hook Stop_reducing_move_anim_flashing_Blizzard
+;	vc_hook Stop_reducing_move_anim_flashing_Self_Destruct_Spore
 	ret
 
 LoadSubanimation:
@@ -301,32 +273,34 @@ LoadSubanimation:
 	ld e, a
 	ld a, [hl]
 	ld d, a ; de = address of subanimation
-	vc_hook Reduce_move_anim_flashing_Bubblebeam
 	ld a, [de]
-	vc_hook Reduce_move_anim_flashing_Mega_Kick
 	ld b, a
-	vc_hook Reduce_move_anim_flashing_Guillotine
 	and %00011111
-	vc_hook Reduce_move_anim_flashing_Mega_Punch_Explosion_Self_Destruct
+;	vc_hook Reduce_move_anim_flashing_Hyper_Beam
 	ld [wSubAnimCounter], a ; number of frame blocks
-	vc_hook Reduce_move_anim_flashing_Blizzard
+;	vc_hook Reduce_move_anim_flashing_Guillotine
 	ld a, b
-	vc_hook Reduce_move_anim_flashing_Thunderbolt
+;	vc_hook Reduce_move_anim_flashing_Mega_Kick
 	and %11100000
+;	vc_hook Reduce_move_anim_flashing_Mega_Punch_Self_Destruct
 	cp SUBANIMTYPE_ENEMY << 5
-	vc_hook Reduce_move_anim_flashing_Reflect
+;	vc_hook Reduce_move_anim_flashing_Thunderbolt
 	jr nz, .isNotType5
-.isType5
+; isType5
 	call GetSubanimationTransform2
 	jr .saveTransformation
 .isNotType5
-	vc_hook Reduce_move_anim_flashing_Self_Destruct
+;	vc_hook Reduce_move_anim_flashing_Reflect
 	call GetSubanimationTransform1
 .saveTransformation
 ; place the upper 3 bits of a into bits 0-2 of a before storing
+;	vc_hook Reduce_move_anim_flashing_Explosion
 	srl a
+;	vc_hook Reduce_move_anim_flashing_Rock_Slide
 	swap a
+;	vc_hook Reduce_move_anim_flashing_Blizzard
 	ld [wSubAnimTransform], a
+;	vc_hook Reduce_move_anim_flashing_Bubblebeam
 	cp SUBANIMTYPE_REVERSE
 	ld hl, 0
 	jr nz, .storeSubentryAddr
@@ -351,7 +325,7 @@ LoadSubanimation:
 ; sets the transform to SUBANIMTYPE_NORMAL if it's the player's turn
 ; sets the transform to the subanimation type if it's the enemy's turn
 GetSubanimationTransform1:
-	vc_hook Reduce_move_anim_flashing_Explosion
+;	vc_hook Reduce_move_anim_flashing_Spore
 	ld b, a
 	ldh a, [hWhoseTurn]
 	and a
@@ -440,17 +414,16 @@ MoveAnimation:
 	jr nz, .animationsDisabled
 	call ShareMoveAnimations
 	call PlayAnimation
-	jr .next4
+;	vc_hook Stop_reducing_move_anim_flashing_Blizzard_Bubblebeam_Rock_Slide
+	jr .next
 .animationsDisabled
 	ld c, 30
 	call DelayFrames
-.next4
-	vc_hook Stop_reducing_move_anim_flashing_Reflect
+.next
 	call PlayApplyingAttackAnimation ; shake the screen or flash the pic in and out (to show damage)
 .animationFinished
 	call WaitForSoundToFinish
 	xor a
-	vc_hook Stop_reducing_move_anim_flashing_Haze_Hyper_Beam
 	ld [wSubAnimSubEntryAddr], a
 	ld [wUnusedMoveAnimByte], a
 	ld [wSubAnimTransform], a
@@ -488,7 +461,6 @@ ShareMoveAnimations:
 PlayApplyingAttackAnimation:
 ; Generic animation that shows after the move's individual animation
 ; Different animation depending on whether the move has an additional effect and on whose turn it is
-	vc_hook Stop_reducing_move_anim_flashing_Self_Destruct
 	ld a, [wAnimationType]
 	and a
 	ret z
@@ -578,13 +550,9 @@ SetAnimationPalette:
 	ld b, $f0
 .next
 	ld a, b
-	vc_hook Reduce_move_anim_flashing_Hyper_Beam
 	ldh [rOBP0], a
 	ld a, $6c
-	vc_hook Reduce_move_anim_flashing_Haze
 	ldh [rOBP1], a
-	call UpdateCGBPal_OBP0
-	call UpdateCGBPal_OBP1
 	ret
 .notSGB
 	ld a, $e4
@@ -592,8 +560,6 @@ SetAnimationPalette:
 	ldh [rOBP0], a
 	ld a, $6c
 	ldh [rOBP1], a
-	call UpdateCGBPal_OBP0
-	call UpdateCGBPal_OBP1
 	ret
 
 Func_78e98:
@@ -729,7 +695,6 @@ DoBallTossSpecialEffects:
 	ldh a, [rOBP0]
 	xor %00111100 ; complement colors 1 and 2
 	ldh [rOBP0], a
-	call UpdateCGBPal_OBP0
 .skipFlashingEffect
 	ld a, [wSubAnimCounter]
 	cp 11 ; is it the beginning of the subanimation?
@@ -1019,7 +984,6 @@ AnimationFlashScreenLong:
 	cp 1
 	jr z, .endOfPalettes
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	call FlashScreenLongDelay
 	jr .innerLoop
 .endOfPalettes
@@ -1082,17 +1046,14 @@ AnimationFlashScreen:
 	push af ; save initial palette
 	ld a, %00011011 ; 0, 1, 2, 3 (inverted colors)
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ld c, 2
 	call DelayFrames
 	xor a ; white out background
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ld c, 2
 	call DelayFrames
 	pop af
 	ldh [rBGP], a ; restore initial palette
-	call UpdateCGBPal_BGP
 	ret
 
 AnimationDarkScreenPalette:
@@ -1138,9 +1099,10 @@ SetAnimationBGPalette:
 	ld a, c
 .next
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ret
 
+AnimationUnusedShakeScreen:
+; Shakes the screen for a while. Unreferenced.
 	ld b, $5
 
 AnimationShakeScreenVertically:
@@ -1183,30 +1145,15 @@ AnimationWaterDropletsEverywhere:
 _AnimationWaterDroplets:
 	ld hl, wShadowOAM
 .loop
-	ld a, $1
-	ld [wdef4], a
 	ld a, [wBaseCoordY]
 	ld [hli], a ; Y
-	cp 40
-	jr c, .asm_792d7
-	ld a, [wdef4]
-	inc a
-	ld [wdef4], a
-.asm_792d7
 	ld a, [wBaseCoordX]
 	add 27
 	ld [wBaseCoordX], a
 	ld [hli], a ; X
-	cp 88
-	jr c, .asm_792ee
-	ld a, [wdef4]
-	add $2
-	and $3
-	ld [wdef4], a
-.asm_792ee
 	ld a, [wDropletTile]
 	ld [hli], a ; tile
-	ld a, [wdef4]
+	xor a
 	ld [hli], a ; attribute
 	ld a, [wBaseCoordX]
 	cp 144
@@ -1349,30 +1296,16 @@ BattleAnimWriteOAMEntry:
 ; Y coordinate = e (increased by 8 each call, before the write to OAM)
 ; X coordinate = [wBaseCoordX]
 ; tile = d
-; attributes = variable (depending on coords)
-	ld a, $1
-	ld [wdef4], a
+; attributes = 0
 	ld a, e
 	add 8
 	ld e, a
 	ld [hli], a
-	cp 40
-	jr c, .asm_793d8
-	ld a, [wdef4]
-	inc a
-	ld [wdef4], a
-.asm_793d8
 	ld a, [wBaseCoordX]
 	ld [hli], a
-	cp 88
-	jr c, .asm_793e8
-	ld a, [wdef4]
-	add $2
-	ld [wdef4], a
-.asm_793e8
 	ld a, d
 	ld [hli], a
-	ld a, [wdef4]
+	xor a
 	ld [hli], a
 	ret
 
@@ -1577,8 +1510,6 @@ AnimationSpiralBallsInward:
 	ld a, [hl]
 	cp $ff
 	jr z, .done
-	ld a, $2
-	ld [wdef4], a
 	ld a, [wSpiralBallsBaseY]
 	add [hl]
 	ld [de], a ; Y
@@ -1587,20 +1518,9 @@ AnimationSpiralBallsInward:
 	ld a, [wSpiralBallsBaseX]
 	add [hl]
 	ld [de], a ; X
-	cp 88
-	jr c, .asm_79524
-	ld a, $3
-	ld [wdef4], a
-.asm_79524
 	inc hl
 	inc de
 	inc de
-	ld a, [de]
-	and $f0
-	ld b, a
-	ld a, [wdef4]
-	or b
-	ld [de], a
 	inc de
 	dec c
 	jr nz, .innerLoop
@@ -1689,7 +1609,7 @@ _AnimationSquishMonPic:
 	call AnimCopyRowRight
 	inc hl
 .next
-	ld [hl], " "
+	ld [hl], "　"
 	pop hl
 	ld de, SCREEN_WIDTH
 	add hl, de
@@ -1809,7 +1729,7 @@ AnimationMinimizeMon:
 	ld hl, wTempPic
 	push hl
 	xor a
-	ld bc, 7 * 7 * $10
+	ld bc, 7 * 7 tiles
 	call FillMemory
 	pop hl
 	ld de, 7 * 3 * $10 + 4 * $10 + 4
@@ -1829,13 +1749,13 @@ AnimationMinimizeMon:
 
 MinimizedMonSprite:
 ; 8x5 partial tile graphic
-pusho b.X ; . = 0, X = 1
+PUSHO b.X ; . = 0, X = 1
 	db %...XX...
 	db %..XXXX..
 	db %.XXXXXX.
 	db %..XXXX..
 	db %..X..X..
-popo
+POPO
 MinimizedMonSpriteEnd:
 
 AnimationSlideMonDownAndHide:
@@ -1922,7 +1842,7 @@ _AnimationSlideMonOff:
 ; bugfix: compares against the max tile + 1 as opposed to the max tile
 	cp $62
 	ret c
-	ld a, " "
+	ld a, "　"
 	ret
 
 .EnemyNextTile
@@ -1932,7 +1852,7 @@ _AnimationSlideMonOff:
 ; the lower right tile is in the first column to slide off the screen.
 	cp $30
 	ret c
-	ld a, " "
+	ld a, "　"
 	ret
 
 AnimationSlideMonHalfOff:
@@ -2472,7 +2392,6 @@ AnimationLeavesFalling:
 ; in Razor Leaf's animation.
 	ld a, [wAnimPalette]
 	ldh [rOBP0], a
-	call UpdateCGBPal_OBP0
 	ld d, $37 ; leaf tile
 	ld a, 3 ; number of leaves
 	ld [wNumFallingObjects], a
@@ -2531,8 +2450,6 @@ FallingObjects_UpdateOAMEntry:
 ; movement byte.
 	ld hl, wShadowOAM
 	add hl, de
-	ld a, $1
-	ld [wdef4], a
 	ld a, [hl]
 	inc a
 	inc a
@@ -2541,12 +2458,6 @@ FallingObjects_UpdateOAMEntry:
 	ld a, 160 ; if Y >= 112, put it off-screen
 .next
 	ld [hli], a ; Y
-	cp 40
-	jr c, .asm_79e51
-	ld a, [wdef4]
-	inc a
-	ld [wdef4], a
-.asm_79e51
 	ld a, [wFallingObjectMovementByte]
 	ld b, a
 	ld de, FallingObjects_DeltaXs
@@ -2563,13 +2474,6 @@ FallingObjects_UpdateOAMEntry:
 	ld a, [de]
 	add [hl]
 	ld [hli], a ; X
-	cp 88
-	jr c, .asm_79e75
-	ld a, [wdef4]
-	add $2
-	and $3
-	ld [wdef4], a
-.asm_79e75
 	inc hl
 	xor a ; no horizontal flip
 	jr .next2
@@ -2579,19 +2483,9 @@ FallingObjects_UpdateOAMEntry:
 	ld a, [hl]
 	sub b
 	ld [hli], a ; X
-	cp 88
-	jr c, .asm_79e5c
-	ld a, [wdef4]
-	add $2
-	and $3
-	ld [wdef4], a
-.asm_79e5c
 	inc hl
-	ld a, 1 << OAM_X_FLIP
+	ld a, OAM_HFLIP
 .next2
-	ld b, a
-	ld a, [wdef4]
-	or b
 	ld [hl], a ; attribute
 	ret
 
@@ -2673,16 +2567,8 @@ AnimationShakeEnemyHUD:
 
 ; Copy wTileMap to VRAM such that the row below the enemy HUD (in wTileMap) is
 ; lined up with row 0 of the window.
-	ld hl, vBGMap1 - $20 * 7
+	ld hl, vBGMap1 - BG_MAP_WIDTH * 7
 	call BattleAnimCopyTileMapToVRAM
-
-; update BGMap attributes
-	ldh a, [hOnCGB]
-	and a
-	jr z, .notCGB
-	ld c, 13
-	farcall LoadBGMapAttributes
-.notCGB
 
 ; Move the window so that the row below the enemy HUD (in BG map 0) lines up
 ; with the top row of the window on the screen. This makes it so that the window
@@ -2717,13 +2603,6 @@ AnimationShakeEnemyHUD:
 	ldh [hWY], a
 	ld hl, vBGMap1
 	call BattleAnimCopyTileMapToVRAM
-; update BGMap attributes
-	ldh a, [hOnCGB]
-	and a
-	jr z, .notCGB2
-	ld c, 11
-	farcall LoadBGMapAttributes
-.notCGB2
 	xor a
 	ldh [hWY], a
 	call SaveScreenTilesToBuffer1
