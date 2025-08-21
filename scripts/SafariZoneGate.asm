@@ -145,8 +145,8 @@ SafariZoneGate_TextPointers:
 	dw_const SafariZoneGateSafariZoneWorker1GoodHaulComeAgainText,  TEXT_SAFARIZONEGATE_SAFARI_ZONE_WORKER1_GOOD_HAUL_COME_AGAIN
 
 SafariZoneGateSafariZoneWorker1Text:
-	text_far _SafariZoneGateSafariZoneWorker1Text
-	text_end
+	text "サファリ　ゾーンに　ようこそ！"
+	done
 
 SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText:
 	text_asm
@@ -154,7 +154,7 @@ SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText:
 	jp TextScriptEnd
 
 SafariZoneGateSafariZoneWorker1LeavingEarlyText:
-	text_far _SafariZoneGateSafariZoneWorker1LeavingEarlyText
+	text "もう　おわりに　する？@"
 	text_asm
 	call YesNoChoice
 	ld a, [wCurrentMenuItem]
@@ -187,16 +187,19 @@ SafariZoneGateSafariZoneWorker1LeavingEarlyText:
 	jp TextScriptEnd
 
 .ReturnSafariBallsText
-	text_far _SafariZoneGateSafariZoneWorker1ReturnSafariBallsText
-	text_end
+	text "サファリボールの"
+	line "のこりは　ぜんぶ　ひきとります！"
+	done
 
 .GoodLuckText
-	text_far _SafariZoneGateSafariZoneWorker1GoodLuckText
-	text_end
+	text "では　がんばって！"
+	done
 
 SafariZoneGateSafariZoneWorker1GoodHaulComeAgainText:
-	text_far _SafariZoneGateSafariZoneWorker1GoodHaulComeAgainText
-	text_end
+	text "ごくろうさま！"
+	line "#　たくさん　とれたかな？"
+	cont "また　あそびに　きてね！"
+	done
 
 SafariZoneGateSafariZoneWorker2Text:
 	text_asm

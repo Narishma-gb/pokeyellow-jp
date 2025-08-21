@@ -10,12 +10,23 @@ CinnabarGymPrintGymGuideText::
 	ret
 
 .ChampInMakingText:
-	text_far _CinnabarGymGymGuideChampInMakingText
-	text_end
+	text "おーす！"
+	line "みらいの　チャンピオン！"
+
+	para "ねっけつ　カツラは"
+	line "ほのおの　プロフェッショナルだ！"
+
+	para "それなら　こっちは"
+	line "クールに　みずで　きめろ！"
+
+	para "あと　やけどなおしを"
+	line "もって　いった　ほうが　いいぜ！"
+	done
 
 .BeatBlaineText:
-	text_far _CinnabarGymGymGuideBeatBlaineText
-	text_end
+	text "<PLAYER>！　かったか！"
+	line "あつ　くるしい　おやじ　だったな！"
+	done
 
 Func_f2150::
 	ld hl, TextPointers_f215d
@@ -36,29 +47,34 @@ TextPointers_f215d:
 	dw CinnabarGymText_f2182
 
 CinnabarGymText_f2169:
-	text_far _CinnabarGymText_1
-	text_end
+	text "ここは　べつめい　クイズジム！"
+	line "カツラに　ちょうせん　するなら"
+	cont "クイズに　こたえて　もらいやす！"
+
+	para "せいかいの　あとで　おいらたちと"
+	line "たたかうのは　じゆう　でさ！"
+	done
 
 CinnabarGymText_f216e:
-	text_far _CinnabarGymText_2
-	text_end
+	text "きみに　せいかいが　わかるかな？"
+	done
 
 CinnabarGymText_f2173:
-	text_far _CinnabarGymText_3
-	text_end
+	text "むずかしい　もんだい　だぜ！"
+	done
 
 CinnabarGymText_f2178:
-	text_far _CinnabarGymText_4
-	text_end
+	text "#も　クイズも　すきなのさ"
+	done
 
 CinnabarGymText_f217d:
-	text_far _CinnabarGymText_5
-	text_end
+	text "クイズジムって　いいねぇ"
+	done
 
 CinnabarGymText_f2182:
-	text_far _CinnabarGymText_6
-	text_end
+	text "さいごの　クイズだよ"
+	done
 
 CinnabarGymText_f2187:
-	text_far _CinnabarGymText_7 ; unused
-	text_end
+	text "クイズに　こたえろ！" ; unused
+	done

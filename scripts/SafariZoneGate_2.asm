@@ -21,10 +21,9 @@ SafariZoneGatePrintSafariZoneWorker1WouldYouLikeToJoinText::
 .has_positive_balance
 	xor a
 	ldh [hMoney], a
+	ldh [hMoney + 2], a
 	ld a, $05
 	ldh [hMoney + 1], a
-	ld a, $00
-	ldh [hMoney + 2], a
 	call HasEnoughMoney
 	jr nc, .success
 	ld hl, .NotEnoughMoneyText
@@ -36,10 +35,9 @@ SafariZoneGatePrintSafariZoneWorker1WouldYouLikeToJoinText::
 .success
 	xor a
 	ld [wPriceTemp], a
+	ld [wPriceTemp + 2], a
 	ld a, $05
 	ld [wPriceTemp + 1], a
-	ld a, $00
-	ld [wPriceTemp + 2], a
 	ld hl, wPriceTemp + 2
 	ld de, wPlayerMoney + 2
 	ld c, 3
@@ -82,22 +80,41 @@ SafariZoneGatePrintSafariZoneWorker1WouldYouLikeToJoinText::
 	ret
 
 .WelcomeText
-	text_far _SafariZoneGateSafariZoneWorker1WouldYouLikeToJoinText
-	text_end
+	text "この　ひろい　サファリで"
+	line "いろんな　#　とりほうだいの"
+	cont "ゲームが　たった　５００円！"
+
+	para "さっそく　やりますか？"
+	done
 
 .MakePaymentText
-	text_far _SafariZoneGateSafariZoneWorker1ThatllBe500PleaseText
+	text "それでは<⋯>！"
+	line "@"
+	text_bcd wPriceTemp, 3 | LEADING_ZEROES | LEFT_ALIGN
+	text "円　いただきまーす！"
+
+	para "ここでは　サファリ　せんようの"
+	line "モンスターボールを　つかいます！"
+	cont "<⋯>　これです！"
+
+	para "<PLAYER>は　うけつけ　から"
+	line "サファリボール　３０こ　もらった！@"
 	sound_get_item_1
-	text_far _SafariZoneGateSafariZoneWorker1CallYouOnThePAText
-	text_end
+	text_start
+
+	para "のこり　じかんが　なくなるか！"
+	line "サファリボールが　なくなったら"
+	cont "メガホンで　しらせます！"
+	cont "では<⋯>！　ぐっど　らっく！"
+	done
 
 .PleaseComeAgainText
-	text_far _SafariZoneGateSafariZoneWorker1PleaseComeAgainText
-	text_end
+	text "そうか<⋯>！　また　きて　ください"
+	done
 
 .NotEnoughMoneyText
-	text_far _SafariZoneGateSafariZoneWorker1NotEnoughMoneyText
-	text_end
+	text "あッ　おかねが　たりない！"
+	done
 
 SafariZoneGatePrintSafariZoneWorker2Text::
 	ld hl, .FirstTimeHereText
@@ -113,16 +130,28 @@ SafariZoneGatePrintSafariZoneWorker2Text::
 	ret
 
 .FirstTimeHereText
-	text_far _SafariZoneGateSafariZoneWorker2FirstTimeHereText
-	text_end
+	text "こんちわ！"
+	line "サファリ　ゲームは　はじめて？"
+	done
 
 .SafariZoneExplanationText
-	text_far _SafariZoneGateSafariZoneWorker2SafariZoneExplanationText
-	text_end
+	text "サファリ　ゲームは"
+	line "４つの　ゾーンに　わかれてます！"
+
+	para "それぞれに　めずらしい　#が"
+	line "せいそく　してますから"
+	cont "せんようの　サファリボールで"
+	cont "つかまえて　ください！"
+
+	para "ただし　じかんが　なくなるか"
+	line "サファリボールを　ぜんぶ　なげたら"
+	cont "ゲームは　おわり　だよ！"
+	done
 
 .YoureARegularHereText
-	text_far _SafariZoneGateSafariZoneWorker2YoureARegularHereText
-	text_end
+	text "おっと　しつれい！"
+	line "じょうれん　さん　だったね！"
+	done
 
 SafariZoneEntranceAutoWalk2:
 	push af
@@ -172,12 +201,15 @@ SafariZoneEntranceCalculateLowCostAdmission:
 	ret
 
 SafariZoneEntranceText_f20c4:
-	text_far _SafariZoneLowCostText1
-	text_end
+	text_start
+
+	para "<⋯>しょうがないなあ"
+	line "あるだけでいいよ"
+	prompt
 
 SafariZoneEntranceText_f20c9:
-	text_far _SafariZoneLowCostText2
-	text_end
+	text "でも　ボールは　へらしとくからね"
+	done
 
 SafariZoneEntranceGetLowCostAdmissionText:
 	ld hl, wSafariSteps
@@ -208,10 +240,15 @@ SafariZoneEntranceGetLowCostAdmissionText:
 	ret
 
 SafariZoneEntranceText_f20f6:
-	text_far _SafariZoneLowCostText3
+	text_start
+
+	para "まったく　しつこいな⋯"
+	line "こんかいだけだからね"
+
+	para "ラッキー！　ただで　いれてくれた！@"
 	sound_get_item_1
-	text_far _SafariZoneLowCostText4
-	text_end
+	text_start
+	done
 
 Pointers_f2100:
 	dw SafariZoneEntranceText_f210a
@@ -221,20 +258,22 @@ Pointers_f2100:
 	dw SafariZoneEntranceText_f2119
 
 SafariZoneEntranceText_f210a:
-	text_far _SafariZoneLowCostText5
-	text_end
+	text "おかねを　もってない　ひとは"
+	line "はいれません！"
+	done
 
 SafariZoneEntranceText_f210f:
-	text_far _SafariZoneLowCostText6
-	text_end
+	text "おかねが　ないひとは　ダメです！"
+	done
 
 SafariZoneEntranceText_f2114:
-	text_far _SafariZoneLowCostText7
-	text_end
+	text "おかねが　ないひとは　ダメって"
+	line "いってるだろ！"
+	done
 
 SafariZoneEntranceText_f2119:
-	text_far _SafariZoneLowCostText8
-	text_end
+	text "だめなものは　ダメだって<⋯>"
+	done
 
 SafariZoneEntranceConvertBCDtoNumber:
 	push hl
