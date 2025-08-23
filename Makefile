@@ -12,6 +12,7 @@ rom_obj := \
 	wip.o \
 	maps.o \
 	ram.o \
+	gfx/minigame.o \
 	gfx/pics.o \
 	gfx/sprites.o \
 	gfx/tilesets.o
