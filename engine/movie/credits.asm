@@ -3,7 +3,6 @@ HallOfFamePC:
 	call ClearScreen
 	ld c, 100
 	call DelayFrames
-
 	call DisableLCD
 	ld a, $a7
 	ldh [rWX], a
@@ -21,7 +20,6 @@ HallOfFamePC:
 	call FillFourRowsWithBlack
 	ld a, %11000000
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	call EnableLCD
 	call StopAllMusic
 	ld hl, vBGMap1
@@ -34,7 +32,7 @@ HallOfFamePC:
 	ld c, 128
 	call DelayFrames
 	xor a
-	ld [wHoFMonSpecies], a
+	ld [wCreditsScreenIndex], a
 	ld [wNumCreditsMonsDisplayed], a
 	jp Credits
 
@@ -46,7 +44,6 @@ FadeInCreditsText:
 .loop
 	ld a, [hli]
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ld c, 5
 	call DelayFrames
 	dec b
@@ -78,7 +75,6 @@ DisplayCreditsMon:
 	call CreditsCopyTileMapToVRAM
 	ld a, %11111100 ; make the mon a black silhouette
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ld hl, rLCDC
 	res rLCDC_BG_TILEMAP, [hl]
 	ld a, 1
@@ -94,7 +90,6 @@ DisplayCreditsMon:
 	call ScrollCreditsMonLeft
 	ld a, %11000000
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	xor a
 	ldh [hSCX], a
 	ret
@@ -137,7 +132,7 @@ CreditsCopyTileMapToVRAM:
 
 CreditsLoadFont:
 	call LoadFontTilePatterns
-	ld hl, vChars1
+	ld hl, vFont
 	ld bc,  ($80 tiles) / 2
 	call ZeroMemory
 
@@ -171,7 +166,7 @@ FillFourRowsWithBlack:
 FillMiddleOfScreenWithWhite:
 	hlcoord 0, 4
 	ld bc, SCREEN_WIDTH * 10
-	ld a, " "
+	ld a, "　"
 	jp FillMemory
 
 FillLeftHalfOfScreenWithWhite:
@@ -191,7 +186,7 @@ FillRightHalfOfScreenWithWhite:
 FillHalfOfScreenWithWhite:
 	ld b, 10
 	ld c, 10
-	ld a, " "
+	ld a, "　"
 .loop
 	push bc
 	push hl
@@ -207,7 +202,11 @@ FillHalfOfScreenWithWhite:
 	jr nz, .loop
 	ret
 
-Credits: ; Roll credits
+CreditsDelay:
+	ld c, 163
+	jp DelayFrames
+
+Credits:
 	ld de, CreditsOrder
 	push de
 .nextCreditsScreen
@@ -241,29 +240,19 @@ Credits: ; Roll credits
 	pop de
 	jr .nextCreditsCommand
 
-
 .fadeInTextAndShowMon
 	call FadeInCreditsText
-	ld c, 102
-	jr .next1
-
 .showTextAndShowMon
-	ld c, 122
-.next1
-	call DelayFrames
+	call CreditsDelay
 	call DisplayCreditsMon
 	jr .nextCreditsScreen
 
 .fadeInText
 	call FadeInCreditsText
-	ld c, 132
-	jr .next2
-
 .showText
-	ld c, 152
-.next2
-	call DelayFrames
+	call CreditsDelay
 	jr .nextCreditsScreen
+
 .showTheEnd
 	call ShowTheEndGFX
 	pop de
@@ -287,8 +276,8 @@ ShowTheEndGFX:
 
 TheEndTextString:
 ; "T H E  E N D"
-	db $60, " ", $62, " ", $64, "  ", $64, " ", $66, " ", $68, "@"
-	db $61, " ", $63, " ", $65, "  ", $65, " ", $67, " ", $69, "@"
+	db $60, "　", $62, "　", $64, "　　", $64, "　", $66, "　", $68, "@"
+	db $61, "　", $63, "　", $65, "　　", $65, "　", $67, "　", $69, "@"
 
 PlaceCreditsText:
 	push hl

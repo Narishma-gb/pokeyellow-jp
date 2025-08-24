@@ -1,267 +1,199 @@
 CreditsTextPointers:
 ; entries correspond to CRED_* constants
 	table_width 2
-	dw CreditsText_Version
-	dw CreditsText_Tajiri
-	dw CreditsText_Oota
-	dw CreditsText_Morimoto
-	dw CreditsText_Watanabe
-	dw CreditsText_Masuda
-	dw CreditsText_Nishino
-	dw CreditsText_Sugimori
-	dw CreditsText_Nishida
-	dw CreditsText_Miyamoto
-	dw CreditsText_Kawaguchi
-	dw CreditsText_Ishihara
-	dw CreditsText_Yamauchi
-	dw CreditsText_Zinnai
-	dw CreditsText_Hishida
-	dw CreditsText_Sakai
-	dw CreditsText_Yamaguchi
-	dw CreditsText_Yamamoto
-	dw CreditsText_Taniguchi
-	dw CreditsText_Nonomura
-	dw CreditsText_Fuziwara
-	dw CreditsText_Matsusima
-	dw CreditsText_Tomisawa
-	dw CreditsText_Kawamoto
-	dw CreditsText_Kakei
-	dw CreditsText_Tsuchiya
-	dw CreditsText_Nakamura
-	dw CreditsText_Yuda
-	dw CreditsText_Pokemon
-	dw CreditsText_Director
-	dw CreditsText_Programmers
-	dw CreditsText_CharacterDesign
-	dw CreditsText_Music
-	dw CreditsText_SoundEffects
-	dw CreditsText_GameDesign
-	dw CreditsText_MonsterDesign
-	dw CreditsText_GameScenario
-	dw CreditsText_ParametricDesign
-	dw CreditsText_MapDesign
-	dw CreditsText_Testing
-	dw CreditsText_SpecialThanks
-	dw CreditsText_Producer
-	dw CreditsText_ExecutiveProducer
-	dw CreditsText_Tamada
-	dw CreditsText_Oota2
-	dw CreditsText_Yoshikawa
-	dw CreditsText_Oota23
-	dw CreditsText_Yoshida
-	dw CreditsText_Matsumita
-	dw CreditsText_Seya
-	dw CreditsText_Sekine
-	dw CreditsText_Shimamura
-	dw CreditsText_Shimoyamada
-	dw CreditsText_SuperMarioClub
-	dw CreditsText_Izushi
-	dw CreditsText_Nomura
-	dw CreditsText_Harada
-	dw CreditsText_Yamagami
-	dw CreditsText_Nishimura
-	dw CreditsText_Saeki
-	dw CreditsText_Fuzii
-	dw CreditsText_Shogakukan
-	dw CreditsText_Ootani
-	dw CreditsText_PikachuVoice
-	dw CreditsText_USStaff
-	dw CreditsText_USCoord
-	dw CreditsText_Tilden
-	dw CreditsText_Kawakami
-	dw CreditsText_Nakamura2
-	dw CreditsText_Shoemake
-	dw CreditsText_Osborne
-	dw CreditsText_Translation
-	dw CreditsText_Ogasawara
-	dw CreditsText_Iwata
-	dw CreditsText_Izushi2
-	dw CreditsText_Harada2
-	dw CreditsText_Murakawa
-	dw CreditsText_Fukui
-	dw CreditsText_SuperMarioClub2
-	dw CreditsText_Paad
-	dw CreditsText_Producers
-	dw CreditsText_Hosokawa
-	dw CreditsText_Okubo
-	dw CreditsText_Nakamichi
-	dw CreditsText_Yoshimura
-	dw CreditsText_Yamazaki
+	dw .CredStaff
+	dw .CredTajiri
+	dw .CredTaOota
+	dw .CredMorimoto
+	dw .CredWatanabe
+	dw .CredMasuda
+	dw .CredNishino
+	dw .CredSugimori
+	dw .CredNishida
+	dw .CredMiyamoto
+	dw .CredKawaguchi
+	dw .CredIshihara
+	dw .CredYamauchi
+	dw .CredZinnai
+	dw .CredHishida
+	dw .CredSakai
+	dw .CredYamaguchi
+	dw .CredYamamoto
+	dw .CredTaniguchi
+	dw .CredNonomura
+	dw .CredFuziwara
+	dw .CredMatsusima
+	dw .CredTomisawa
+	dw .CredKawamoto
+	dw .CredKakei
+	dw .CredTsuchiya
+	dw .CredNakamura
+	dw .CredYuda
+	dw .CredPokemon
+	dw .CredDirector
+	dw .CredProgrammers
+	dw .CredCharDesign
+	dw .CredMusic
+	dw .CredSoundEffects
+	dw .CredGameDesign
+	dw .CredMonsterDesign
+	dw .CredScenario
+	dw .CredParam
+	dw .CredMapDesign
+	dw .CredDebugPlay
+	dw .CredSpecial
+	dw .CredProducers
+	dw .CredExecutive
+	dw .CredTamada
+	dw .CredSaOota
+	dw .CredYoshikawa
+	dw .CredToOota
+	dw .CredYoshida
+	dw .CredMatsumiya
+	dw .CredSeya
+	dw .CredSekine
+	dw .CredShimamura
+	dw .CredShimoyamada
+	dw .CredSuperMarioClub
+	dw .CredIzushi
+	dw .CredNomura
+	dw .CredHarada
+	dw .CredYamagami
+	dw .CredNishimura
+	dw .CredSaeki
+	dw .CredFuzii
+	dw .CredShogakukan
+	dw .CredOotani
+	dw .CredPikachuVoice
 	assert_table_length NUM_CRED_STRINGS
 
-CreditsText_Version:
-	db -6, "YELLOW VERSION"
-	next   "    STAFF@"
-CreditsText_Tajiri:
-	db -6, "SATOSHI TAJIRI@"
-CreditsText_Oota:
-	db -6, "TAKENORI OOTA@"
-CreditsText_Morimoto:
-	db -7, "SHIGEKI MORIMOTO@"
-CreditsText_Watanabe:
-	db -7, "TETSUYA WATANABE@"
-CreditsText_Masuda:
-	db -6, "JUNICHI MASUDA@"
-CreditsText_Nishino:
-	db -5, "KOHJI NISHINO@"
-CreditsText_Sugimori:
-	db -5, "KEN SUGIMORI@"
-CreditsText_Nishida:
-	db -6, "ATSUKO NISHIDA@"
-CreditsText_Miyamoto:
-	db -7, "SHIGERU MIYAMOTO@"
-CreditsText_Kawaguchi:
-	db -8, "TAKASHI KAWAGUCHI@"
-CreditsText_Ishihara:
-	db -8, "TSUNEKAZU ISHIHARA@"
-CreditsText_Yamauchi:
-	db -7, "HIROSHI YAMAUCHI@"
-CreditsText_Zinnai:
-	db -7, "HIROYUKI ZINNAI@"
-CreditsText_Hishida:
-	db -7, "TATSUYA HISHIDA@"
-CreditsText_Sakai:
-	db -6, "YASUHIRO SAKAI@"
-CreditsText_Yamaguchi:
-	db -7, "WATARU YAMAGUCHI@"
-CreditsText_Yamamoto:
-	db -8, "KAZUYUKI YAMAMOTO@"
-CreditsText_Taniguchi:
-	db -8, "RYOHSUKE TANIGUCHI@"
-CreditsText_Nonomura:
-	db -8, "FUMIHIRO NONOMURA@"
-CreditsText_Fuziwara:
-	db -7, "MOTOFUMI FUZIWARA@"
-CreditsText_Matsusima:
-	db -7, "KENJI MATSUSIMA@"
-CreditsText_Tomisawa:
-	db -7, "AKIHITO TOMISAWA@"
-CreditsText_Kawamoto:
-	db -7, "HIROSHI KAWAMOTO@"
-CreditsText_Kakei:
-	db -6, "AKIYOSHI KAKEI@"
-CreditsText_Tsuchiya:
-	db -7, "KAZUKI TSUCHIYA@"
-CreditsText_Nakamura:
-	db -6, "TAKEO NAKAMURA@"
-CreditsText_Yuda:
-	db -6, "MASAMITSU YUDA@"
-CreditsText_Pokemon:
-	db -3, "#MON@"
-CreditsText_Director:
-	db -3, "DIRECTOR@"
-CreditsText_Programmers:
-	db -5, "PROGRAMMERS@"
-CreditsText_CharacterDesign:
-	db -7, "CHARACTER DESIGN@"
-CreditsText_Music:
-	db -2, "MUSIC@"
-CreditsText_SoundEffects:
-	db -6, "SOUND EFFECTS@"
-CreditsText_GameDesign:
-	db -5, "GAME DESIGN@"
-CreditsText_MonsterDesign:
-	db -6, "MONSTER DESIGN@"
-CreditsText_GameScenario:
-	db -6, "GAME SCENARIO@"
-CreditsText_ParametricDesign:
-	db -7, "PARAMETRIC DESIGN@"
-CreditsText_MapDesign:
-	db -4, "MAP DESIGN@"
-CreditsText_Testing:
-	db -6, "PRODUCT TESTING@"
-CreditsText_SpecialThanks:
-	db -6, "SPECIAL THANKS@"
-CreditsText_Producers:
-	db -4, "PRODUCERS@"
-CreditsText_Producer:
-	db -3, "PRODUCER@"
-CreditsText_ExecutiveProducer:
-	db -8, "EXECUTIVE PRODUCER@"
-CreditsText_Tamada:
-	db -6, "SOUSUKE TAMADA@"
-CreditsText_Oota2:
-	db -5, "SATOSHI OOTA@"
-CreditsText_Yoshikawa:
-	db -6, "RENA YOSHIKAWA@"
-CreditsText_Oota23:
-	db -6, "TOMOMICHI OOTA@"
-CreditsText_Matsumita:
-	db -8, "TOSHINOBU MATSUMIYA@"
-CreditsText_Seya:
-	db -5, "NOBUHIRO SEYA@"
-CreditsText_Yoshida:
-	db -7, "HIRONOBU YOSHIDA@"
-CreditsText_Sekine:
-	db -6, "KAZUHITO SEKINE@"
-CreditsText_Shimamura:
-	db -7, "KAZUSHI SHIMAMURA@"
-CreditsText_Shimoyamada:
-	db -9, "TERUYUKI SHIMOYAMADA@"
-CreditsText_SuperMarioClub:
-	db -9, "NCL SUPER MARIO CLUB@"
-CreditsText_Izushi:
-	db -7, "TAKEHIRO IZUSHI@"
-CreditsText_Nomura:
-	db -5, "FUZIKO NOMURA@"
-CreditsText_Harada:
-	db -6, "TAKAHIRO HARADA@"
-CreditsText_Yamagami:
-	db -7, "HITOSHI YAMAGAMI@"
-CreditsText_Nishimura:
-	db -8, "KENTAROU NISHIMURA@"
-CreditsText_Saeki:
-	db -5, "NAOKO SAEKI@"
-CreditsText_Fuzii:
-	db -5, "TAKAYA FUZII@"
-CreditsText_Shogakukan:
-	db -4, "SHOGAKUKAN"
-	next   "PRODUCTION@"
-CreditsText_Ootani:
-	db -5, "IKUE OOTANI@"
-CreditsText_PikachuVoice:
-	db -6, "PIKACHU VOICE@"
-
-	db -3, "××××××××@"
-CreditsText_USStaff:
-	db -7, "US VERSION STAFF@"
-CreditsText_USCoord:
-	db -7, "US COORDINATION@"
-CreditsText_Tilden:
-	db -5, "GAIL TILDEN@"
-CreditsText_Kawakami:
-	db -6, "NAOKO KAWAKAMI@"
-CreditsText_Nakamura2:
-	db -6, "HIRO NAKAMURA@"
-CreditsText_Shoemake:
-	db -6, "RANDY SHOEMAKE@"
-CreditsText_Osborne:
-	db -5, "SARA OSBORNE@"
-CreditsText_Translation:
-	db -7, "TEXT TRANSLATION@"
-CreditsText_Ogasawara:
-	db -6, "NOB OGASAWARA@"
-CreditsText_Iwata:
-	db -5, "SATORU IWATA@"
-CreditsText_Izushi2:
-	db -7, "TAKEHIRO IZUSHI@"
-CreditsText_Harada2:
-	db -7, "TAKAHIRO HARADA@"
-CreditsText_Murakawa:
-	db -7, "TERUKI MURAKAWA@"
-CreditsText_Fukui:
-	db -5, "KOHTA FUKUI@"
-CreditsText_SuperMarioClub2:
-	db -9, "NCL SUPER MARIO CLUB@"
-CreditsText_Paad:
-	db -5, "PAAD TESTING@"
-CreditsText_Hosokawa:
-	db -8, "TAKEHIKO HOSOKAWA@"
-CreditsText_Okubo:
-	db -5, "KENJI OKUBO@"
-CreditsText_Nakamichi:
-	db -7, "KIMIKO NAKAMICHI@"
-CreditsText_Yoshimura:
-	db -6, "KAMON YOSHIMURA@"
-CreditsText_Yamazaki:
-	db -6, "SAKAE YAMAZAKI@"
+.CredStaff:
+	db -6, "ピカチュウバージョン　スタッフ@"
+.CredTajiri:
+	db -3, "たじり　さとし@"
+.CredTaOota:
+	db -3, "おおた　たけのり@"
+.CredMorimoto:
+	db -3, "もりもと　しげき@"
+.CredWatanabe:
+	db -3, "わたなべ　てつや@"
+.CredMasuda:
+	db -3, "ますだ　じゅんいち@"
+.CredNishino:
+	db -3, "にしの　こうじ@"
+.CredSugimori:
+	db -3, "すぎもり　けん@"
+.CredNishida:
+	db -3, "にしだ　あつこ@"
+.CredMiyamoto:
+	db -3, "みやもと　しげる@"
+.CredKawaguchi:
+	db -3, "かわぐち　たかし@"
+.CredIshihara:
+	db -3, "いしはら　つねかず@"
+.CredYamauchi:
+	db -3, "やまうち　ひろし@"
+.CredZinnai:
+	db -3, "じんない　ひろゆき@"
+.CredHishida:
+	db -3, "ひしだ　たつや@"
+.CredSakai:
+	db -3, "さかい　やすひろ@"
+.CredYamaguchi:
+	db -3, "やまぐち　わたる@"
+.CredYamamoto:
+	db -3, "やまもと　かずゆき@"
+.CredTaniguchi:
+	db -4, "たにぐち　りょうすけ@"
+.CredNonomura:
+	db -3, "ののむら　ふみひろ@"
+.CredFuziwara:
+	db -3, "ふじわら　もとふみ@"
+.CredMatsusima:
+	db -3, "まつしま　けんじ@"
+.CredTomisawa:
+	db -3, "とみさわ　あきひと@"
+.CredKawamoto:
+	db -3, "かわもと　ひろし@"
+.CredKakei:
+	db -3, "かけい　あきよし@"
+.CredTsuchiya:
+	db -3, "つちや　かづき@"
+.CredNakamura:
+	db -3, "なかむら　たけお@"
+.CredYuda:
+	db -3, "ゆだ　まさみつ@"
+.CredPokemon:
+	db -3, "ポケットモンスター@"
+.CredDirector:
+	db -3, "ディレクター@"
+.CredProgrammers:
+	db -2, "プログラム@"
+.CredCharDesign:
+	db -4, "キャラクターデザイン@"
+.CredMusic:
+	db -1, "おんがく@"
+.CredSoundEffects:
+	db -4, "サウンド　エフェクト@"
+.CredGameDesign:
+	db -3, "ゲームデザイン@"
+.CredMonsterDesign:
+	db -4, "モンスター　デザイン@"
+.CredScenario:
+	db -2, "シナリオ@"
+.CredParam:
+	db -4, "パラメータ　せってい@"
+.CredMapDesign:
+	db -3, "マップ　デザイン@"
+.CredDebugPlay:
+	db -3, "デバッグ　プレイ@"
+.CredSpecial:
+	db -4, "スペシャル·サンクス@"
+.CredProducers:
+	db -3, "プロデューサー@"
+.CredExecutive:
+	db -6, "エグゼクティブ　プロデューサー@"
+.CredTamada:
+	db -3, "たまだ　そうすけ@"
+.CredSaOota:
+	db -3, "おおた　さとし@"
+.CredYoshikawa:
+	db -3, "よしかわ　れな@"
+.CredToOota:
+	db -3, "おおた　ともみち@"
+.CredMatsumiya:
+	db -4, "まつみや　としのぶ@"
+.CredSeya:
+	db -3, "せや　のぶひろ@"
+.CredYoshida:
+	db -3, "よしだ　ひろのぶ@"
+.CredSekine:
+	db -3, "せきね　かずひと@"
+.CredShimamura:
+	db -3, "しまむら　かずし@"
+.CredShimoyamada:
+	db -4, "しもやまだ　てるゆき@"
+.CredSuperMarioClub:
+	db -4, "スーパーマリオクラブ@"
+.CredIzushi:
+	db -3, "いずし　たけひろ@"
+.CredNomura:
+	db -3, "のむら　ふじこ@"
+.CredHarada:
+	db -3, "はらだ　たかひろ@"
+.CredYamagami:
+	db -3, "やまがみ　ひとし@"
+.CredNishimura:
+	db -4, "にしむら　けんたろう@"
+.CredSaeki:
+	db -3, "さえき　なおこ@"
+.CredFuzii:
+	db -3, "ふじい　たかや@"
+.CredShogakukan:
+	db -6, "しょうがくかんプロダクション@"
+.CredOotani:
+	db -3, "おおたに　いくえ@"
+.CredPikachuVoice:
+	db -3, "ピカチュウ　ボイス@"
+; unreferenced
+	db -3, "しんきとうろく@" ; "new entry"

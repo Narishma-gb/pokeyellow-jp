@@ -14,6 +14,7 @@ rom_obj := \
 	ram.o \
 	gfx/minigame.o \
 	gfx/pics.o \
+	gfx/pikachu.o \
 	gfx/sprites.o \
 	gfx/tilesets.o
 #	main.o \
@@ -160,8 +161,6 @@ gfx/slots/slots_1.2bpp: tools/gfx += --trim-whitespace
 
 gfx/tilesets/%.2bpp: tools/gfx += --trim-whitespace
 gfx/tilesets/reds_house.2bpp: tools/gfx += --preserve=0x48
-
-gfx/title/pokemon_logo.2bpp: tools/gfx += --trim-whitespace
 
 gfx/trade/game_boy.2bpp: tools/gfx += --remove-duplicates
 
