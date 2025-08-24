@@ -4,11 +4,6 @@ LoadYellowTitleScreenGFX:
 	ld bc, PokemonLogoGraphicsEnd - PokemonLogoGraphics
 	ld a, BANK(PokemonLogoGraphics)
 	call FarCopyData
-	ld hl, PokemonLogoCornerGraphics
-	ld de, vChars1 tile $7d
-	ld bc, PokemonLogoCornerGraphicsEnd - PokemonLogoCornerGraphics
-	ld a, BANK(PokemonLogoCornerGraphics)
-	call FarCopyData
 	ld hl, TitlePikachuBGGraphics
 	ld de, vChars1
 	ld bc, TitlePikachuBGGraphicsEnd - TitlePikachuBGGraphics
@@ -22,28 +17,36 @@ LoadYellowTitleScreenGFX:
 	ret
 
 TitleScreen_PlacePokemonLogo:
-	hlcoord 2, 1
+	hlcoord 2, 2
 	ld de, TitleScreenPokemonLogoTilemap
-	lb bc, 7, 16
-	call Bank3D_CopyBox
+	lb bc, 4, 14
+	call Bank29_CopyBox
+	hlcoord 4, 1
+	ld [hl], $10
+	hlcoord 16, 3
+	ld [hl], $20
+	hlcoord 16, 4
+	ld [hl], $30
 	ret
 
 TitleScreen_PlacePikaSpeechBubble:
-	hlcoord 6, 4
+	hlcoord 5, 1
+	ld de, TitleScreenPocketMonstersTilemap
+	lb bc, 1, 10
+	call Bank29_CopyBox
+	hlcoord 6, 5
 	ld de, TitleScreenPikaBubbleTilemap
-	lb bc, 4, 7
-	call Bank3D_CopyBox
+	lb bc, 3, 7
+	call Bank29_CopyBox
 	hlcoord 9, 8
-	ld [hl], $64
-	inc hl
-	ld [hl], $65
+	ld [hl], $5d
 	ret
 
 TitleScreen_PlacePikachu:
 	hlcoord 4, 8
 	ld de, TitleScreenPikachuTilemap
 	lb bc, 9, 12
-	call Bank3D_CopyBox
+	call Bank29_CopyBox
 	hlcoord 16, 10
 	ld [hl], $96
 	hlcoord 16, 11
@@ -59,16 +62,16 @@ TitleScreen_PlacePikachu:
 	ret
 
 TitleScreenPikachuEyesOAMData:
-	db $60, $40, $f1, $22
-	db $60, $48, $f0, $22
-	db $68, $40, $f3, $22
-	db $68, $48, $f2, $22
-	db $60, $60, $f0, $02
-	db $60, $68, $f1, $02
-	db $68, $60, $f2, $02
-	db $68, $68, $f3, $02
+	db $60, $40, $f1, $20
+	db $60, $48, $f0, $20
+	db $68, $40, $f3, $20
+	db $68, $48, $f2, $20
+	db $60, $60, $f0, $00
+	db $60, $68, $f1, $00
+	db $68, $60, $f2, $00
+	db $68, $68, $f3, $00
 
-Bank3D_CopyBox:
+Bank29_CopyBox:
 ; copy cxb (xy) screen area from de to hl
 .row
 	push bc
@@ -87,13 +90,13 @@ Bank3D_CopyBox:
 	jr nz, .row
 	ret
 
-TitleScreenPokemonLogoTilemap: ; 16x7
+TitleScreenPokemonLogoTilemap: ; 14x4
 	INCBIN "gfx/title/pokemon_logo.tilemap"
 
-Pointer_f4669: ; unreferenced
-	db $47, $48, $49, $4a, $4b, $4c, $4d, $4e, $4f, $5f
+TitleScreenPocketMonstersTilemap:
+	db $47, $48, $49, $4a, $4b, $4c, $4d, $4e, $4f, $5f ; POCKET MONSTERS
 
-TitleScreenPikaBubbleTilemap: ; 7x4
+TitleScreenPikaBubbleTilemap: ; 7x3
 	INCBIN "gfx/title/pika_bubble.tilemap"
 
 TitleScreenPikachuTilemap: ; 12x9
@@ -101,8 +104,6 @@ TitleScreenPikachuTilemap: ; 12x9
 
 PokemonLogoGraphics: INCBIN "gfx/title/pokemon_logo.2bpp"
 PokemonLogoGraphicsEnd:
-PokemonLogoCornerGraphics: INCBIN "gfx/title/pokemon_logo_corner.2bpp"
-PokemonLogoCornerGraphicsEnd:
 TitlePikachuBGGraphics: INCBIN "gfx/title/pikachu_bg.2bpp"
 TitlePikachuBGGraphicsEnd:
 TitlePikachuOBGraphics: INCBIN "gfx/title/pikachu_ob.2bpp"
