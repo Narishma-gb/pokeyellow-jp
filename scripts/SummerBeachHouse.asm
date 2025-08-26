@@ -53,17 +53,32 @@ ENDC
 	jp TextScriptEnd
 
 .SurfinDudeText1
-	text_far _SummerBeachHouseSurfinDudeText1
-	text_end
+	text "むむっ"
+
+	para "そいつは　なみのりピカチュウ　だな！"
+	line "わし　いがいにも"
+	cont "つれている　やつが　いるとは<⋯>"
+
+	para "よしっ！"
+	line "きみだけ　とくべつに"
+	cont "なみのりで　あそばせて　やろう！"
+
+	para "あそんでいくか？"
+	done
+
 .SurfinDudeText2
-	text_far _SummerBeachHouseSurfinDudeText2
-	text_end
+	text "あそびたくなったら"
+	line "いつでも　きなさい！"
+	done
+
 .SurfinDudeText3
-	text_far _SummerBeachHouseSurfinDudeText3
-	text_end
+	text "なみのりで　あそんでいくか？"
+	done
+
 .SurfinDudeText4
-	text_far _SummerBeachHouseSurfinDudeText4
-	text_end
+	text "ラーメン　やきソバ"
+	line "いかがですかー？"
+	done
 
 SummerBeachHousePikachuText:
 	text_asm
@@ -75,8 +90,8 @@ SummerBeachHousePikachuText:
 	jp TextScriptEnd
 
 .SummerBeachHousePikachuText
-	text_far _SummerBeachHousePikachuText
-	text_end
+	text "ピカチュウ『ぴかー"
+	done
 
 SummerBeachHousePoster1Text:
 	text_asm
@@ -90,11 +105,17 @@ SummerBeachHousePoster1Text:
 	jp TextScriptEnd
 
 .SummerBeachHousePoster1Text1
-	text_far _SummerBeachHousePoster1Text1
-	text_end
+	text "なみのり　オヤジの　らくがき"
+
+	para "スピードが　あがると"
+	line "きこえる　おんがくも"
+	cont "はやくなって　ノリノリじゃ！"
+	done
+
 .SummerBeachHousePoster1Text2
-	text_far _SummerBeachHousePoster1Text2
-	text_end
+	text "なみのり　ひとすじ　３０ねん！"
+	line "なみのりオヤジ"
+	done
 
 SummerBeachHousePoster2Text:
 	text_asm
@@ -108,11 +129,17 @@ SummerBeachHousePoster2Text:
 	jp TextScriptEnd
 
 .SummerBeachHousePoster2Text1
-	text_far _SummerBeachHousePoster2Text1
-	text_end
+	text "なみのりの　こころえ　そのいち！"
+
+	para "かいてんの　あと　すいめんに"
+	line "ボードを　あわせて　おりるのが"
+	cont "かっこよく　きめる　コツじゃ！"
+	done
+
 .SummerBeachHousePoster2Text2
-	text_far _SummerBeachHousePoster2Text2
-	text_end
+	text "うみの　いえ"
+	line "#　だいかんげい！"
+	done
 
 SummerBeachHousePoster3Text:
 	text_asm
@@ -126,11 +153,16 @@ SummerBeachHousePoster3Text:
 	jp TextScriptEnd
 
 .SummerBeachHousePoster3Text1
-	text_far _SummerBeachHousePoster3Text1
-	text_end
+	text "なみのりの　こころえ　そのに！"
+
+	para "ジャンプ　してる　あいだに"
+	line "れんぞくして　かいてん　すると"
+	cont "すごく　かっこいいぞ！"
+	done
+
 .SummerBeachHousePoster3Text2
-	text_far _SummerBeachHousePoster3Text2
-	text_end
+	text "うみ　こそ　ロマン！"
+	done
 
 SummerBeachHousePrinterText:
 	text_asm
@@ -191,19 +223,30 @@ ENDC
 	jp TextScriptEnd
 
 .SummerBeachHousePrinterText1
-	text_far _SummerBeachHousePrinterText1
+	text "なんだろう<⋯>？"
+	line "なにかの　きかい　かな？@"
 	text_waitbutton
 	text_end
 
 .SummerBeachHousePrinterText2
-	text_far _SummerBeachHousePrinterText2
+	text "サマービーチよう　プリントそうち"
+	line "と　かかれている@"
 	text_waitbutton
 	text_end
 
 .SummerBeachHousePrinterText3
-	text_far _SummerBeachHousePrinterText3
-	text_end
+	text "げんざいの　さいこう　きろくが"
+	line "ひょうじ　されている！"
+
+	para "プリント　しますか？"
+	done
 
 .SummerBeachHousePrinterText4
-	text_far _SummerBeachHousePrinterText4
-	text_end
+	text "サマービーチよう　プリントそうち"
+	line "と　かかれている"
+
+	para "げんざいの　さいこう　きろくが"
+	line "ひょうじ　されている！"
+
+	para "プリント　しますか？"
+	done

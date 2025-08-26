@@ -23,11 +23,11 @@ Func_f23d0:
 	jp TextScriptEnd
 
 Text_f240c:
-	text_far _SummerBeachHousePrinterText5
+	text "プリント　しゅうりょう　しました@"
 	text_waitbutton
 	text_end
 
 Text_f2412:
-	text_far _SummerBeachHousePrinterText6
+	text "うまく　プリント　できません@"
 	text_waitbutton
 	text_end
