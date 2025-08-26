@@ -23,24 +23,29 @@ _DisplayDiploma:
 	hlcoord 19, 0
 	ld [hl], a
 
-	ld de, DiplomaText
-	hlcoord 5, 2
-	call PlaceString
+	ld de, DiplomaTitleTilemap
+	hlcoord 6, 1
+	lb bc, 3, 8
+	call Diploma_Surfing_CopyBox
 
 	ld de, DiplomaPlayer
-	hlcoord 3, 4
+	hlcoord 3, 5
+	call PlaceString
+
+	ld de, DiplomaSama
+	hlcoord 15, 5
 	call PlaceString
 
 	ld de, wPlayerName
-	hlcoord 10, 4
+	hlcoord 9, 5
 	call PlaceString
 
 	ld de, DiplomaCongrats
-	hlcoord 2, 6
+	hlcoord 2, 8
 	call PlaceString
 
 	ld de, DiplomaGameFreak
-	hlcoord 9, 16
+	hlcoord 11, 16
 	call PlaceString
 
 	ld b, SET_PAL_GENERIC
@@ -51,21 +56,25 @@ _DisplayDiploma:
 	call GBPalNormal
 	ret
 
-DiplomaText:
-	db CIRCLE_TILE_ID, "Diploma", CIRCLE_TILE_ID, "@"
+DiplomaTitleTilemap:
+	db $11, $11, $11, $11, $11, $11, $11, $11
+	db $10, $7F, $14, $15, $12, $13, $14, $15
+	db $16, $17, $18, $19, $16, $17, $18, $19
 
 DiplomaPlayer:
-	db "Player@"
+	db "プレイヤー@"
+
+DiplomaSama:
+	db "さま@"
 
 DiplomaCongrats:
-	db   "Congrats! This"
-	next "diploma certifies"
-	next "that you have"
-	next "completed your"
-	next "#DEX.@"
+	db   "あなたは　#ずかんを"
+	next "みごと　かんせい　させました！"
+	next "その　いだいな　こうせきを"
+	next "しょうめい　します@"
 
 DiplomaGameFreak:
-	db "GAME FREAK@"
+	db "ゲームフリーク@"
 
 Func_e9ad3:
 	call ClearScreen
@@ -89,16 +98,16 @@ Func_e9ad3:
 	lb bc, 1, 11
 	call Diploma_Surfing_CopyBox
 	ld de, String_e9bd5
-	hlcoord 2, 15
+	hlcoord 3, 15
 	call PlaceString
-	hlcoord 12, 15
+	hlcoord 11, 15
 	ld de, wPlayTimeHours
-	lb bc, $40 | 1, 3
+	lb bc, LEFT_ALIGN | 1, 3
 	call PrintNumber
-	ld [hl], $16
+	ld [hl], $7e
 	inc hl
 	ld de, wPlayTimeMinutes
-	lb bc, $80 | 1, 2
+	lb bc, LEADING_ZEROES | 1, 2
 	call PrintNumber
 	ld a, [wNumSetBits]
 	cp 151
@@ -110,39 +119,27 @@ Func_e9ad3:
 	ret
 
 Tilemap_e9b3e:
-	db $7f, $7f, $7f, $1a, $1b, $7f, $7f, $7f, $7f, $7f
-	db $7f, $7f, $7f, $7f, $7f, $1c, $1d, $1e, $1f, $20
-	db $7f, $21, $22, $23, $7f, $24, $25, $26, $27, $28
-	db $29, $2a, $2b, $2c, $2d, $2e, $2f, $30, $31, $32
-	db $33, $34, $35, $36, $37, $38, $39, $3a, $3b, $3c
-	db $7f, $3d, $3e, $3f, $40, $41, $42, $43, $29, $44
-	db $45, $46, $47, $48, $49, $4a, $4b, $29, $29, $4c
-	db $4d, $4e, $4f, $50, $51, $52, $53, $54, $55, $56
-	db $57, $58, $59, $7f, $7f, $7f, $5a, $5b, $5c, $5d
-	db $5e, $5f, $60, $61, $62, $7f, $7f, $7f, $7f, $63
-	db $64, $65, $66, $67, $68, $7f, $7f, $7f, $7f, $7f
-	db $7f, $69, $6a, $6b, $6c, $6d, $6e, $7f, $7f, $7f
+	db $7f, $7f, $7f, $1a, $1b, $7f, $7f, $7f, $7f, $7f, $7f, $7f
+	db $7f, $7f, $7f, $1c, $1d, $1e, $1f, $20, $7f, $21, $22, $23
+	db $7f, $24, $25, $26, $27, $28, $29, $2a, $2b, $2c, $2d, $2e
+	db $2f, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $3a
+	db $3b, $3c, $7f, $3d, $3e, $3f, $40, $41, $42, $43, $29, $44
+	db $45, $46, $47, $48, $49, $4a, $4b, $29, $29, $4c, $4d, $4e
+	db $4f, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $7f
+	db $7f, $7f, $5a, $5b, $5c, $5d, $5e, $5f, $60, $61, $62, $7f
+	db $7f, $7f, $7f, $63, $64, $65, $66, $67, $68, $7f, $7f, $7f
+	db $7f, $7f, $7f, $69, $6a, $6b, $6c, $6d, $6e, $7f, $7f, $7f
 
 Tilemap_e9bb6:
-	db $05
-	db $06
-	db $07
-	db $08
-	db $09
-	db $0a
-	db $0b
-	db $0c
-	db $0d
-	db $0e
-	db $0f
+	db $05, $06, $07, $08, $09, $0a, $0b, $0c, $0d, $0e, $0f
 
 TileMap_e9bc1:
 	db $70, $71, $7f, $72, $7f
 	db $73, $74, $75, $76, $77
-	db $7f, $78, $11, $12, $13
-	db $7f, $7f, $14, $15, $7f
+	db $7f, $78, $79, $7a, $7b
+	db $7f, $7f, $7c, $7d, $7f
 
-String_e9bd5:  db "PLAY TIME@"
+String_e9bd5:  db "プレイじかん@"
 
 Func_e9bdf:
 	ld c, 10

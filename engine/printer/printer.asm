@@ -1,8 +1,5 @@
 PrintPokedexEntry:
-	ld a, [wUpdateSpritesEnabled]
-	push af
 	xor a
-	ld [wUpdateSpritesEnabled], a
 	ldh [hCanceledPrinting], a
 	call Printer_PlayPrinterMusic
 	ldh a, [rIE]
@@ -13,17 +10,12 @@ PrintPokedexEntry:
 	ldh [rIE], a
 	xor a
 	ldh [hAutoBGTransferEnabled], a
-	call Printer_GetDexEntryRegisters
+	callfar DrawDexEntryOnScreen
+	call GetMonHeader
+	hlcoord 1, 1
+	call LoadFlippedFrontSpriteByMonIndex
 	call Printer_StartTransmission
-	ld a, [wPrinterPokedexMonIsOwned]
-	and a
-	jr z, .not_caught
-	ld a, 16
-	jr .got_size
-
-.not_caught
 	ld a, 19
-.got_size
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
 	call ClearScreen
@@ -31,30 +23,21 @@ PrintPokedexEntry:
 	callfar Pokedex_PlacePokemonList
 	ld a, $1
 	ldh [hAutoBGTransferEnabled], a
-	call .TryPrintPage
-	jr c, .finish_printing
-	ld a, [wPrinterPokedexMonIsOwned]
-	and a
-	jr z, .finish_printing
-	xor a
-	ld [wPrinterConnectionOpen], a
-	ld [wPrinterOpcode], a
-	ld c, $c
-	call DelayFrames
-	call SaveScreenTilesToBuffer1
-	xor a
-	ldh [hAutoBGTransferEnabled], a
-	call Printer_PrepareDexEntryForPrinting
-	ld a, $7
-	call Printer_StartTransmission
-	ld a, $3
-	ld [wcae2], a
-	call Printer_CopyTileMapToPrinterTileBuffer
-	call LoadScreenTilesFromBuffer1
-	ld a, $1
-	ldh [hAutoBGTransferEnabled], a
-	call .TryPrintPage
-.finish_printing
+	call Printer_ResetJoypadHRAM
+.print_loop
+	call JoypadLowSensitivity
+	call Printer_CheckPressingB
+	jr c, .quit
+	ld a, [wPrinterSendState]
+	bit 7, a
+	jr nz, .quit
+	call PrinterTransmissionJumptable
+	call GBPrinter_CheckForErrors
+	call GBPrinter_UpdateStatusMessage
+	call DelayFrame
+	jr .print_loop
+
+.quit
 	xor a
 	ld [wPrinterConnectionOpen], a
 	ld [wPrinterOpcode], a
@@ -64,55 +47,6 @@ PrintPokedexEntry:
 	ldh [rIE], a
 	call ReloadMapAfterPrinter
 	call Printer_PlayMapMusic
-	pop af
-	ld [wUpdateSpritesEnabled], a
-	ret
-
-.TryPrintPage:
-	call Printer_ResetJoypadHRAM
-.print_loop
-	call JoypadLowSensitivity
-	call Printer_CheckPressingB
-	jr c, .pressed_b
-	ld a, [wPrinterSendState]
-	bit 7, a
-	jr nz, .completed
-	call PrinterTransmissionJumptable
-	call GBPrinter_CheckForErrors
-	call GBPrinter_UpdateStatusMessage
-	call DelayFrame
-	jr .print_loop
-
-.completed
-	and a
-	ret
-
-.pressed_b
-	scf
-	ret
-
-Printer_GetDexEntryRegisters:
-	callfar DrawDexEntryOnScreen
-	ld a, l
-	ld [wPrinterPokedexEntryTextPointer], a
-	ld a, h
-	ld [wPrinterPokedexEntryTextPointer + 1], a
-	ld a, $0
-	rla ; copy carry flag state to bit 0
-	ld [wPrinterPokedexMonIsOwned], a
-	and a
-	jr z, .not_caught
-	ld a, $5
-	jr .got_num_rows
-
-.not_caught
-	ld a, $9
-.got_num_rows
-	ret
-
-Printer_PrepareDexEntryForPrinting:
-	call ClearScreen
-	callfar Pokedex_PrepareDexEntryForPrinting
 	ret
 
 PrintSurfingMinigameHighScore::
@@ -126,7 +60,7 @@ PrintSurfingMinigameHighScore::
 	ldh [rIF], a
 	ld a, $9
 	ldh [rIE], a
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $13
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -168,7 +102,7 @@ PrintDiploma::
 	ldh [rIF], a
 	ld a, $9
 	ldh [rIE], a
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $10
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -183,7 +117,7 @@ PrintDiploma::
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	call Func_e9ad3
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $3
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -213,7 +147,7 @@ Func_e8d11:
 	jr nz, .asm_e8d31
 	call PrinterTransmissionJumptable
 	call GBPrinter_CheckForErrors
-	call GBPrinter_UpdateStatusMessage
+	call GBPrinter_UpdateStatusMessage2
 	call DelayFrame
 	jr .asm_e8d14
 
@@ -226,13 +160,10 @@ Func_e8d11:
 	ret
 
 PrintPCBox::
-	ld a, [wBoxDataStart]
+	ld a, [wBoxCount]
 	and a
 	jp z, Func_e8df4
-	ld a, [wUpdateSpritesEnabled]
-	push af
 	xor a
-	ld [wUpdateSpritesEnabled], a
 	ldh [hCanceledPrinting], a
 	call Printer_PlayPrinterMusic
 	ldh a, [rIE]
@@ -245,7 +176,7 @@ PrintPCBox::
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	call PrintPCBox_DrawPage1
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $10
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -260,7 +191,7 @@ PrintPCBox::
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	call PrintPCBox_DrawPage2
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $0
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -275,7 +206,7 @@ PrintPCBox::
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	call PrintPCBox_DrawPage3
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $0
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -290,7 +221,7 @@ PrintPCBox::
 	xor a
 	ldh [hAutoBGTransferEnabled], a
 	call PrintPCBox_DrawPage4
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $3
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -306,8 +237,6 @@ PrintPCBox::
 	ldh [rIE], a
 	call ReloadMapAfterPrinter
 	call Printer_PlayMapMusic
-	pop af
-	ld [wUpdateSpritesEnabled], a
 	ret
 
 Func_e8df4:
@@ -339,8 +268,8 @@ Func_e8dfb:
 	ret
 
 String_e8e1f:
-	text_far _NoPokemonText
-	text_end
+	text "#が　はいっていません！"
+	prompt
 
 PrintFanClubPortrait::
 	xor a
@@ -353,7 +282,7 @@ PrintFanClubPortrait::
 	ldh [rIF], a
 	ld a, $9
 	ldh [rIE], a
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $13
 	ld [wcae2], a
 	call Printer_CopyTileMapToPrinterTileBuffer
@@ -396,7 +325,7 @@ PrinterDebug:
 	ldh [rIF], a
 	ld a, $9
 	ldh [rIE], a
-	call StartTransmission_Send9Rows
+	call Printer_StartTransmission
 	ld a, $13
 	ld [wcae2], a
 	ld a, $1
@@ -515,13 +444,11 @@ Printer_FadeOutMusicAndWait:
 
 GBPrinter_CheckForErrors:
 	ld a, [wPrinterHandshake]
-	cp $81
-	jr z, .check_other_errors
+	cp $ff
+	jr nz, .check_other_errors
 	ld a, [wPrinterStatusFlags]
 	cp $ff
 	jr z, .error2
-	xor a
-	jr .load_status
 
 .check_other_errors
 	ld a, [wPrinterStatusFlags]
@@ -556,22 +483,22 @@ GBPrinter_UpdateStatusMessage:
 	push af
 	xor a
 	ldh [hAutoBGTransferEnabled], a
-	hlcoord 0, 5
-	lb bc, 10, 18
+	hlcoord 2, 5
+	lb bc, 10, 14
 	call TextBoxBorder
 	pop af
 	ld e, a
 	ld d, $0
-	ld hl, .PrinterStatusMessages
+	ld hl, PrinterStatusMessages
 	add hl, de
 	add hl, de
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
-	hlcoord 1, 7
+	hlcoord 4, 7
 	call PlaceString
-	hlcoord 2, 15
-	ld de, .PressBToCancel
+	hlcoord 4, 15
+	ld de, PressBToCancelString
 	call PlaceString
 	ld a, $1
 	ldh [hAutoBGTransferEnabled], a
@@ -579,10 +506,40 @@ GBPrinter_UpdateStatusMessage:
 	ld [wPrinterStatusIndicator], a
 	ret
 
-.PressBToCancel:
-	db "Press B to Cancel@"
+GBPrinter_UpdateStatusMessage2:
+	ld a, [wPrinterStatusIndicator]
+	and a
+	ret z
+	push af
+	xor a
+	ldh [hAutoBGTransferEnabled], a
+	hlcoord 2, 4
+	lb bc, 13, 16
+	call ClearScreenArea
+	pop af
+	ld e, a
+	ld d, $0
+	ld hl, PrinterStatusMessages
+	add hl, de
+	add hl, de
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	hlcoord 4, 7
+	call PlaceString
+	hlcoord 4, 15
+	ld de, PressBToCancelString
+	call PlaceString
+	ld a, $1
+	ldh [hAutoBGTransferEnabled], a
+	xor a
+	ld [wPrinterStatusIndicator], a
+	ret
 
-.PrinterStatusMessages:
+PressBToCancelString:
+	db "ビーボタンで　ちゅうし@"
+
+PrinterStatusMessages:
 	dw .Blank
 	dw .CheckingLink
 	dw .Transmitting
@@ -597,36 +554,37 @@ GBPrinter_UpdateStatusMessage:
 	db   "@"
 .CheckingLink:
 	db   ""
-	next " CHECKING LINK...@"
+	next "せつぞくかくにん　ちゅう@"
 .Transmitting:
 	db   ""
-	next "  TRANSMITTING...@"
+	next "データてんそう　ちゅう@"
 .Printing:
 	db   ""
-	next "    PRINTING...@"
+	next "プリントアウト　ちゅう@"
 .Error1:
-	db   " Printer Error 1"
+	db   "プリントエラー　エラー１"
 	next ""
-	next "Check the Game Boy"
-	next "Printer Manual.@"
+	next "ポケットプリンタ　の"
+	next "せつめいしょを　よんでね@"
 .Error2:
-	db   " Printer Error 2"
+	db   "プリントエラー　エラー２"
 	next ""
-	next "Check the Game Boy"
-	next "Printer Manual.@"
+	next "ポケットプリンタ　の"
+	next "せつめいしょを　よんでね@"
 .Error3:
-	db   " Printer Error 3"
+	db   "プリントエラー　エラー３"
 	next ""
-	next "Check the Game Boy"
-	next "Printer Manual.@"
+	next "ポケットプリンタ　の"
+	next "せつめいしょを　よんでね@"
 .Error4:
-	db   " Printer Error 4"
+	db   "プリントエラー　エラー４"
 	next ""
-	next "Check the Game Boy"
-	next "Printer Manual.@"
+	next "ポケットプリンタ　の"
+	next "せつめいしょを　よんでね@"
 .WrongDevice:
-	db   "This is not the"
-	next "Game Boy Printer!@"
+	db   "これは"
+	next "ポケットプリンタでは"
+	next "ありません！@"
 
 Printer_PrepareSurfingMinigameHighScoreTileMap::
 	call GBPalWhiteOutWithDelay3
@@ -661,7 +619,7 @@ Printer_PrepareSurfingMinigameHighScoreTileMap::
 	lb bc, 6, 16
 	call Diploma_Surfing_CopyBox
 	ld de, .PikachusBeachString
-	hlcoord 3, 2
+	hlcoord 4, 2
 	call PlaceString
 	ld de, .HiScoreString
 	hlcoord 9, 4
@@ -670,21 +628,7 @@ Printer_PrepareSurfingMinigameHighScoreTileMap::
 	hlcoord 12, 6
 	call PlaceString
 	ld de, wPlayerName
-	ld hl, wPlayerName
-	ld bc, 0
-.find_end_of_name
-	ld a, [hli]
-	inc c
-	cp "@"
-	jr nz, .find_end_of_name
-	ld a, 8
-	sub c
-	jr nc, .got_name_length
-	xor a
-.got_name_length
-	ld c, a
-	hlcoord 2, 4
-	add hl, bc
+	hlcoord 3, 4
 	call PlaceString
 	call CopySurfingMinigameScore
 	ld b, SET_PAL_GENERIC
@@ -732,11 +676,11 @@ Printer_PrepareSurfingMinigameHighScoreTileMap::
 	db $7f, $7f, $7f, $05, $06, $07, $08, $09, $0a, $0b, $0c, $0d, $0e, $7f, $7f, $7f
 
 .PikachusBeachString:
-	db "Pikachu's Beach@"
+	db "ピカチュウのサマービーチ@"
 .HiScoreString:
-	db "'s Hi-Score@"
+	db "のベストスコア@"
 .PointsString:
-	db "Points@"
+	db "ポイント@"
 
 Diploma_Surfing_CopyBox:
 .y
@@ -785,50 +729,40 @@ PrintPCBox_DrawPage1:
 	call PrintPCBox_PlaceHorizontalLines
 	hlcoord 0, 0
 	ld bc, 11 * SCREEN_WIDTH
-	ld a, " "
+	ld a, "　"
 	call FillMemory
 	call PrintPCBox_DrawLeftAndRightBorders
 	call PrintPCBox_DrawTopBorder
-	hlcoord 4, 4
+	hlcoord 5, 4
 	ld de, .PokemonListString
 	call PlaceString
-	hlcoord 7, 6
+	hlcoord 8, 6
 	ld de, .BoxString
 	call PlaceString
-	hlcoord 11, 6
+	hlcoord 13, 6
 	ld a, [wCurrentBoxNum]
 	and $7f
-	cp 9
-	jr c, .less_than_9
-	sub 9
-	ld [hl], "1"
-	inc hl
-	add "0"
-	jr .placed_box_number
-
-.less_than_9
-	add "1"
-.placed_box_number
+	add "１"
 	ld [hl], a
-	hlcoord 4, 9
+	hlcoord 4, 11
 	ld de, wBoxSpecies
-	ld c, $3
+	ld c, 4
 	call PrintPCBox_PlaceBoxMonInfo
 	ret
 
-.PokemonListString: db "POKéMON LIST@"
-.BoxString: db "BOX@"
+.PokemonListString: db "#リスト@"
+.BoxString: db "ボックス@"
 
 PrintPCBox_DrawPage2:
 	call ClearScreen
 	call PrintPCBox_PlaceHorizontalLines
 	call PrintPCBox_DrawLeftAndRightBorders
-	ld a, [wBoxDataStart]
-	cp 4
+	ld a, [wBoxCount]
+	cp 5
 	ret c
-	hlcoord 4, 0
-	ld de, wBoxSpecies + 3
-	ld c, 6
+	hlcoord 4, 1
+	ld de, wBoxSpecies + 4
+	ld c, 9
 	call PrintPCBox_PlaceBoxMonInfo
 	ret
 
@@ -836,12 +770,12 @@ PrintPCBox_DrawPage3:
 	call ClearScreen
 	call PrintPCBox_PlaceHorizontalLines
 	call PrintPCBox_DrawLeftAndRightBorders
-	ld a, [wBoxDataStart]
-	cp 10
+	ld a, [wBoxCount]
+	cp 14
 	ret c
-	hlcoord 4, 0
-	ld de, wBoxSpecies + 9
-	ld c, 6
+	hlcoord 4, 1
+	ld de, wBoxSpecies + 13
+	ld c, 9
 	call PrintPCBox_PlaceBoxMonInfo
 	ret
 
@@ -849,18 +783,15 @@ PrintPCBox_DrawPage4:
 	call ClearScreen
 	call PrintPCBox_PlaceHorizontalLines
 	call PrintPCBox_DrawLeftAndRightBorders
-	hlcoord 0, 15
-	call PrintPCBox_DrawBottomBorderAtHL
-	hlcoord 0, 16
-	ld bc, 2 * SCREEN_WIDTH
-	ld a, " "
-	call FillMemory
-	ld a, [wBoxDataStart]
-	cp 16
+	call PrintPCBox_DrawBottomBorder
+
+
+	ld a, [wBoxCount]
+	cp 23
 	ret c
-	hlcoord 4, 0
-	ld de, wBoxSpecies + 15
-	ld c, 5
+	hlcoord 4, 1
+	ld de, wBoxSpecies + 22
+	ld c, 8
 	call PrintPCBox_PlaceBoxMonInfo
 	ret
 
@@ -879,14 +810,7 @@ PrintPCBox_PlaceBoxMonInfo:
 	push de
 	push hl
 	ld bc, 12
-	ld a, " "
-	call FillMemory
-	pop hl
-	push hl
-	ld de, SCREEN_WIDTH
-	add hl, de
-	ld bc, 12
-	ld a, " "
+	ld a, "　"
 	call FillMemory
 	pop hl
 	push hl
@@ -901,16 +825,16 @@ PrintPCBox_PlaceBoxMonInfo:
 	ld e, l
 	ld d, h
 	pop hl
-	ld bc, SCREEN_WIDTH + 1
+	ld bc, NAME_LENGTH
 	add hl, bc
-	ld [hl], " "
+	ld [hl], "／"
 	inc hl
 	call PlaceString
 	ld hl, wBoxNumString
 	inc [hl]
 	pop de
 	pop hl
-	ld bc, 3 * SCREEN_WIDTH
+	ld bc, 2 * SCREEN_WIDTH
 	add hl, bc
 	pop bc
 	inc de
@@ -949,7 +873,6 @@ PrintPCBox_DrawLeftAndRightBorders:
 
 PrintPCBox_DrawBottomBorder:
 	hlcoord 0, 17
-PrintPCBox_DrawBottomBorderAtHL:
 	ld a, $7d
 	ld [hli], a
 	ld a, $7a
@@ -963,19 +886,15 @@ PrintPCBox_DrawBottomBorderAtHL:
 	ret
 
 PrintPCBox_PlaceHorizontalLines:
-	hlcoord 4, 0
-	ld c, 6
-	call .PlaceHorizontalLine
-	hlcoord 6, 1
-	ld c, 6
-.PlaceHorizontalLine:
+	hlcoord 4, 1
+	ld c, 9
 .loop
 	push bc
 	push hl
 	ld de, .HorizontalLineString
 	call PlaceString
 	pop hl
-	ld bc, 3 * SCREEN_WIDTH
+	ld bc, 2 * SCREEN_WIDTH
 	add hl, bc
 	pop bc
 	dec c
@@ -983,4 +902,4 @@ PrintPCBox_PlaceHorizontalLines:
 	ret
 
 .HorizontalLineString:
-	db "----------@"
+	db "ーーーーー　／ーーーーー@"

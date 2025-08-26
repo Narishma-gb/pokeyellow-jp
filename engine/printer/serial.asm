@@ -9,10 +9,7 @@
 	const PRINTER_ERROR_4
 	const PRINTER_ERROR_WRONG_DEVICE
 
-StartTransmission_Send9Rows:
-	ld a, 9
 Printer_StartTransmission:
-	push af
 	ld hl, wPrinterData
 	ld bc, wPrinterDataEnd - wPrinterData
 	xor a
@@ -25,8 +22,6 @@ Printer_StartTransmission:
 	set 0, [hl]
 	ld a, [wPrinterSettings]
 	ld [wPrinterSettingsTempCopy], a
-	pop af
-	ld [wPrinterQueueLength], a
 	ret
 
 PrinterTransmissionJumptable:
@@ -98,7 +93,7 @@ Printer_InitSerial:
 	xor a
 	ld [wPrinterDataSize], a
 	ld [wPrinterDataSize + 1], a
-	ld a, [wPrinterQueueLength]
+	ld a, 9
 	ld [wPrinterRowIndex], a
 	call Printer_Next
 	call Printer_PrepareToSend
@@ -161,7 +156,7 @@ Printer_SignalLoopBack:
 	xor a
 	ld [wPrinterDataSize], a
 	ld [wPrinterDataSize + 1], a
-	ld a, [wPrinterQueueLength]
+	ld a, 9
 	ld [wPrinterRowIndex], a
 	call Printer_Next
 	call Printer_PrepareToSend
@@ -365,9 +360,8 @@ Printer_StageHeaderForSend:
 
 Printer_Convert2RowsTo2bpp:
 	ld a, [wPrinterRowIndex]
-	ld b, a
-	ld a, [wPrinterQueueLength]
-	sub b
+	xor $ff
+	add $a
 	ld hl, wPrinterTileBuffer
 	ld de, 2 * SCREEN_WIDTH
 .get_row

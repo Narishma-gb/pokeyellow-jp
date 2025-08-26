@@ -8,7 +8,7 @@ Printer_GetMonStats:
 	call CopyVideoDataDouble
 
 	ld de, GFX_ea56b
-	ld hl, vChars2 + $6e0
+	ld hl, vChars2 + $6e0 ; swap the ":L" tile for "Lv"
 	lb bc, BANK(GFX_ea56b), (GFX_ea56bEnd - GFX_ea56b) / 8
 	call CopyVideoDataDouble
 
@@ -18,26 +18,21 @@ Printer_GetMonStats:
 	ld [wWhichTradeMonSelectionMenu], a
 	call LoadMonData
 
-	ld hl, wTileMap
+	hlcoord 0, 0
 	lb bc, 16, 18
 	call TextBoxBorder
 
-	hlcoord 0, 12
-	lb bc, 4, 18
+	hlcoord 10, 8
+	lb bc, 8, 8
 	call TextBoxBorder
 
-	hlcoord 3, 10
+	hlcoord 10, 4
 	call PrintLevelFull
 
-	hlcoord 2, 10
-	ld a, $6e
-	ld [hli], a
-	ld [hl], " "
+	hlcoord 15, 4
+	ld [hl], $71 ; "HP" tile ID
 
-	hlcoord 2, 11
-	ld [hl], "’"
-
-	hlcoord 4, 11
+	inc hl
 	ld de, wLoadedMonMaxHP
 	lb bc, 2, 3
 	call PrintNumber
@@ -50,49 +45,46 @@ Printer_GetMonStats:
 	hlcoord 8, 2
 	call PlaceString
 
+	hlcoord 13, 2
+	ld [hl], "／"
+
 	call GetMonName
-	hlcoord 9, 3
+	hlcoord 14, 2
 	call PlaceString
 
 	predef IndexToPokedex
 	hlcoord 2, 8
 	ld [hl], "№"
 	inc hl
-	ld [hl], $f2
+	ld [hl], "．"
 	inc hl
 	ld de, wPokedexNum
-	lb bc, $80 | 1, 3
+	lb bc, LEADING_ZEROES | 1, 3
 	call PrintNumber
 
-	hlcoord 8, 4
+	hlcoord 10, 6
 	ld de, .OT
 	call PlaceString
 
 	ld hl, wPartyMonOT
 	call .GetNamePointer
-	hlcoord 9, 5
+	hlcoord 14, 6
 	call PlaceString
 
-	hlcoord 9, 6
+	hlcoord 10, 7
 	ld de, .IDNo
 	call PlaceString
 
-	hlcoord 13, 6
+	hlcoord 14, 7
 	ld de, wLoadedMonOTID
-	lb bc, $80 | 2, 5
+	lb bc, LEADING_ZEROES | 2, 5
 	call PrintNumber
 
-	hlcoord 9, 8
+	hlcoord 1, 10
 	ld de, .Stats
-	ldh a, [hUILayoutFlags]
-	set BIT_SINGLE_SPACED_LINES, a
-	ldh [hUILayoutFlags], a
 	call PlaceString
-	ldh a, [hUILayoutFlags]
-	res BIT_SINGLE_SPACED_LINES, a
-	ldh [hUILayoutFlags], a
 
-	hlcoord 16, 8
+	hlcoord 6, 10
 	ld de, wLoadedMonAttack
 	ld a, 4
 .loop
@@ -103,7 +95,7 @@ Printer_GetMonStats:
 	lb bc, 2, 3
 	call PrintNumber
 	pop hl
-	ld bc, SCREEN_WIDTH
+	ld bc, 2 * SCREEN_WIDTH
 	add hl, bc
 
 	pop de
@@ -113,23 +105,23 @@ Printer_GetMonStats:
 	dec a
 	jr nz, .loop
 
-	hlcoord 1, 13
+	hlcoord 11, 10
 	ld a, [wLoadedMonMoves]
 	call .PlaceMoveName
 
-	hlcoord 1, 14
+	hlcoord 11, 12
 	ld a, [wLoadedMonMoves + 1]
 	call .PlaceMoveName
 
-	hlcoord 1, 15
+	hlcoord 11, 14
 	ld a, [wLoadedMonMoves + 2]
 	call .PlaceMoveName
 
-	hlcoord 1, 16
+	hlcoord 11, 16
 	ld a, [wLoadedMonMoves + 3]
 	call .PlaceMoveName
 
-	ld b, SET_PAL_POKEDEX
+	ld b, SET_PAL_STATUS_SCREEN
 	call RunPaletteCommand
 
 	ld a, $1
@@ -162,19 +154,19 @@ Printer_GetMonStats:
 	ret
 
 .OT:
-	db "OT/@"
+	db "おや／@"
 
 .IDNo:
-	db $73, "№/@"
+	db "<ID>№／@"
 
 .Stats:
-	db   "ATTACK"
-	next "DEFENSE"
-	next "SPEED"
-	next "SPECIAL@"
+	db   "こうげき"
+	next "ぼうぎょ"
+	next "すばやさ"
+	next "とくしゅ@"
 
 .Blank:
-	db "--------------@"
+	db "ーーーーーーー@"
 
 GFX_ea563:
 INCBIN "gfx/printer/hp.1bpp"
@@ -296,7 +288,7 @@ Func_ea623:
 	xor a
 	ld [wPrinterDataSize], a
 	ld [wPrinterDataSize + 1], a
-	ld a, [wPrinterQueueLength]
+	ld a, 9
 	ld [wPrinterRowIndex], a
 	call Func_ea606
 	call Func_ea74c
@@ -553,9 +545,8 @@ Func_ea7d2:
 
 PrinterDebug_PrepOAMForPrinting:
 	ld a, [wPrinterRowIndex]
-	ld b, a
-	ld a, [wPrinterQueueLength]
-	sub b
+	xor $ff
+	add $a
 	ld hl, wPrinterTileBuffer
 	ld de, $28
 .get_start_addr
@@ -634,9 +625,8 @@ PrinterDebug_PrepOAMForPrinting:
 
 .AreWePrintingThisSegment:
 	ld a, [wPrinterRowIndex]
-	ld b, a
-	ld a, [wPrinterQueueLength]
-	sub b
+	xor $ff
+	add $a
 	ld c, a
 	ld b, $10
 .add_n_times
