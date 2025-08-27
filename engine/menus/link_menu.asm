@@ -5,19 +5,19 @@ Func_f531b::
 	ld [wBuffer], a
 	xor a
 	ld [wUnknownSerialFlag_d499], a
-	coord hl, 0, 0
+	hlcoord 0, 0
 	lb bc, 4, 5
 	call TextBoxBorder
 	ld de, Text_f5791
-	coord hl, 1, 2
+	hlcoord 1, 2
 	call PlaceString
-	coord hl, 8, 0
+	hlcoord 8, 0
 	lb bc, 8, 10
 	call TextBoxBorder
-	coord hl, 10, 2
+	hlcoord 10, 2
 	ld de, Text_f579c
 	call PlaceString
-	coord hl, 0, 10
+	hlcoord 0, 10
 	lb bc, 6, 18
 	call TextBoxBorder
 	call UpdateSprites
@@ -57,20 +57,14 @@ Func_f531b::
 	add b
 	add $c0
 	ld [wLinkMenuSelectionSendBuffer], a
-	ld [wLinkMenuSelectionSendBuffer+1], a
+	ld [wLinkMenuSelectionSendBuffer + 1], a
 .asm_f5399
 	ld hl, wLinkMenuSelectionSendBuffer
 	ld a, [hl]
 	ldh [hSerialSendData], a
 	call Serial_ExchangeByte
-	push af
-	ld hl, wLinkMenuSelectionSendBuffer
-	ld a, [hl]
-	ldh [hSerialSendData], a
 	call Serial_ExchangeByte
-	pop bc
-	cp b
-	jr nz, .asm_f5399
+	ld b, a
 	and $f0
 	cp $c0
 	jr nz, .asm_f5399
@@ -109,9 +103,9 @@ Func_f531b::
 	call Serial_SendZeroByte
 	dec b
 	jr nz, .loop
-	ld b, " "
-	ld c, " "
-	ld d, " "
+	ld b, "　"
+	ld c, "　"
+	ld d, "　"
 	ld e, "▷"
 	ld a, [wLinkMenuSelectionSendBuffer]
 	bit 3, a
@@ -142,8 +136,6 @@ Func_f531b::
 	bit 3, a
 	jr nz, asm_f547f
 	ld a, [wCurrentMenuItem]
-	cp $3
-	jr z, asm_f547f
 	inc a
 	ld [wUnknownSerialFlag_d499], a
 	ld a, [wCurrentMenuItem]
@@ -162,7 +154,7 @@ Func_f531b::
 	ld [wLinkMenuSelectionSendBuffer], a
 	xor a
 	ld [wUnknownSerialCounter], a
-	ld [wUnknownSerialCounter+1], a
+	ld [wUnknownSerialCounter + 1], a
 	call Serial_SyncAndExchangeNybble
 	ld a, [wLinkMenuSelectionSendBuffer]
 	and a
@@ -172,7 +164,7 @@ Func_f531b::
 	jr nz, Func_f5476
 	xor a
 	ld [wUnknownSerialCounter], a
-	ld [wUnknownSerialCounter+1], a
+	ld [wUnknownSerialCounter + 1], a
 	and a
 	ret
 
@@ -185,7 +177,7 @@ asm_f547c::
 asm_f547f::
 	xor a
 	ld [wUnknownSerialCounter], a
-	ld [wUnknownSerialCounter+1], a
+	ld [wUnknownSerialCounter + 1], a
 	scf
 	ret
 
@@ -352,7 +344,7 @@ PetitCup::
 	ld h, [hl]
 	ld l, a
 	ld de, wNameBuffer
-	ld bc, $14
+	ld bc, $a
 	ld a, BANK(PokedexEntryPointers)
 	call FarCopyData
 	ld hl, wNameBuffer
@@ -361,22 +353,14 @@ PetitCup::
 	cp "@"
 	jr nz, .loop2
 	ld a, [hli]
-	cp $7
+	cp 21
 	jp nc, asm_f5689
-	add a
-	add a
-	ld b, a
-	add a
-	add b
-	ld b, a
-	ld a, [hli]
-	add b
-	cp $51
-	jp nc, asm_f5689
-	ld a, [hli]
-	sub $b9
+	inc hl
+	ld a, [hld]
+	and a
+	jp nz, asm_f569b
 	ld a, [hl]
-	sbc $1
+	cp $c9
 	jp nc, asm_f569b
 	pop af
 	pop bc
@@ -513,7 +497,7 @@ asm_f56ad::
 Func_f56bd::
 	xor a
 	ldh [hAutoBGTransferEnabled], a
-	coord hl, 1, 11
+	hlcoord 1, 11
 	lb bc, 6, 18
 	call ClearScreenArea
 	ld a, [wCurrentMenuItem]
@@ -530,7 +514,7 @@ Func_f56bd::
 	ld l, a
 	ld d, h
 	ld e, l
-	coord hl, 1, 12
+	hlcoord 1, 12
 	call PlaceString
 .asm_f56e6
 	call Delay3
@@ -544,93 +528,111 @@ PointerTable_f56ee::
 	dw Text_f575b
 
 Text_f56f4::
-	db "LVs of 3<PKMN>:50-55"
-	next "Sum of LVs:155 MAX"
-	next "MEW can't attend.@"
+	db "３びきのレベルは　５０から５５まで"
+	next "レベルの　ごうけいは　１５５まで"
+	next "ミュウは　エントリーできません@"
 
 Text_f5728::
-	db "LVs of 3<PKMN>:15-20"
-	next "Sum of LVs:50 MAX"
-	next "MEW can't attend.@"
+	db "３びきのレベルは　１５から２０まで"
+	next "レベルの　ごうけいは　５０まで"
+	next "ミュウは　エントリーできません@"
 
 Text_f575b::
-	db "3 Basic <PKMN>.LV25-30"
-	next "Sum of LVs:80 MAX"
-	next "6’8” and 44lb MAX@"
+	db "しんか　していない　#３びき"
+	next "レベル２５から３０　あわせて８０まで"
+	next "たかさ２メートル　おもさ２０キロいか@"
 
 Text_f5791::
-	db "View"
-	next "Rules@"
+	db "ルールを"
+	next "えらんで！@"
 
 Text_f579c::
-	db "# Cup"
-	next "Pika Cup"
-	next "Petit Cup"
-	next "CANCEL@"
+	db "にんてんどうカップ"
+	next "イエローカップ"
+	next "ファンシーカップ"
+	next "やめる@"
 
 Colosseum3MonsText::
-	text_far _Colosseum3MonsText
-	text_end
+	text "たたかう#の　かずが"
+	line "３たいに　なっていません！"
+	prompt
 
 ColosseumMewText::
-	text_far _ColosseumMewText
-	text_end
+	text "ミュウは　エントリー　できません！"
+	prompt
 
 ColosseumDifferentMonsText::
-	text_far _ColosseumDifferentMonsText
-	text_end
+	text "おなじ　#が"
+	line "２たい　います！"
+	prompt
 
 ColosseumMaxL55Text::
-	text_far _ColosseumMaxL55Text
-	text_end
+	text "レベルが　５５を　こえる"
+	line "#が　いるようです！"
+	prompt
 
 ColosseumMinL50Text::
-	text_far _ColosseumMinL50Text
-	text_end
+	text "レベルが　５０に　ならない"
+	line "#が　いるようです！"
+	prompt
 
 ColosseumTotalL155Text::
-	text_far _ColosseumTotalL155Text
-	text_end
+	text "レベルの　ごうけいが　１５５を"
+	line "こえているようです！"
+	prompt
 
 ColosseumMaxL30Text::
-	text_far _ColosseumMaxL30Text
-	text_end
+	text "レベルが　３０を　こえる"
+	line "#が　いるようです！"
+	prompt
 
 ColosseumMinL25Text::
-	text_far _ColosseumMinL25Text
-	text_end
+	text "レベルが　２５に　ならない"
+	line "#が　いるようです！"
+	prompt
 
 ColosseumTotalL80Text::
-	text_far _ColosseumTotalL80Text
-	text_end
+	text "レベルの　ごうけいが　８０を"
+	line "こえているようです！"
+	prompt
 
 ColosseumMaxL20Text::
-	text_far _ColosseumMaxL20Text
-	text_end
+	text "レベルが　２０を　こえる"
+	line "#が　いるようです！"
+	prompt
 
 ColosseumMinL15Text::
-	text_far _ColosseumMinL15Text
-	text_end
+	text "レベルが　１５に　ならない"
+	line "#が　いるようです！"
+	prompt
 
 ColosseumTotalL50Text::
-	text_far _ColosseumTotalL50Text
-	text_end
+	text "レベルの　ごうけいが　５０を"
+	line "こえているようです！"
+	prompt
 
 ColosseumHeightText::
-	text_far _ColosseumHeightText
-	text_end
+	text_ram wNameBuffer
+	text "の　たかさが"
+	line "２メートルを　こえています！"
+	prompt
 
 ColosseumWeightText::
-	text_far _ColosseumWeightText
-	text_end
+	text_ram wNameBuffer
+	text "の　おもさが"
+	line "２０キロを　こえています！"
+	prompt
 
 ColosseumEvolvedText::
-	text_far _ColosseumEvolvedText
-	text_end
+	text_ram wNameBuffer
+	text "は　しんかした"
+	line "#です！"
+	prompt
 
 ColosseumIneligibleText::
-	text_far _ColosseumIneligibleText
-	text_end
+	text "たいせんあいての　#が"
+	line "ルールいはんの　ようです"
+	prompt
 
 LinkMenu:
 	xor a
@@ -642,11 +644,11 @@ LinkMenu:
 	call SaveScreenTilesToBuffer1
 	ld hl, ColosseumWhereToText
 	call PrintText
-	hlcoord 5, 3
-	lb bc, 8, 13
+	hlcoord 8, 8
+	lb bc, 8, 10
 	call TextBoxBorder
 	call UpdateSprites
-	hlcoord 7, 5
+	hlcoord 10, 10
 	ld de, TradeCenterText
 	call PlaceString
 	xor a
@@ -654,10 +656,10 @@ LinkMenu:
 	ld [wCableClubDestinationMap], a
 	ld [wNamedObjectIndex], a
 	ld hl, wTopMenuItemY
-	ld a, 5
+	ld a, 10
 	ld [hli], a
 	ASSERT wTopMenuItemY + 1 == wTopMenuItemX
-	ld a, 6
+	ld a, 9
 	ld [hli], a
 	ASSERT wTopMenuItemX + 1 == wCurrentMenuItem
 	xor a
@@ -736,9 +738,9 @@ LinkMenu:
 	ld a, START_TRANSFER_INTERNAL_CLOCK
 	ldh [rSC], a
 .skipStartingTransfer
-	ld b, " "
-	ld c, " "
-	ld d, " "
+	ld b, "　"
+	ld c, "　"
+	ld d, "　"
 	ld e, "▷"
 	ld a, [wLinkMenuSelectionSendBuffer]
 	and B_BUTTON << 2 ; was B button pressed?
@@ -811,10 +813,10 @@ LinkMenu:
 	ld a, [wNamedObjectIndex]
 	and a
 	jr nz, .asm_f5974
-	ld b, " "
-	ld c, " "
+	ld b, "　"
+	ld c, "　"
 	ld d, "▷"
-	ld e, " "
+	ld e, "　"
 	call Func_f59ec
 .asm_f5974
 	xor a
@@ -852,13 +854,13 @@ LinkMenu:
 .asm_f59b2
 	xor a
 	ld [wUnknownSerialCounter], a
-	ld [wUnknownSerialCounter+1], a
+	ld [wUnknownSerialCounter + 1], a
 	ld a, [wNamedObjectIndex]
 	and a
 	jr z, .asm_f59cd
-	ld b, " "
-	ld c, " "
-	ld d, " "
+	ld b, "　"
+	ld c, "　"
+	ld d, "　"
 	ld e, "▷"
 	call Func_f59ec
 	jp .choseCancel
@@ -869,10 +871,10 @@ LinkMenu:
 	jp .choseCancel
 
 .asm_f59d6
-	ld b, " "
-	ld c, " "
+	ld b, "　"
+	ld c, "　"
 	ld d, "▷"
-	ld e, " "
+	ld e, "　"
 	call Func_f59ec
 	call Func_f531b
 	jp c, .choseCancel
@@ -881,38 +883,41 @@ LinkMenu:
 
 Func_f59ec::
 	ld a, b
-	ldcoord_a 6, 5
+	ldcoord_a 9, 10
 	ld a, c
-	ldcoord_a 6, 7
+	ldcoord_a 9, 12
 	ld a, d
-	ldcoord_a 6, 9
+	ldcoord_a 9, 14
 	ld a, e
-	ldcoord_a 6, 11
+	ldcoord_a 9, 16
 	ld c, 40
 	call DelayFrames
 	ret
 
 ColosseumWhereToText:
-	text_far _ColosseumWhereToText
-	text_end
+	text "どちらの　へやに"
+	line "いきますか？"
+	done
 
 ColosseumPleaseWaitText:
-	text_far _ColosseumPleaseWaitText
-	text_end
+	text "それでは　これより"
+	line "ごあんない　いたします"
+	done
 
 ColosseumCanceledText:
-	text_far _ColosseumCanceledText
-	text_end
+	text "つうしんは　キャンセル　されました"
+	done
 
 ColosseumVersionText:
-	text_far _ColosseumVersionText
-	text_end
+	text "あいての　バージョンが"
+	line "ちがうようです"
+	prompt
 
 TextTerminator_f5a16:
 	text_end
 
 TradeCenterText:
-	db   "TRADE CENTER"
-	next "COLOSSEUM"
-	next "COLOSSEUM2"
-	next "CANCEL@"
+	db   "トレードセンター"
+	next "コロシアム"
+	next "コロシアム２"
+	next "やめる@"

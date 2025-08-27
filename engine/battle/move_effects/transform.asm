@@ -2,7 +2,7 @@ TransformEffect_:
 	ld hl, wBattleMonSpecies
 	ld de, wEnemyMonSpecies
 	ld bc, wEnemyBattleStatus3
-	ld a, [wEnemyBattleStatus1]
+	ld a, [wEnemyBattleStatus1] ; bug? gets overwritten immediately
 	ldh a, [hWhoseTurn]
 	and a
 	jr nz, .hitTest
@@ -137,5 +137,8 @@ TransformEffect_:
 	jp EffectCallBattleCore
 
 TransformedText:
-	text_far _TransformedText
-	text_end
+	text "<USER>は"
+	line "@"
+	text_ram wNameBuffer
+	text "に　へんしんした！"
+	prompt

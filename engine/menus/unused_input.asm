@@ -33,18 +33,18 @@ HandleMenuInputPokemonSelectionDuplicate: ; unreferenced
 	ld b, a
 	bit BIT_D_UP, a
 	jr z, .checkIfDownPressed
-.upPressed
+;.upPressed
 	ld a, [wCurrentMenuItem] ; selected menu item
 	and a ; already at the top of the menu?
 	jr z, .checkOtherKeys
-.notAtTop
+;.notAtTop
 	dec a
 	ld [wCurrentMenuItem], a ; move selected menu item up one space
 	jr .checkOtherKeys
 .checkIfDownPressed
 	bit BIT_D_DOWN, a
 	jr z, .checkOtherKeys
-.downPressed
+;.downPressed
 	ld a, [wCurrentMenuItem]
 	inc a
 	ld c, a
@@ -57,11 +57,11 @@ HandleMenuInputPokemonSelectionDuplicate: ; unreferenced
 	ld a, [wMenuWatchedKeys]
 	and b ; does the menu care about any of the pressed keys?
 	jp z, .loop1
-.checkIfAButtonOrBButtonPressed
+;.checkIfAButtonOrBButtonPressed
 	ldh a, [hJoy5]
 	and A_BUTTON | B_BUTTON
 	jr z, .skipPlayingSound
-.AButtonOrBButtonPressed
+;.AButtonOrBButtonPressed
 	ld a, SFX_PRESS_AB
 	call PlaySound ; play sound
 .skipPlayingSound
@@ -91,7 +91,7 @@ PlaceMenuCursorDuplicate:
 	ld a, [wLastMenuItem]
 	and a
 	jr z, .asm_f5ad5
-	ld bc, $28
+	ld bc, SCREEN_WIDTH * 2
 .loop2
 	add hl, bc
 	dec a
@@ -107,7 +107,7 @@ PlaceMenuCursorDuplicate:
 	ld a, [wCurrentMenuItem]
 	and a
 	jr z, .asm_f5aec
-	ld bc, $28
+	ld bc, SCREEN_WIDTH * 2
 .loop3
 	add hl, bc
 	dec a
