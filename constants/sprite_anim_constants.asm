@@ -1,17 +1,18 @@
 ; animated_object struct members (see macros/ram.asm)
-DEF ANIM_OBJ_INDEX           EQUS "wAnimatedObject0Index - wAnimatedObject0"
-DEF ANIM_OBJ_FRAME_SET       EQUS "wAnimatedObject0FramesetID - wAnimatedObject0"
-DEF ANIM_OBJ_CALLBACK        EQUS "wAnimatedObject0AnimSeqID - wAnimatedObject0"
-DEF ANIM_OBJ_TILE            EQUS "wAnimatedObject0TileID - wAnimatedObject0"
-DEF ANIM_OBJ_X_COORD         EQUS "wAnimatedObject0XCoord - wAnimatedObject0"
-DEF ANIM_OBJ_Y_COORD         EQUS "wAnimatedObject0YCoord - wAnimatedObject0"
-DEF ANIM_OBJ_X_OFFSET        EQUS "wAnimatedObject0XOffset - wAnimatedObject0"
-DEF ANIM_OBJ_Y_OFFSET        EQUS "wAnimatedObject0YOffset - wAnimatedObject0"
-DEF ANIM_OBJ_DURATION        EQUS "wAnimatedObject0Duration - wAnimatedObject0"
-DEF ANIM_OBJ_DURATION_OFFSET EQUS "wAnimatedObject0DurationOffset - wAnimatedObject0"
-DEF ANIM_OBJ_FRAME_IDX       EQUS "wAnimatedObject0FrameIndex - wAnimatedObject0"
-DEF ANIM_OBJ_FIELD_B         EQUS "wAnimatedObject0FieldB - wAnimatedObject0"
-DEF ANIM_OBJ_FIELD_C         EQUS "wAnimatedObject0FieldC - wAnimatedObject0"
-DEF ANIM_OBJ_FIELD_D         EQUS "wAnimatedObject0FieldD - wAnimatedObject0"
-DEF ANIM_OBJ_FIELD_E         EQUS "wAnimatedObject0FieldE - wAnimatedObject0"
-DEF ANIM_OBJ_FIELD_F         EQUS "wAnimatedObject0FieldF - wAnimatedObject0"
+	const_def
+	const ANIM_OBJ_INDEX           ; 0
+	const ANIM_OBJ_FRAME_SET       ; 1
+	const ANIM_OBJ_CALLBACK        ; 2
+	const ANIM_OBJ_TILE            ; 3
+	const ANIM_OBJ_X_COORD         ; 4
+	const ANIM_OBJ_Y_COORD         ; 5
+	const ANIM_OBJ_X_OFFSET        ; 6
+	const ANIM_OBJ_Y_OFFSET        ; 7
+	const ANIM_OBJ_DURATION        ; 8
+	const ANIM_OBJ_DURATION_OFFSET ; 9
+	const ANIM_OBJ_FRAME_IDX       ; a
+	const ANIM_OBJ_FIELD_B         ; b
+	const ANIM_OBJ_FIELD_C         ; c
+	const ANIM_OBJ_FIELD_D         ; d
+	const ANIM_OBJ_FIELD_E         ; e
+	const ANIM_OBJ_FIELD_F         ; f

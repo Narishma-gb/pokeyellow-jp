@@ -194,13 +194,7 @@ UpdateCurrentAnimatedObjectFrame:
 	inc hl
 	inc de
 	call SetCurrentAnimatedObjectOAMAttributes
-	ld b, a
-	ld a, [wc634]
-	cp $7
-	ld a, b
-	jr z, .skip_load
 	ld [de], a
-.skip_load
 	inc hl
 	inc de
 	ld a, e
@@ -259,9 +253,6 @@ SetCurrentAnimatedObjectOAMAttributes:
 	ld a, [hl]
 	and OAM_OBP1
 	or b
-	bit OAM_OBP_NUM, a
-	ret z
-	or OAM_HIGH_PALS
 	ret
 
 GetCurrentAnimatedObjectOAMDataPointer:

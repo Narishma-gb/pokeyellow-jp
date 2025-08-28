@@ -29,9 +29,6 @@ SurfingPikachuMinigame::
 	ldh [rBGP], a
 	ldh [rOBP0], a
 	ldh [rOBP1], a
-	call UpdateCGBPal_BGP
-	call UpdateCGBPal_OBP0
-	call UpdateCGBPal_OBP1
 	call ClearObjectAnimationBuffers
 	call ClearSprites
 	xor a
@@ -62,8 +59,6 @@ SurfingPikachuMinigame::
 SurfingPikachuLoop:
 	call SurfingPikachuMinigame_LoadGFXAndLayout
 	call DelayFrame
-	ld b, SET_PAL_SURFING_PIKACHU_TITLE
-	call RunPaletteCommand
 .loop
 	ld a, [wSurfingMinigameRoutineNumber]
 	bit 7, a
@@ -257,8 +252,6 @@ SurfingPikachuMinigame_LoadGFXAndLayout:
 	ldh [rOBP0], a
 	ld a, $e0
 	ldh [rOBP1], a
-	call UpdateCGBPal_OBP0
-	call UpdateCGBPal_OBP1
 	ret
 
 SurfingPikachuMinigame_SetBGPals:
@@ -267,13 +260,11 @@ SurfingPikachuMinigame_SetBGPals:
 	jr nz, .sgb
 	ld a, $d0
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ret
 
 .sgb
 	ld a, $e4
 	ldh [rBGP], a
-	call UpdateCGBPal_BGP
 	ret
 
 Func_f81ff:
@@ -1470,7 +1461,7 @@ SurfingMinigame_DrawResultsScreen:
 	ret
 
 .BeachTilemap:
-INCBIN "gfx/surfing_pikachu/unknown_f8946.map"
+INCBIN "gfx/surfing_pikachu/unknown_f8946.tilemap"
 .BeachTilemapEnd:
 
 .PlaceTextbox:
@@ -1526,23 +1517,23 @@ INCBIN "gfx/surfing_pikachu/unknown_f8946.map"
 SurfingMinigame_PrintTextHiScore:
 	ld hl, .Hi_Score
 	decoord 6, 8
-	ld bc, $9
+	ld bc, $7
 	call CopyData
 	ret
 
 .Hi_Score:
-	db $20,$2e,$2f,$30,$31,$2c,$32,$23,$33 ; Hi-Score!!
+	db $30, $31, $32, $33, $34, $35, $36 ; ベストスコア!!
 
 SurfingMinigame_WriteHPLeft:
 	ld hl, .HP_Left
 	decoord 2, 2
-	ld bc, $7
+	ld bc, $5
 	call CopyData
 	call SurfingMinigame_BCDPrintHPLeft
 	ret
 
 .HP_Left:
-	db $20,$21,$ff,$22,$23,$24,$25 ; HP Left
+	db $20, $21, $22, $23, $24 ; のこりＨＰ
 
 SurfingMinigame_AddRemainingHPToTotal:
 	ld c, 99
@@ -1570,7 +1561,7 @@ SurfingMinigame_AddRemainingHPToTotal:
 	ret
 
 SurfingMinigame_BCDPrintHPLeft:
-	hlcoord 10, 2
+	hlcoord 9, 2
 	ld de, wSurfingMinigamePikachuHP + 1
 	ld a, [de]
 	call SurfingPikachu_PlaceBCDNumber
@@ -1579,23 +1570,25 @@ SurfingMinigame_BCDPrintHPLeft:
 	call SurfingPikachu_PlaceBCDNumber
 	inc hl
 	inc hl
-	ld [hl], $21 ; P
+	ld [hl], $2c ; ポ
 	inc hl
-	ld [hl], $25 ; t
+	ld [hl], $2d ; イ
 	inc hl
-	ld [hl], $26 ; s
+	ld [hl], $2e ; ン
+	inc hl
+	ld [hl], $2f ; ト
 	ret
 
 SurfingMinigame_WriteRadness:
 	ld hl, .Radness
 	decoord 2, 4
-	ld bc, $7
+	ld bc, $5
 	call CopyData
 	call SurfingMinigame_BCDPrintRadness
 	ret
 
 .Radness:
-	db $27,$28,$29,$2a,$23,$26,$26 ; Radness
+	db $27, $28, $29, $2a, $2b ; かっこよさ
 
 SurfingMinigame_AddRadnessToTotal:
 	ld c, 99
@@ -1633,18 +1626,20 @@ SurfingMinigame_AddRadnessToTotal:
 
 SurfingMinigame_BCDPrintRadness:
 	ld a, [wSurfingMinigameRadnessScore + 1]
-	hlcoord 10, 4
+	hlcoord 9, 4
 	call SurfingPikachu_PlaceBCDNumber
 	ld a, [wSurfingMinigameRadnessScore]
-	hlcoord 12, 4
+	hlcoord 11, 4
 	call SurfingPikachu_PlaceBCDNumber
 	inc hl
 	inc hl
-	ld [hl], $21 ; P
+	ld [hl], $2c ; ポ
 	inc hl
-	ld [hl], $25 ; t
+	ld [hl], $2d ; イ
 	inc hl
-	ld [hl], $26 ; s
+	ld [hl], $2e ; ン
+	inc hl
+	ld [hl], $2f ; ト
 	ret
 
 SurfingMinigame_AddPointsToTotal:
@@ -1664,31 +1659,33 @@ SurfingMinigame_AddPointsToTotal:
 
 SurfingMinigame_BCDPrintTotalScore:
 	ld a, [wSurfingMinigameTotalScore + 1]
-	hlcoord 10, 6
+	hlcoord 9, 6
 	call SurfingPikachu_PlaceBCDNumber
 	ld a, [wSurfingMinigameTotalScore]
-	hlcoord 12, 6
+	hlcoord 11, 6
 	call SurfingPikachu_PlaceBCDNumber
 	inc hl
 	inc hl
-	ld [hl], $21 ; P
+	ld [hl], $2c ; ポ
 	inc hl
-	ld [hl], $25 ; t
+	ld [hl], $2d ; イ
 	inc hl
-	ld [hl], $26 ; s
+	ld [hl], $2e ; ン
+	inc hl
+	ld [hl], $2f ; ト
 	ret
 
 SurfingMinigame_WriteTotal:
 	ld hl, .Total
 	decoord 2, 6
-	ld bc, $5
+	ld bc, $4
 	call CopyData
 	call SurfingMinigame_BCDPrintRadness
 	call SurfingMinigame_BCDPrintTotalScore
 	ret
 
 .Total:
-	db $2b,$2c,$25,$28,$2d ; Total
+	db $37, $38, $39, $3a ; ごうけい
 
 DidPlayerGetAHighScore:
 	ld hl, wSurfingMinigameHiScore + 1
@@ -1716,7 +1713,7 @@ DidPlayerGetAHighScore:
 	call WaitForSoundToFinish
 	ldpikacry e, PikachuCry34
 	call SurfingMinigame_PlayPikaCryIfSurfingPikaInParty
-	ld a, SFX_GET_ITEM2_4_2
+	ld a, SFX_GET_ITEM2_COPY
 	call PlaySound
 	scf
 	ret
@@ -2362,7 +2359,7 @@ SurfingPikachuMinigameIntro:
 	ldh [hSCY], a
 	ld a, $90
 	ldh [hWY], a
-	ld b, SET_PAL_SURFING_PIKACHU_MINIGAME
+	ld b, SET_PAL_PIKACHUS_BEACH
 	call RunPaletteCommand
 	ld a, $e3
 	ldh [rLCDC], a
@@ -2376,8 +2373,6 @@ SurfingPikachuMinigameIntro:
 	ldh [rOBP0], a
 	ld a, $e0
 	ldh [rOBP1], a
-	call UpdateCGBPal_OBP0
-	call UpdateCGBPal_OBP1
 	call DelayFrame
 	ld a, MUSIC_SURFING_PIKACHU
 	ld c, BANK(Music_SurfingPikachu)
@@ -2403,18 +2398,24 @@ DrawSurfingPikachuMinigameIntroBackground:
 	decoord 0, 6
 	ld bc, 12 * SCREEN_WIDTH
 	call CopyData
-	ld de, Tilemap_f91c8
-	hlcoord 4, 0
-	lb bc, 6, 12
+	hlcoord 7, 0
+	lb bc, 4, 7
+	ld a, $c0
+	call .CopyBox
+	hlcoord 13, 0
+	ld [hl], $ff
+	hlcoord 6, 4
+	lb bc, 2, 10
+	ld a, $b6
 	call .CopyBox
 	hlcoord 3, 7
 	lb bc, 3, 15
 	call .FillBoxWithFF
-	ld hl, Tilemap_f91ac
+	ld hl, Tilemap_f91a0
 	decoord 3, 7
 	ld bc, 15
 	call CopyData
-	ld hl, Tilemap_f91bb
+	ld hl, Tilemap_f91af
 	decoord 4, 9
 	ld bc, 13
 	call CopyData
@@ -2424,14 +2425,16 @@ DrawSurfingPikachuMinigameIntroBackground:
 .copy_row
 	push bc
 	push hl
+	push af
 .copy_col
-	ld a, [de]
-	inc de
 	ld [hli], a
+	inc a
 	dec c
 	jr nz, .copy_col
-	ld bc, SCREEN_WIDTH
+	pop af
+	add $10
 	pop hl
+	ld bc, SCREEN_WIDTH
 	add hl, bc
 	pop bc
 	dec b
@@ -2455,10 +2458,9 @@ DrawSurfingPikachuMinigameIntroBackground:
 	jr nz, .fill_row
 	ret
 
-Tilemap_f90bc: INCBIN "gfx/surfing_pikachu/unknown_f90bc.map"
-Tilemap_f91ac: INCBIN "gfx/surfing_pikachu/unknown_f91ac.map"
-Tilemap_f91bb: INCBIN "gfx/surfing_pikachu/unknown_f91bb.map"
-Tilemap_f91c8: INCBIN "gfx/surfing_pikachu/unknown_f91c8.map"
+Tilemap_f90bc: INCBIN "gfx/surfing_pikachu/unknown_f90bc.tilemap"
+Tilemap_f91a0: INCBIN "gfx/surfing_pikachu/unknown_f91a0.tilemap"
+Tilemap_f91af: INCBIN "gfx/surfing_pikachu/unknown_f91af.tilemap"
 
 SurfingMinigame_UpdateLYOverrides:
 	ld hl, wLYOverrides + $10
@@ -2518,9 +2520,6 @@ SurfingPikachuMinigame_BlankPals:
 	ldh [rBGP], a
 	ldh [rOBP0], a
 	ldh [rOBP1], a
-	call UpdateCGBPal_BGP
-	call UpdateCGBPal_OBP0
-	call UpdateCGBPal_OBP1
 	ret
 
 SurfingPikachuMinigame_NormalPals:
@@ -2529,9 +2528,6 @@ SurfingPikachuMinigame_NormalPals:
 	ldh [rOBP0], a
 	ld a, $e0
 	ldh [rOBP1], a
-	call UpdateCGBPal_BGP
-	call UpdateCGBPal_OBP0
-	call UpdateCGBPal_OBP1
 	ret
 
 SurfingPikachu_ClearTileMap:
