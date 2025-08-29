@@ -1375,7 +1375,7 @@ Func_fcc92:
 	ld a, $ff
 .asm_fcca8
 	ld d, [hl]
-	ldd [hl], a
+	ld [hld], a
 	ld a, d
 	dec e
 	jr nz, .asm_fcca8

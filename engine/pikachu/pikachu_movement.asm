@@ -955,15 +955,17 @@ LoadPikachuSpriteIntoVRAM:
 	lb bc, BANK(PikachuSprite), (SandshrewSprite - PikachuSprite) / 32
 	ld hl, vNPCSprites + $c * $10
 	push bc
+	push hl
+	push de
 	call CopyVideoDataAlternate
-	ld de, PikachuSprite + $c * $10
-	ld hl, vNPCSprites2 + $c * $10
-	ldh a, [hPikachuSpriteVRAMOffset]
-	and a
-	jr z, .load
-	ld de, PikachuSprite + $c * $10
-	ld hl, vNPCSprites2 + $4c * $10
-.load
+	pop de
+	ld hl, $c0
+	add hl, de
+	ld d, h
+	ld e, l
+	pop hl
+	ld bc, $800
+	add hl, bc
 	pop bc
 	call CopyVideoDataAlternate
 	call LoadPikachuShadowIntoVRAM

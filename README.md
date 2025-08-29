@@ -13,10 +13,6 @@ It builds the following ROMs:
 To set up the repository, see [**INSTALL.md**](INSTALL.md).
 
 
-## Note
-
-A base ROM (V1.0) is required to build, it should be placed at the top-level directory: `pkmy.bin`.
-
 ## See also
 
 - **Wiki** (WIP)

@@ -17,13 +17,13 @@ IsStarterPikachuInOurParty::
 	cp [hl]
 	jr nz, .curMonNotPlayerPikachu
 	inc hl
-	ld a, [wPlayerID+1]
+	ld a, [wPlayerID + 1]
 	cp [hl]
 	jr nz, .curMonNotPlayerPikachu
 	push de
 	push bc
 	ld hl, wPlayerName
-	ld d, $6 ; possible player length - 1
+	ld d, NAME_LENGTH
 .nameCompareLoop
 	dec d
 	jr z, .sameOT
@@ -50,11 +50,11 @@ IsStarterPikachuInOurParty::
 	pop de
 	ld h, d
 	ld l, e
-	ld bc, -NAME_LENGTH
+	ld bc, wPartyMon1HP - wPartyMon1OTID
 	add hl, bc
 	ld a, [hli]
 	or [hl]
-	jr z, .noPlayerPikachu ; XXX how is this determined?
+	jr z, .noPlayerPikachu ; fainted Player Pikachu
 	pop hl
 	scf
 	ret
@@ -87,7 +87,7 @@ asm_fce21:
 	cp [hl]
 	jr nz, .notPlayerPikachu
 	inc hl
-	ld a, [wPlayerID+1]
+	ld a, [wPlayerID + 1]
 	cp [hl]
 	jr nz, .notPlayerPikachu
 	ld h, d
@@ -96,7 +96,7 @@ asm_fce21:
 	ld bc, NAME_LENGTH
 	call AddNTimes
 	ld de, wPlayerName
-	ld b, $6
+	ld b, NAME_LENGTH
 .loop
 	dec b
 	jr z, .isPlayerPikachu
@@ -217,13 +217,13 @@ IsSurfingPikachuInThePlayersParty::
 	cp [hl]
 	jr nz, .curMonNotSurfingPlayerPikachu
 	inc hl
-	ld a, [wPlayerID+1]
+	ld a, [wPlayerID + 1]
 	cp [hl]
 	jr nz, .curMonNotSurfingPlayerPikachu
 	push de
 	push bc
 	ld hl, wPlayerName
-	ld d, $6
+	ld d, NAME_LENGTH
 .nameCompareLoop
 	dec d
 	jr z, .foundSurfingPlayerPikachu
