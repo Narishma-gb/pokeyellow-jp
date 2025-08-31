@@ -141,11 +141,11 @@ Now you're ready to [build **pokeyellow**](#build-pokeyellow).
 To download the **pokeyellow** source files:
 
 ```bash
-git clone https://github.com/pret/pokeyellow
-cd pokeyellow
+git clone https://github.com/Narishma-gb/pokeyellow-jp
+cd pokeyellow-jp
 ```
 
-To build **pokeyellow.gbc**:
+To build **pokeyellow.gb**:
 
 ```bash
 make
@@ -153,7 +153,7 @@ make
 
 ### Build with a local rgbds version
 
-If you have different projects that require different versions of `rgbds`, it might not be convenient to install rgbds 0.9.2 globally. Instead, you can put its files in a directory within pokeyellow, such as `pokeyellow/rgbds-0.9.2/`. Then specify it when you run `make`:
+If you have different projects that require different versions of `rgbds`, it might not be convenient to install rgbds 0.9.2 globally. Instead, you can put its files in a directory within pokeyellow-jp, such as `pokeyellow-jp/rgbds-0.9.2/`. Then specify it when you run `make`:
 
 ```bash
 make RGBDS=rgbds-0.9.2/
