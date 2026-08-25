@@ -2703,6 +2703,14 @@ SelectMenuItem:
 	jp nz, SelectMenuItem_CursorDown
 	bit B_PAD_SELECT, a
 	jp nz, SwapMovesInMenu
+IF DEF(_DEBUG)
+	bit B_PAD_START, a
+	jp nz, Func_3d4f5
+	bit B_PAD_RIGHT, a
+	jp nz, Func_3d529
+	bit B_PAD_LEFT, a
+	jp nz, Func_3d523
+ENDC
 	bit B_PAD_B, a
 	push af
 	xor a
@@ -2800,6 +2808,9 @@ SelectMenuItem_CursorDown:
 	jp SelectMenuItem
 
 Func_3d4f5:
+IF DEF(_DEBUG)
+	ASSERT B_PAD_START == BIT_TRAINER_BATTLE
+ENDC
 	bit BIT_TRAINER_BATTLE, a
 	ld a, $0
 	jr nz, .asm_3d4fd
@@ -2899,6 +2910,11 @@ NoMovesLeftText:
 	done
 
 SwapMovesInMenu:
+IF DEF(_DEBUG)
+	ld a, [wStatusFlags7]
+	bit BIT_TEST_BATTLE, a
+	jp nz, Func_3d4f5
+ENDC
 	ld a, [wPlayerBattleStatus3]
 	bit TRANSFORMED, a
 	jp nz, MoveSelectionMenu
