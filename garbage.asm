@@ -11,25 +11,25 @@ ENDC
 
 
 SECTION "Garbage 0", ROM0
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_0.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_0.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_0.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_3/garbage_0.bin"
 ENDC
 
 
 SECTION "Garbage 1", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_1.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_1.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_1.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_3/garbage_1.bin"
 ENDC
 
@@ -79,11 +79,11 @@ ENDC
 
 
 SECTION "Garbage 6", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_6.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_6.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_6.bin"
 ELIF DEF(_REV3)
 	db $FF, $20
@@ -91,13 +91,13 @@ ENDC
 
 
 SECTION "Garbage 7", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_7.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_7.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_7.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	db $56, $7F, $56, $57
 ENDC
 
@@ -177,13 +177,13 @@ ENDC
 
 
 SECTION "Garbage 15", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_15.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_15.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_15.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_3/garbage_15.bin"
 ENDC
 
@@ -203,25 +203,25 @@ ENDC
 
 
 SECTION "Garbage 17", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_17.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_17.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_17.bin"
 ELIF DEF(_REV3)
 	db $D6, $CB, $E6, $C9
 ENDC
 
 
-SECTION "Garbage 18", ROMX
-IF DEF(_REV0)
+SECTION "Garbage 18", ROMX ; 46 bytes are missing from debug?
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_18.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_18.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_18.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_3/garbage_18.bin"
 ENDC
 
@@ -271,25 +271,25 @@ ENDC
 
 
 SECTION "Garbage 23", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_23.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_23.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_23.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_3/garbage_23.bin"
 ENDC
 
 
 SECTION "Garbage 24", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_24.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_24.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_24.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_3/garbage_24.bin"
 ENDC
 
@@ -647,12 +647,12 @@ ENDC
 
 
 SECTION "Garbage 63", ROMX
-IF DEF(_REV0)
+IF DEF(_REV0) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_0/garbage_63.bin"
-ELIF DEF(_REV1)
+ELIF DEF(_REV1) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_1/garbage_63.bin"
-ELIF DEF(_REV2)
+ELIF DEF(_REV2) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_2/garbage_63.bin"
-ELIF DEF(_REV3)
+ELIF DEF(_REV3) && !DEF(_DEBUG)
 	INCBIN "garbage/rev_3/garbage_63.bin"
 ENDC

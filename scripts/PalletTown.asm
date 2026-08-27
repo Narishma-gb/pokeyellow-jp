@@ -312,9 +312,24 @@ PalletTownOaksLabSignText:
 	done
 
 PalletTownSignText:
+IF DEF(_DEBUG)
+	text_asm
+	ld a, 239
+	inc a
+	ld [wWhichPewterGuy], a
+	ld hl, .Text
+	call PrintText
+	jp TextScriptEnd
+
+.Text:
+	text_decimal wWhichPewterGuy, 1, 3
+	text "ビット"
+	done
+ELSE
 	text "ここは　マサラ　タウン"
 	line "マサラは　まっしろ　はじまりのいろ"
 	done
+ENDC
 
 PalletTownPlayersHouseSignText:
 	text "ここは　<PLAYER>　のいえ"

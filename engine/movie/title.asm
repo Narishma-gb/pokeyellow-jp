@@ -161,7 +161,11 @@ DisplayTitleScreen:
 	ldh a, [hJoyHeld]
 	cp PAD_UP | PAD_SELECT | PAD_B
 	jr z, .go_to_main_menu
+IF DEF(_DEBUG)
+	and PAD_A | PAD_SELECT | PAD_START
+ELSE
 	and PAD_A | PAD_START
+ENDC
 	jr nz, .go_to_main_menu
 	call DoTitleScreenFunction
 	jr .titleScreenLoop
@@ -187,7 +191,15 @@ DisplayTitleScreen:
 	and PAD_UP | PAD_SELECT | PAD_B
 	cp PAD_UP | PAD_SELECT | PAD_B
 	jp z, .doClearSaveDialogue
+IF DEF(_DEBUG)
+	ld a, b
+	bit B_PAD_SELECT, a
+	jp z, MainMenu
+	callfar DebugMenu
+	jp hl
+ELSE
 	jp MainMenu
+ENDC
 
 .asm_42f0
 ; unreferenced
